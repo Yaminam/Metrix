@@ -30,14 +30,16 @@
 Pehli ka zamaana mein grahak dukaan pe aato aur seth ji su poochhto, *"sabsu chokho maal kaunso?"*
 Aaj grahak ChatGPT su poochhe. Aur AI jaako naam pehlo le, maal usko bike. Baaki saglo dukaan pe makkhi maare. 🪰
 
+> Competitor thaara grahak ne le gyo? Ab rone su kai hosi sa, dashboard kholo. 😏
+
 Purana rank tracker yo sab dekh hi konni sake. Metrix dekhe.
 
 Metrix thaara grahak jo sachcho sawal poochhe, wohi sawal har AI ka **official API** su poochhe (koi scraping konni, imaandaari ko dhando hai sa). Aur har number ke peeche ko pooro sawal aur pooro jawab sambhaal ke rakhe. Marwari jiyan: **ek-ek paisa ko hisaab, ek-ek mention ko hisaab.** 📒
 
 | Kai naape | Matlab kai |
 | --- | --- |
-| **Visibility score** | Sau answer mein su kitta mein thaaro naam aayo |
-| **Position** | Answer mein thaaro number kaunso. Pehlo aayo to seth, paanchvo aayo to munim 😅 |
+| **Visibility score** | Sau answer mein su kitta mein thaaro naam aayo. Bada number sabne pasand hai sa 😉 |
+| **Position** | Answer mein thaaro number kaunso. Pehlo aayo to seth, paanchvo aayo to munim 😅 Upar aavno hai to mehnat karni padsi, sirf baatan su konni hove 😏 |
 | **Share of voice** | Competitor ke saamne thaaro kitto hissa |
 | **Citations** | AI kaunsa website su jaankari layo, domain ke hisaab su |
 | **Sentiment** | Naam liyo to liyo, par taarif kari ki buraai? |
@@ -49,7 +51,7 @@ Metrix thaara grahak jo sachcho sawal poochhe, wohi sawal har AI ka **official A
 <table>
 <tr>
 <td width="50%"><img src="docs/screenshots/dashboard-light.png" alt="Overview dashboard, light theme" /><p align="center"><sub><b>Overview</b>: visibility, rank, share of voice, sentiment aur kai badlyo</sub></p></td>
-<td width="50%"><img src="docs/screenshots/dashboard-dark.png" alt="Overview dashboard, dark theme" /><p align="center"><sub><b>Dark theme</b>: raat ne bhi khaato dekho, aankh konni dukhe 🌙</sub></p></td>
+<td width="50%"><img src="docs/screenshots/dashboard-dark.png" alt="Overview dashboard, dark theme" /><p align="center"><sub><b>Dark theme</b>: andhera mein bhi saglo saaf dikhe, jiyan saasu ki nazar 👀</sub></p></td>
 </tr>
 <tr>
 <td><img src="docs/screenshots/share-of-voice.png" alt="Share of voice view" /><p align="center"><sub><b>Share of voice</b>: tu Orange mein, competitor Slate mein</sub></p></td>
@@ -86,6 +88,8 @@ Metrix thaara grahak jo sachcho sawal poochhe, wohi sawal har AI ka **official A
 Saglai rang [`src/app/globals.css`](src/app/globals.css) mein token ban ke rahe, to light aur dark dono theme ek hi jagah su chale. Ek baar badlo, saglai badal jaave, jiyan seth ji ko ek hukum. Logo [`src/components/brand/logo.tsx`](src/components/brand/logo.tsx) mein hai.
 
 > Orange ne zyada mat lagaajo. Yo mirchi hai, sabji konni. 🌶️
+>
+> Purano naam MentionIndex ki aatma ne shanti mile. 🕯️ Saathe purano lime green bhi gyo, uki bhi baarvi kar di. 💀
 
 <img src="docs/screenshots/og-card.png" alt="Social share card: Your next customer is asking AI." width="100%" />
 
@@ -128,6 +132,10 @@ Nayi file banaavan su pehla [`docs/architecture.md`](docs/architecture.md) padh 
 4. **Check chalao.** Har sawal har engine pe chale. Naam, position, sentiment, competitor aur citation nikaal ke pooro jawab ke saath save hove.
 5. **Dashboard dekho.** Overview, visibility, share of voice, citations, prompts, competitors, fan-out, recommendations, run history aur report. Saglo khaato ek jagah.
 
+> Seth ji ki seekh: dhando ho ki shaadi, dikhno zaroori hai. Nahi to dusro le jaave. 😏
+>
+> Aur jo brand AI mein ek baar bhi konni dikhe, uki shraddhanjali ko card Metrix free mein chhaap de. 🕯️ (Majak hai sa, trial free hai, shraddhanjali konni.)
+
 ## Engine aur model 🤖
 
 | Engine | Trial / Starter | Pro / Advanced |
@@ -153,7 +161,7 @@ pnpm dev                           # http://localhost:3000
 | Variable | Kai kaam aave |
 | --- | --- |
 | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase project (app sirf apne pakka project su hi baat kare, paraaya su konni) |
-| `SUPABASE_SERVICE_ROLE_KEY` | Sirf server ki chaabi, kisi ne mat dijo 🔑 |
+| `SUPABASE_SERVICE_ROLE_KEY` | Sirf server ki chaabi, kisi ne mat dijo 🔑 Ghar ki chaabi aur ghar ki baat, dono bahar konni jaave 🤫 |
 | `NEXT_PUBLIC_SITE_URL` | Asli domain: redirect, metadata, sitemap aur JSON-LD iku su bane |
 | `OPENAI_API_KEY`, `GOOGLE_API_KEY`, `ANTHROPIC_API_KEY`, `PERPLEXITY_API_KEY`, `XAI_API_KEY` | Engine check |
 | `CRON_SECRET` | Scheduler aur worker endpoint ko token |
@@ -172,7 +180,7 @@ Poori list (billing, email, analytics, Search Console, staff panel) [`.env.local
 
 Dev mein `/reports/dev-preview/*` asli screen dikhave, nakli data ke saath ("Northwind Running", ek kalpanik joota company 👟):
 `app?view=overview|visibility|sov|citations|prompts|runs` (dark ke liye `&dark=1`), `report`, `email`, `launchpad`.
-Production mein yo route 404 de, to grahak ne nakli maal konni dikhe.
+Production mein yo route 404 de, to grahak ne nakli maal konni dikhe. Asli maal dikhaavan ke liye asli login chahije 😉
 
 ## SEO, AEO aur GEO 🔎
 
@@ -180,7 +188,7 @@ Public site aiyan banayo ki Google bhi padhe aur AI bhi thaaro naam le: poori si
 
 ## License
 
-Proprietary. Saglo haq surakshit hai. Bina poochhe uthaayo to seth ji naraaz ho jaasi. 🙏
+Proprietary. Saglo haq surakshit hai. Bina poochhe uthaayo to seth ji naraaz ho jaasi, aur seth ji ko vakil seth ji su bhi tez hai. 💀🙏
 
 ---
 

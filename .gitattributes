@@ -1,0 +1,8 @@
+# Binary assets: never touch line endings.
+*.ico binary
+*.png binary
+*.jpg binary
+*.webp binary
+*.woff binary
+*.woff2 binary
+*.pdf binary

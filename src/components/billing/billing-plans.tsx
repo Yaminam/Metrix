@@ -140,7 +140,7 @@ function PlansDialog({ accountId, currentPlan, plans, initialCycle }: {
       <div aria-hidden onClick={closePlans} className="modal-signal-overlay plans-overlay fixed inset-0 backdrop-blur-[8px]" />
 
       <section id="plans" className="plans-sheet relative flex max-h-[calc(100dvh-1rem)] w-full max-w-[1120px] flex-col overflow-hidden rounded-[24px] border border-white/10 bg-paper text-text shadow-[0_50px_140px_-30px_rgba(8,9,13,0.75)] sm:max-h-[calc(100dvh-2rem)] sm:rounded-[30px]">
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 -top-24 mx-auto h-72 max-w-3xl rounded-full bg-[radial-gradient(closest-side,rgba(198,255,61,0.22),transparent)] blur-2xl" />
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 -top-24 mx-auto h-72 max-w-3xl rounded-full bg-[radial-gradient(closest-side,rgba(240,90,54,0.22),transparent)] blur-2xl" />
 
         <button type="button" onClick={closePlans} aria-label="Close plans" className="absolute top-4 right-4 z-10 grid h-9 w-9 place-items-center rounded-full border border-line bg-paper/80 text-text-muted backdrop-blur transition-colors hover:text-text">
           <X className="h-4 w-4" />
@@ -152,7 +152,7 @@ function PlansDialog({ accountId, currentPlan, plans, initialCycle }: {
           <>
             <header className="relative flex shrink-0 flex-col items-center px-6 pt-8 text-center sm:pt-10 [@media(max-height:760px)]:pt-6">
               <p className="text-[11px] font-semibold tracking-[0.18em] text-text-faint uppercase">Plans & pricing</p>
-              <h2 id="plans-heading" className="mt-3 text-[26px] leading-[1.08] font-semibold tracking-[-0.045em] text-balance sm:text-[34px]">
+              <h2 id="plans-heading" className="font-display mt-3 text-[26px] leading-[1.08] font-semibold tracking-[-0.045em] text-balance sm:text-[34px]">
                 Find the right fit for your team.
               </h2>
               <p className="mt-2 flex flex-wrap items-center justify-center gap-2 text-[13.5px] text-text-muted [@media(max-height:760px)]:hidden">
@@ -313,7 +313,7 @@ function PlanCard({ accountId, plan, currentPlan, cycle, onSelect }: {
       <p className="mt-1 text-[13px] text-text-muted [@media(max-height:700px)]:hidden">{def?.blurb}</p>
 
       <p className="mt-5 flex items-baseline gap-1.5 [@media(max-height:760px)]:mt-3">
-        <span className="text-[42px] leading-none font-semibold tracking-[-0.04em] text-text tabular-nums [@media(max-height:760px)]:text-[36px]">{money(paymentCycle === "annual" ? annual : monthly)}</span>
+        <span className="font-display text-[42px] leading-none font-semibold tracking-[-0.04em] text-text tabular-nums [@media(max-height:760px)]:text-[36px]">{money(paymentCycle === "annual" ? annual : monthly)}</span>
         <span className="text-[13px] text-text-muted">{paymentCycle === "annual" ? "/year" : "/month"}</span>
       </p>
       <p className={`mt-1.5 text-[12.5px] tabular-nums ${paymentCycle === "annual" ? "font-semibold text-chart-positive" : "text-text-faint"}`}>
@@ -399,20 +399,20 @@ function Checkout({ plan, accountId, cycle, onBack }: {
       <button type="button" onClick={onBack} className="inline-flex items-center gap-1.5 text-[13px] font-medium text-text-muted transition-colors hover:text-text">
         <ArrowLeft className="h-4 w-4" />All plans
       </button>
-      <h2 id="plans-heading" className="mt-3 text-[26px] font-semibold tracking-[-0.04em] sm:text-[30px]">{title}</h2>
+      <h2 id="plans-heading" className="font-display mt-3 text-[26px] font-semibold tracking-[-0.04em] sm:text-[30px]">{title}</h2>
 
       <div className="mt-6 grid gap-4 lg:grid-cols-[1.1fr_0.9fr]">
-        <div className="relative overflow-hidden rounded-[22px] bg-[#0c0d11] p-6 text-white ring-1 ring-white/10 sm:p-7">
+        <div className="relative overflow-hidden rounded-[22px] bg-[#171A1F] p-6 text-white ring-1 ring-white/10 sm:p-7">
           <div aria-hidden className="pointer-events-none absolute -top-24 -right-20 h-64 w-64 rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--color-engine-gemini)_45%,transparent),transparent_65%)] opacity-60 blur-2xl" />
           <p className="relative text-[11px] font-semibold tracking-[0.16em] text-white/50 uppercase">{paymentCycle === "annual" ? "Annual plan" : "Monthly plan"}</p>
-          <p className="relative mt-2 text-[28px] font-semibold tracking-tight capitalize">{plan.plan}</p>
+          <p className="font-display relative mt-2 text-[28px] font-semibold tracking-tight capitalize">{plan.plan}</p>
           <div className="relative mt-4">
-            <p className="flex items-baseline gap-1.5"><span className="text-[42px] leading-none font-semibold tracking-[-0.04em] tabular-nums">{money(paymentCycle === "annual" ? annual : monthly)}</span><span className="text-[13px] text-white/55">{paymentCycle === "annual" ? "/year" : "/month"}</span></p>
+            <p className="flex items-baseline gap-1.5"><span className="font-display text-[42px] leading-none font-semibold tracking-[-0.04em] tabular-nums">{money(paymentCycle === "annual" ? annual : monthly)}</span><span className="text-[13px] text-white/55">{paymentCycle === "annual" ? "/year" : "/month"}</span></p>
             <p className="mt-2 text-[12px] text-white/55">Plus tax where it applies</p>
           </div>
           <ul className="relative mt-6 grid gap-2.5 border-t border-white/10 pt-5 text-[13px] text-white/90 sm:grid-cols-2">
             {features.map((f) => (
-              <li key={f.main} className="flex items-start gap-2.5"><Check className="mt-0.5 h-4 w-4 shrink-0 text-[#8ee0a8]" strokeWidth={2.5} /><span>{f.main}{f.sub && <span className="block text-[12px] text-white/45">{f.sub}</span>}</span></li>
+              <li key={f.main} className="flex items-start gap-2.5"><Check className="mt-0.5 h-4 w-4 shrink-0 text-[#FF9A7E]" strokeWidth={2.5} /><span>{f.main}{f.sub && <span className="block text-[12px] text-white/45">{f.sub}</span>}</span></li>
             ))}
           </ul>
         </div>

@@ -38,7 +38,7 @@ import {
 
 type Icon = React.ComponentType<{ className?: string }>;
 
-const CARD = "rounded-[20px] border border-line bg-paper shadow-[0_14px_34px_-26px_rgba(29,29,31,0.45)]";
+const CARD = "rounded-[20px] border border-line bg-paper shadow-[0_14px_34px_-26px_rgba(23,26,31,0.45)]";
 
 const STATUS: Record<StrengthStatus, { pill: string; chip: string; bar: string; tile: string; icon: Icon; help: string }> = {
   strong: {
@@ -145,7 +145,7 @@ export function StrengthsView({
     <div className="space-y-6">
       {/* Hero */}
       <header className={`${CARD} relative overflow-hidden`}>
-        <div aria-hidden className="pointer-events-none absolute -top-28 -right-20 h-80 w-80 rounded-full bg-[radial-gradient(closest-side,rgba(198,255,61,0.32),transparent)] blur-2xl" />
+        <div aria-hidden className="pointer-events-none absolute -top-28 -right-20 h-80 w-80 rounded-full bg-[radial-gradient(closest-side,rgba(240,90,54,0.32),transparent)] blur-2xl" />
         <div aria-hidden className="pointer-events-none absolute -bottom-32 -left-24 h-72 w-72 rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--color-engine-gemini)_14%,transparent),transparent)] blur-2xl" />
 
         <div className="relative grid gap-6 px-5 py-6 sm:px-7 sm:py-7 lg:grid-cols-[1fr_auto] lg:items-center">
@@ -154,7 +154,7 @@ export function StrengthsView({
               <Award className="h-3.5 w-3.5" />
               What you do better
             </p>
-            <h1 className="mt-3 text-[26px] leading-tight font-bold tracking-tight text-balance text-text sm:text-[32px]">{headline}</h1>
+            <h1 className="font-display mt-3 text-[26px] leading-tight font-bold tracking-tight text-balance text-text sm:text-[32px]">{headline}</h1>
             <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-text-muted">
               What is already working for {brandName} when people ask AI assistants about your space. Each area explains what it means, what your
               result says and what would turn it into a strength.
@@ -258,7 +258,7 @@ function ScoreRing({ score }: { score: number | null }) {
           <circle cx="60" cy="60" r={r} fill="none" stroke={color} strokeWidth="10" strokeLinecap="round" strokeDasharray={`${(c * v) / 100} ${c}`} />
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <span className="text-[30px] leading-none font-bold tracking-tight text-text tabular-nums">{score === null ? "–" : score}</span>
+          <span className="font-display text-[30px] leading-none font-bold tracking-tight text-text tabular-nums">{score === null ? "–" : score}</span>
           <span className="mt-1 text-[10.5px] font-medium text-text-muted">out of 100</span>
         </div>
       </div>
@@ -293,7 +293,7 @@ function StrengthCard({ s, locked }: { s: Strength; locked: boolean }) {
         {s.stat && (
           <div className="mt-4 rounded-2xl bg-canvas/70 px-4 py-3">
             <div className="flex items-baseline justify-between gap-3">
-              <span className="text-[28px] leading-none font-bold tracking-tight text-text tabular-nums">{s.stat}</span>
+              <span className="font-display text-[28px] leading-none font-bold tracking-tight text-text tabular-nums">{s.stat}</span>
               {s.statLabel && <span className="text-right text-[12px] text-text-muted">{s.statLabel}</span>}
             </div>
             {s.meter !== undefined && (

@@ -203,6 +203,6 @@ export async function sendTestEmail(): Promise<Result> {
   const auth = await authorizeStaff("billing.write");
   if (!auth.ok) return auth;
   const staffUser = { email: auth.email };
-  const res = await sendBranded({ to: staffUser.email, subject: "MentionIndex test email", heading: "Email is working", paragraphs: ["If you can read this, transactional email is set up and sending from your configured address."] });
+  const res = await sendBranded({ to: staffUser.email, subject: "Metrix test email", heading: "Email is working", paragraphs: ["If you can read this, transactional email is set up and sending from your configured address."] });
   return res.ok ? { ok: true, message: `Sent to ${staffUser.email}.` } : { ok: false, error: res.error };
 }

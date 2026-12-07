@@ -1,6 +1,6 @@
 > Using cPanel? See `deploy/cpanel/README.md`. This file is for a server where you have root and Docker.
 
-# Deploying MentionIndex on your own server
+# Deploying Metrix on your own server
 
 ## 1. Server
 Any Linux server with Docker and nginx. Open ports 80 and 443 only.

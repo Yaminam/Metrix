@@ -9,7 +9,7 @@ import { computeSubscriptionState, reconcileAllSubscriptions, SUBSCRIPTION_COLUM
 import { requireStaffPage } from "@/lib/staff";
 
 export const metadata = {
-  title: "Staff Overview - MentionIndex",
+  title: "Staff Overview - Metrix",
   robots: { index: false, follow: false },
 };
 
@@ -141,7 +141,7 @@ export default async function StaffOverviewPage() {
     <div className="space-y-6">
       <PageHeader
         title="Overview"
-        description="Live picture of customers, usage and revenue across MentionIndex."
+        description="Live picture of customers, usage and revenue across Metrix."
         meta={
           <>
             <StatusPill tone={attentionCount === 0 ? "green" : "amber"}>{attentionCount === 0 ? "All clear" : `${attentionCount} need attention`}</StatusPill>

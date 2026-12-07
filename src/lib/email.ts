@@ -30,7 +30,7 @@ export async function sendEmail(opts: { to: string | string[]; subject: string; 
         to: opts.to,
         subject: opts.subject,
         text: opts.text,
-        html: opts.html ?? `<div style="font-family:system-ui,sans-serif;font-size:14px;line-height:1.6;color:#1d1d1f">${escapeHtml(opts.text).replace(/\n/g, "<br>")}</div>`,
+        html: opts.html ?? `<div style="font-family:system-ui,sans-serif;font-size:14px;line-height:1.6;color:#171A1F">${escapeHtml(opts.text).replace(/\n/g, "<br>")}</div>`,
         ...(opts.replyTo ? { reply_to: opts.replyTo } : {}),
         ...(opts.inlineLogo ? { attachments: [logoAttachment()] } : {}),
       }),

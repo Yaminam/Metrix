@@ -185,7 +185,7 @@ export function RoleSwitcher() {
 }
 
 function MockFrame({ children }: { children: React.ReactNode }) {
-  return <div className="rounded-2xl border border-line bg-canvas p-4 shadow-[0_24px_50px_-34px_rgba(29,29,31,0.45)] sm:p-5">{children}</div>;
+  return <div className="rounded-2xl border border-line bg-canvas p-4 shadow-[0_24px_50px_-34px_rgba(23,26,31,0.45)] sm:p-5">{children}</div>;
 }
 
 function MockTitle({ children, right }: { children: React.ReactNode; right?: React.ReactNode }) {

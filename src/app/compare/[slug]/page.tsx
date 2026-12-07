@@ -28,9 +28,9 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
     openGraph: {
       type: "website",
       url,
-      title: `${entry.label} | MentionIndex`,
+      title: `${entry.label} | Metrix`,
       description: metaDescription(entry.description),
-      siteName: "MentionIndex",
+      siteName: "Metrix",
       locale: "en_IN",
       images: [{ url: `${SITE_URL}/opengraph-image`, width: 1200, height: 630 }],
     },
@@ -57,7 +57,7 @@ export default async function ComparePage(props: { params: Promise<{ slug: strin
   );
 
   return (
-    <div className="flex min-w-0 flex-1 flex-col bg-canvas">
+    <div className="mx-warm flex min-w-0 flex-1 flex-col">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }} />
       <LandingHeader />
       <CompareView entry={entry} />

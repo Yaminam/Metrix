@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Baskervville, Geist_Mono, Inter, Manrope } from "next/font/google";
 import Script from "next/script";
 import { ThemeProvider } from "@/components/theme-provider";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
@@ -9,20 +9,27 @@ import { SiteCounter } from "@/components/site-counter";
 import { UpgradePromptHost } from "@/components/upgrade-prompt";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// Metrix type: Manrope for headlines and the wordmark, Inter for the interface, Baskervville for the
+// editorial serif moments (the landing hero and quoted buyer questions), Geist Mono for figures and code.
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
+});
+
+const manrope = Manrope({
+  variable: "--font-manrope",
+  subsets: ["latin"],
+});
+
+const baskervville = Baskervville({
+  variable: "--font-baskervville",
+  subsets: ["latin"],
+  weight: ["400"],
+  style: ["normal", "italic"],
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-// MentionIndex headlines use the same neutral grotesk as the UI, just set
-// heavier — the identity is quiet and monochrome, not an expressive display face.
-const display = Geist({
-  variable: "--font-display",
   subsets: ["latin"],
 });
 
@@ -62,7 +69,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${display.variable} h-full antialiased`}
+      className={`${inter.variable} ${manrope.variable} ${baskervville.variable} ${geistMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">

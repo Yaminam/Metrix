@@ -10,7 +10,7 @@ export async function sendSentryTest(): Promise<{ ok: boolean; message: string }
   if (!auth.ok) return { ok: false, message: auth.error };
   if (!process.env.NEXT_PUBLIC_SENTRY_DSN) return { ok: false, message: "Sentry is not configured (NEXT_PUBLIC_SENTRY_DSN)." };
   if (process.env.NODE_ENV !== "production") return { ok: false, message: "Sentry only reports from production builds." };
-  Sentry.captureMessage("Admin test event from MentionIndex (safe to ignore)", "info");
+  Sentry.captureMessage("Admin test event from Metrix (safe to ignore)", "info");
   const flushed = await Sentry.flush(4000);
   await logAdminAction(auth.email, null, "sentry_test_sent");
   return flushed ? { ok: true, message: "Test event sent. Check Sentry Issues in a minute." } : { ok: false, message: "Sentry did not confirm delivery in time." };

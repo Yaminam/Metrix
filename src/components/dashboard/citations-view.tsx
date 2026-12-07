@@ -73,7 +73,7 @@ export function CitationsView({
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl leading-tight font-bold tracking-tight text-text">Citations</h1>
+          <h1 className="font-display text-2xl sm:text-3xl leading-tight font-bold tracking-tight text-text">Citations</h1>
           <p className="mt-1 text-sm text-text-muted">Every source AI engines cited when discussing this brand - last {days} days.</p>
         </div>
         <Link href={`${base}/engines`} className={secondaryButtonClass}>
@@ -107,7 +107,7 @@ export function CitationsView({
                 <div className="min-w-0">
                   <Eyebrow>Your domain&apos;s share of citations</Eyebrow>
                   <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
-                    <p className="text-5xl leading-none font-bold tracking-tight text-text tabular-nums">{metrics.ownDomainPct}%</p>
+                    <p className="font-display text-5xl leading-none font-bold tracking-tight text-text tabular-nums">{metrics.ownDomainPct}%</p>
                     <div className="space-y-1">
                       <DeltaChip value={ownDomainDelta} suffix=" pts" />
                       <p className="text-[13px] text-text-muted">
@@ -159,7 +159,7 @@ export function CitationsView({
                     <span className={`truncate text-sm ${mine ? "font-semibold text-text" : "text-text"}`}>{c.domain}</span>
                     <span className="col-span-3 col-start-1 h-2 overflow-hidden rounded-full bg-canvas sm:col-span-1 sm:col-start-auto">
                       <span
-                        className={`block h-full rounded-full ${mine || i === 0 ? "bg-text" : "bg-text-faint"}`}
+                        className={`block h-full rounded-full ${mine ? "bg-signal" : i === 0 ? "bg-text" : "bg-text-faint/70"}`}
                         style={{ width: `${(c.pct / maxPct) * 100}%` }}
                       />
                     </span>

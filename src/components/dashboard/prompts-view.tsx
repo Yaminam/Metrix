@@ -141,7 +141,7 @@ function StatCard({
         </span>
         {label}
       </p>
-      <p className="mt-3 text-[32px] leading-none font-bold tracking-tight text-text tabular-nums">{value}</p>
+      <p className="font-display mt-3 text-[32px] leading-none font-bold tracking-tight text-text tabular-nums">{value}</p>
       <p className="mt-2 text-xs text-text-muted">{caption}</p>
     </div>
   );
@@ -291,7 +291,7 @@ export function PromptsView({
       {/* Header */}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl leading-tight font-bold tracking-tight text-text">Prompts</h1>
+          <h1 className="font-display text-2xl sm:text-3xl leading-tight font-bold tracking-tight text-text">Prompts</h1>
           <p className="mt-1 text-sm text-text-muted">
             Manage and monitor prompts tracked for <span className="font-medium text-text">{brandName}</span>.
           </p>
@@ -315,7 +315,7 @@ export function PromptsView({
             className={`inline-flex h-10 items-center gap-2 rounded-xl px-4 text-sm font-medium whitespace-nowrap transition-opacity ${
               atLimit
                 ? "cursor-pointer border border-line bg-paper text-text-muted hover:bg-canvas"
-                : "bg-text text-paper shadow-[0_8px_20px_-10px_rgba(29,29,31,0.6)] hover:opacity-90"
+                : "bg-text text-paper shadow-[0_8px_20px_-10px_rgba(23,26,31,0.6)] hover:opacity-90"
             }`}
           >
             <Plus className="h-4 w-4" />
@@ -616,7 +616,7 @@ export function PromptsView({
                           {p.visibility !== null ? (
                             <span className="inline-flex items-center justify-end gap-2">
                               <span className="h-1.5 w-10 overflow-hidden rounded-full bg-canvas">
-                                <span className="block h-full rounded-full bg-text" style={{ width: `${p.visibility}%` }} />
+                                <span className="block h-full rounded-full bg-signal" style={{ width: `${p.visibility}%` }} />
                               </span>
                               <span className="w-9 font-medium text-text tabular-nums">{p.visibility}%</span>
                             </span>

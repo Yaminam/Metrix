@@ -445,7 +445,7 @@ export const BLOG_POSTS: BlogPost[] = [
           "Topics are the themes your category is asked about, such as pricing, integrations or a specific use case. Grouping prompts by topic lets you see that you are strong on one theme and absent on another, which a single site-wide score would hide.",
         body: [
           "Start with four to eight topics that match how buyers describe the problem, not how your product is organised. A topic named after an internal feature is usually a sign the list was built from the inside out.",
-          "MentionIndex lets you group prompts under topics, so the ranking and share-of-voice views can be read theme by theme.",
+          "Metrix lets you group prompts under topics, so the ranking and share-of-voice views can be read theme by theme.",
         ],
       },
       {
@@ -472,7 +472,7 @@ export const BLOG_POSTS: BlogPost[] = [
         answer:
           "Review it every quarter. Add prompts for new products, markets and competitors, retire ones that never produce a brand list, and keep the rest unchanged so the trend stays comparable. Mark the few prompts that matter most as priority so you can run them more often.",
         body: [
-          "MentionIndex supports priority prompts on every paid plan, so you can run your most important questions more often than the full set.",
+          "Metrix supports priority prompts on every paid plan, so you can run your most important questions more often than the full set.",
         ],
       },
     ],
@@ -556,7 +556,7 @@ export const BLOG_POSTS: BlogPost[] = [
         answer:
           "A title, a one or two sentence description of what the site is, and grouped links to your most useful pages, each with a short note. Keep it factual and current, and generate it from your real page list so it never drifts.",
         body: [
-          "MentionIndex publishes its own llms.txt at /llms.txt. It is generated per request, so new blog posts and comparison pages are listed without a redeploy.",
+          "Metrix publishes its own llms.txt at /llms.txt. It is generated per request, so new blog posts and comparison pages are listed without a redeploy.",
           "To check whether your own site is set up for AI crawlers, including robots.txt access and llms.txt, use the free AI visibility checker at /tools/ai-visibility-checker.",
         ],
       },
@@ -619,7 +619,7 @@ export const BLOG_POSTS: BlogPost[] = [
           "Assistants draw on the sources they can read for a market. For India that often means local directories, marketplaces, news and review sites, so the brands named can differ from the global ones. Customers also ask in different languages and phrasings, which changes what comes back.",
         body: [
           "A global brand ranking well in the United States can be missing for Indian questions, and a strong local brand can outrank it. Test the Indian market directly rather than assuming.",
-          "That is why MentionIndex lets you frame prompts for any of 16 markets. For Indian brands the first step is to frame the set for India and keep it fixed. We do not claim any engine treats India in a particular way: run the same prompts and read the answers.",
+          "That is why Metrix lets you frame prompts for any of 16 markets. For Indian brands the first step is to frame the set for India and keep it fixed. We do not claim any engine treats India in a particular way: run the same prompts and read the answers.",
         ],
       },
       {
@@ -657,7 +657,7 @@ export const BLOG_POSTS: BlogPost[] = [
         answer:
           "Many Indian brands run more than one domain, such as a .in site and a .com site, or trade under a short name and a legal name. If the tool only recognises one, mentions and citations to the others are missed. Configure every alias so all of them count as you.",
         body: [
-          "In MentionIndex, citations to your own domain, including regional aliases you configure, are counted as yours. Brand names are matched deterministically against the answer text, so a spelling you have listed will be recognised.",
+          "In Metrix, citations to your own domain, including regional aliases you configure, are counted as yours. Brand names are matched deterministically against the answer text, so a spelling you have listed will be recognised.",
         ],
       },
       {
@@ -665,7 +665,7 @@ export const BLOG_POSTS: BlogPost[] = [
         answer:
           "They are the brands the assistants actually name, which may include local players and marketplaces you never listed. Track discovered brands, not only the rivals you already know, and decide which ones to treat as competitors and which to exclude.",
         body: [
-          "MentionIndex discovers the brands named in each answer automatically, including ones you did not add, so a new local competitor shows up in the data.",
+          "Metrix discovers the brands named in each answer automatically, including ones you did not add, so a new local competitor shows up in the data.",
         ],
       },
       {
@@ -674,7 +674,7 @@ export const BLOG_POSTS: BlogPost[] = [
           "Run a fixed set of Indian questions on ChatGPT, Gemini, Claude and Perplexity at a regular interval. Record whether you are named, your position, how you are described and which sources are cited. Compare against the competitors that appear for India and review monthly.",
         body: [
           "Read the scores per engine and per topic, open the stored answers behind any number, and act on the questions where a competitor is named and you are not. Because answers vary between runs, judge visibility as a rate over a fixed prompt set, not a single screenshot.",
-          "MentionIndex works for Indian brands, with GST shown on invoices, and runs against the assistants' official APIs. Use a trial with your own questions to see where you stand.",
+          "Metrix works for Indian brands, with GST shown on invoices, and runs against the assistants' official APIs. Use a trial with your own questions to see where you stand.",
         ],
       },
     ],
@@ -699,7 +699,7 @@ export const BLOG_POSTS: BlogPost[] = [
     related: [
       { href: "/compare/best-ai-visibility-tools-india", label: "Compare AI visibility tools in India" },
       { href: "/blog/choose-prompts-to-track-ai-visibility", label: "How to choose prompts to track" },
-      { href: "/compare/mentionindex-pricing-india", label: "MentionIndex pricing in India" },
+      { href: "/compare/metrix-pricing-india", label: "Metrix pricing in India" },
     ],
   },
   {
@@ -752,7 +752,7 @@ export const BLOG_POSTS: BlogPost[] = [
         answer:
           "Because search changes the input. An answer built from retrieved pages reflects what those pages say, while one built only from training reflects older, general knowledge. The chat app and the API can also make different choices, so a result you see in one may not match the other.",
         body: [
-          "That is why MentionIndex runs checks on the official provider APIs with web search turned on and records which sources came back, so the sources behind each answer are stored with it.",
+          "That is why Metrix runs checks on the official provider APIs with web search turned on and records which sources came back, so the sources behind each answer are stored with it.",
           "We do not claim that this is identical to what any one person sees in a chat app. It is a consistent, repeatable measurement, which is what makes a trend meaningful.",
         ],
       },
@@ -879,7 +879,7 @@ export const BLOG_POSTS: BlogPost[] = [
           "List the domains cited across all answers and count how often each appears. The most repeated ones are where your category is being described. Those sites, whether reviews, directories, news or competitors, become your priority list for earning a mention.",
         body: [
           "Also note which competitors are named most often and how they are described. That is the standard you are being compared against.",
-          "MentionIndex records the cited sources for every answer and ranks the domains, so you can see where to earn mentions without counting by hand.",
+          "Metrix records the cited sources for every answer and ranks the domains, so you can see where to earn mentions without counting by hand.",
         ],
       },
       {

@@ -69,7 +69,7 @@ const ACCOUNT_NAV: NavItem[] = [
   { title: "Plans & billing", href: "/billing", icon: CreditCard },
 ];
 
-export function AppSidebarNav({ orgId, projectBase, plan }: { orgId: string | null; projectBase: string | null; plan?: string | null }) {
+export function AppSidebarNav({ orgId, projectBase, plan, currentPath }: { orgId: string | null; projectBase: string | null; plan?: string | null; currentPath?: string }) {
   const { state, isMobile, setOpenMobile } = useSidebar();
-  return <SidebarLight items={orgId ? buildNav(orgId, projectBase, plan) : ACCOUNT_NAV} collapsed={state === "collapsed" && !isMobile} onNavigate={() => { if (isMobile) setOpenMobile(false); }} />;
+  return <SidebarLight items={orgId ? buildNav(orgId, projectBase, plan) : ACCOUNT_NAV} collapsed={state === "collapsed" && !isMobile} onNavigate={() => { if (isMobile) setOpenMobile(false); }} currentPath={currentPath} />;
 }

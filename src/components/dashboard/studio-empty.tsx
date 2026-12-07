@@ -51,7 +51,7 @@ function SectionHead({ eyebrow, title, body, accent }: { eyebrow: string; title:
   return (
     <div className="max-w-2xl">
       <Eyebrow accent={accent}>{eyebrow}</Eyebrow>
-      <h2 className="mt-3 text-[26px] leading-[1.1] font-bold tracking-[-0.03em] text-balance text-text sm:text-[32px]">
+      <h2 className="font-display mt-3 text-[26px] leading-[1.1] font-bold tracking-[-0.03em] text-balance text-text sm:text-[32px]">
         {typeof title === "string" ? <DecodeText text={title} /> : title}
       </h2>
       {body && <p className="mt-2.5 text-[15px] leading-relaxed text-pretty text-text-muted">{body}</p>}
@@ -87,7 +87,7 @@ function CreateSubmit({ ready }: { ready: boolean }) {
       type="submit"
       disabled={!ready || pending}
       className={`group/btn inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-semibold transition-[transform,background-color,color,box-shadow] active:scale-[0.98] disabled:cursor-not-allowed ${
-        ready || pending ? "bg-text text-paper shadow-[0_14px_30px_-14px_rgba(29,29,31,0.75)]" : "bg-transparent text-text-muted ring-1 ring-line ring-inset"
+        ready || pending ? "bg-text text-paper shadow-[0_14px_30px_-14px_rgba(23,26,31,0.75)]" : "bg-transparent text-text-muted ring-1 ring-line ring-inset"
       }`}
     >
       {pending ? (
@@ -149,7 +149,7 @@ function WorkspacePreview({ name }: { name: string }) {
   const nav = ["Overview", "Prompts", "Competitors", "Citations", "Reports"];
 
   return (
-    <div className="relative overflow-hidden rounded-[22px] border border-line bg-paper shadow-[0_40px_80px_-40px_rgba(29,29,31,0.45),0_8px_24px_-16px_rgba(29,29,31,0.25)]">
+    <div className="relative overflow-hidden rounded-[22px] border border-line bg-paper shadow-[0_40px_80px_-40px_rgba(23,26,31,0.45),0_8px_24px_-16px_rgba(23,26,31,0.25)]">
       <div className="flex items-center gap-2 border-b border-line bg-canvas/70 px-4 py-2.5">
         <span className="h-2.5 w-2.5 rounded-full bg-line" />
         <span className="h-2.5 w-2.5 rounded-full bg-line" />
@@ -271,7 +271,7 @@ function Hero({
             <span className="truncate text-[12.5px] text-text-muted">Signed in as {userEmail}</span>
           </span>
 
-          <h1 className="mt-6 text-[36px] leading-[1.05] font-bold tracking-[-0.04em] text-balance text-text sm:text-[48px]">
+          <h1 className="font-display mt-6 text-[36px] leading-[1.05] font-bold tracking-[-0.04em] text-balance text-text sm:text-[48px]">
             Welcome, {firstNameOf(displayName)}.{" "}
             <span className="bg-clip-text text-transparent" style={{ backgroundImage: BRAND_GRADIENT }}>
               One step left.
@@ -287,7 +287,7 @@ function Hero({
 
           <form
             action={createOrg}
-            className="mt-7 max-w-lg rounded-[22px] border border-line bg-paper p-5 shadow-[0_24px_50px_-32px_rgba(29,29,31,0.45)] transition-[border-color,box-shadow] focus-within:border-text-faint focus-within:shadow-[0_0_0_4px_var(--color-signal-wash),0_24px_50px_-32px_rgba(29,29,31,0.45)]"
+            className="mt-7 max-w-lg rounded-[22px] border border-line bg-paper p-5 shadow-[0_24px_50px_-32px_rgba(23,26,31,0.45)] transition-[border-color,box-shadow] focus-within:border-text-faint focus-within:shadow-[0_0_0_4px_var(--color-signal-wash),0_24px_50px_-32px_rgba(23,26,31,0.45)]"
           >
             <label htmlFor="studio-workspace-name" className="text-[12px] font-semibold tracking-[0.12em] text-text-faint uppercase">
               Workspace name
@@ -303,7 +303,7 @@ function Hero({
               placeholder={NAME_EXAMPLES[exampleIndex]}
               autoComplete="organization"
               maxLength={80}
-              className="mt-1.5 w-full bg-transparent text-[26px] leading-tight font-bold tracking-[-0.03em] text-text caret-engine-gemini placeholder:font-semibold placeholder:text-text-faint/50 focus:outline-none"
+              className="font-display mt-1.5 w-full bg-transparent text-[26px] leading-tight font-bold tracking-[-0.03em] text-text caret-engine-gemini placeholder:font-semibold placeholder:text-text-faint/50 focus:outline-none"
             />
             <span aria-hidden className="mt-2 block h-[3px] rounded-full transition-opacity duration-300" style={{ backgroundImage: BRAND_GRADIENT, opacity: ready || focused ? 1 : 0.35 }} />
             <p className="mt-3 text-[13px] leading-relaxed text-text-muted">Usually your brand, company or a client&apos;s name. You can rename it later.</p>
@@ -684,7 +684,7 @@ function MetricsExplorer() {
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <p className="text-[13px] font-semibold text-text-muted">{metric.label}</p>
-              <p className="mt-1 text-[36px] leading-none font-bold tracking-[-0.04em] text-text tabular-nums">{metric.value}</p>
+              <p className="font-display mt-1 text-[36px] leading-none font-bold tracking-[-0.04em] text-text tabular-nums">{metric.value}</p>
             </div>
             <SampleTag />
           </div>
@@ -727,7 +727,7 @@ function ReadinessCheck({ onStart }: { onStart: () => void }) {
     yes <= 1
       ? { label: "Flying blind", color: "var(--color-chart-negative)", body: "Right now you can't see what AI tells your buyers. One check changes that." }
       : yes <= 3
-        ? { label: "Partial view", color: "var(--color-chart-neutral)", body: "You've got some signal. MentionIndex fills the gaps and keeps it consistent." }
+        ? { label: "Partial view", color: "var(--color-chart-neutral)", body: "You've got some signal. Metrix fills the gaps and keeps it consistent." }
         : { label: "Ahead of most", color: "var(--color-chart-positive)", body: "You already think this way. Now measure it on a fixed prompt set, every time." };
   const gaps = READINESS.filter((_, i) => answers[i] === false);
   const pct = Math.round((yes / READINESS.length) * 100);
@@ -963,7 +963,7 @@ export function StudioEmpty({
           }}
         />
         <Sparkles className="mx-auto h-6 w-6 text-white/70" />
-        <h2 className="mx-auto mt-4 max-w-[20ch] text-[30px] leading-[1.08] font-bold tracking-[-0.03em] sm:text-[38px]">One step left, {firstNameOf(displayName)}.</h2>
+        <h2 className="font-display mx-auto mt-4 max-w-[20ch] text-[30px] leading-[1.08] font-bold tracking-[-0.03em] sm:text-[38px]">One step left, {firstNameOf(displayName)}.</h2>
         <p className="mx-auto mt-3 max-w-md text-[15px] text-white/60">Create your workspace and your first report is about three minutes away.</p>
         <button
           type="button"

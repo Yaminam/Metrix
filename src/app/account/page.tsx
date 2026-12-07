@@ -70,7 +70,7 @@ export default async function AccountPage() {
         </Link>
 
         {/* Hero */}
-        <section className="relative isolate mt-4 overflow-hidden rounded-[28px] border border-line bg-paper px-6 py-8 shadow-[0_40px_80px_-56px_rgba(29,29,31,0.45)] sm:px-10 sm:py-10">
+        <section className="relative isolate mt-4 overflow-hidden rounded-[28px] border border-line bg-paper px-6 py-8 shadow-[0_40px_80px_-56px_rgba(23,26,31,0.45)] sm:px-10 sm:py-10">
           <div
             aria-hidden
             className="pointer-events-none absolute inset-0 -z-20 opacity-[0.14] blur-[70px]"
@@ -84,11 +84,11 @@ export default async function AccountPage() {
           />
           <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex min-w-0 items-center gap-5">
-              <span className="rounded-full p-1 ring-1 ring-line shadow-[0_12px_30px_-12px_rgba(29,29,31,0.45)]">
+              <span className="rounded-full p-1 ring-1 ring-line shadow-[0_12px_30px_-12px_rgba(23,26,31,0.45)]">
                 <EntityAvatar name={email} text={(displayName ?? email).slice(0, 1).toUpperCase()} size="xl" shape="circle" className="!h-16 !w-16 !text-[22px]" />
               </span>
               <div className="min-w-0">
-                <h1 className="truncate text-[28px] leading-tight font-bold tracking-[-0.04em] text-text sm:text-[34px]">{displayName ?? email}</h1>
+                <h1 className="font-display truncate text-[28px] leading-tight font-bold tracking-[-0.04em] text-text sm:text-[34px]">{displayName ?? email}</h1>
                 <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-text-muted">
                   <span className="inline-flex items-center gap-1.5"><Mail className="h-3.5 w-3.5" />{email}</span>
                   <span className="inline-flex items-center gap-1.5"><CalendarDays className="h-3.5 w-3.5" />Joined {formatDate(user.created_at)}</span>
@@ -121,7 +121,7 @@ export default async function AccountPage() {
           <SettingsNav items={SECTIONS} label="Account sections" />
 
           <div className="min-w-0 space-y-6">
-            <Section id="profile" title="Profile" description="How you appear across MentionIndex.">
+            <Section id="profile" title="Profile" description="How you appear across Metrix.">
               <div className="divide-y divide-line">
                 <Row label="Display name" hint="Shown in greetings and to your teammates.">
                   <UsernameForm current={usernameOf(user.user_metadata) ?? suggestUsername(accountName(user.user_metadata) ?? undefined, email)} />
@@ -167,13 +167,13 @@ export default async function AccountPage() {
             </Section>
 
             <Section id="plan" title="Plan & billing" description="One plan and credit balance for every workspace you own.">
-              <div className="relative overflow-hidden rounded-2xl bg-[#0c0d11] p-6 text-white ring-1 ring-white/10">
+              <div className="relative overflow-hidden rounded-2xl bg-[#171A1F] p-6 text-white ring-1 ring-white/10">
                 <div aria-hidden className="pointer-events-none absolute -top-24 -right-16 h-64 w-64 rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--color-engine-gemini)_45%,transparent),transparent_65%)] opacity-60 blur-2xl" />
                 <div aria-hidden className="pointer-events-none absolute -bottom-28 -left-10 h-56 w-56 rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--color-chart-positive)_40%,transparent),transparent_65%)] opacity-40 blur-2xl" />
                 <div className="relative flex flex-wrap items-start justify-between gap-5">
                   <div>
                     <p className="text-[11px] font-semibold tracking-[0.16em] text-white/50 uppercase">Current plan</p>
-                    <p className="mt-1.5 text-[28px] leading-none font-bold tracking-[-0.03em]">{planName}</p>
+                    <p className="font-display mt-1.5 text-[28px] leading-none font-bold tracking-[-0.03em]">{planName}</p>
                     <p className="mt-2 text-[12.5px] text-white/60">
                       {isTrial
                         ? account?.trial_ends_at ? `Trial ends ${formatDate(account.trial_ends_at as string)}` : "Upgrade to unlock every engine"
@@ -184,7 +184,7 @@ export default async function AccountPage() {
                     <Link href="/billing#plans" className="inline-flex h-10 items-center rounded-xl border border-white/20 px-4 text-[13px] font-medium text-white transition-colors hover:bg-white/10">
                       {isTrial ? "See plans" : "Change plan"}
                     </Link>
-                    <Link href="/billing" className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-white px-4 text-[13px] font-semibold text-[#0c0d11] transition-opacity hover:opacity-90">
+                    <Link href="/billing" className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-white px-4 text-[13px] font-semibold text-[#171A1F] transition-opacity hover:opacity-90">
                       Billing<ArrowUpRight className="h-3.5 w-3.5" />
                     </Link>
                   </div>
@@ -200,7 +200,7 @@ export default async function AccountPage() {
                     </div>
                     {creditPct != null && !isTrial && (
                       <span className="mt-2.5 block h-1.5 overflow-hidden rounded-full bg-white/10">
-                        <span className="block h-full rounded-full bg-[#8ee0a8]" style={{ width: `${creditPct}%` }} />
+                        <span className="block h-full rounded-full bg-[#F05A36]" style={{ width: `${creditPct}%` }} />
                       </span>
                     )}
                     {credits?.nextReset && <p className="mt-2 text-[11.5px] text-white/45">Refills {formatDate(credits.nextReset)} · shared by all your workspaces</p>}
@@ -220,7 +220,7 @@ export default async function AccountPage() {
                 <ul className="grid gap-3 sm:grid-cols-2">
                   {workspaces.map((ws) => (
                     <li key={ws.id}>
-                      <Link href={`/orgs/${ws.id}/settings`} className="group flex items-center justify-between gap-3 rounded-2xl border border-line bg-paper px-4 py-3.5 transition-[border-color,box-shadow] hover:border-text-faint/50 hover:shadow-[0_16px_32px_-24px_rgba(29,29,31,0.45)]">
+                      <Link href={`/orgs/${ws.id}/settings`} className="group flex items-center justify-between gap-3 rounded-2xl border border-line bg-paper px-4 py-3.5 transition-[border-color,box-shadow] hover:border-text-faint/50 hover:shadow-[0_16px_32px_-24px_rgba(23,26,31,0.45)]">
                         <span className="flex min-w-0 items-center gap-3">
                           <EntityAvatar name={ws.name} size="md" />
                           <span className="min-w-0">

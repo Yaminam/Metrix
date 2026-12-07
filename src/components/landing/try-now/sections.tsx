@@ -12,7 +12,7 @@ import { IndustryExplorer } from "./industry-explorer";
 import { TestimonialCarousel } from "./testimonial-carousel";
 import { TryNowFinalCtaPanel } from "./final-cta";
 import { getPlatformFacts } from "@/lib/marketing-content";
-import { SIGNAL_GREEN } from "@/components/brand/logo";
+import { BRAND_ORANGE } from "@/components/brand/logo";
 
 /**
  * Skeleton for /platform/try-now. Section order follows the inspo layout:
@@ -31,7 +31,7 @@ export function TryNowHero({ isAuthenticated }: { isAuthenticated: boolean }) {
         <h1 className="mt-5 max-w-3xl text-[38px] leading-[1.05] font-bold tracking-[-0.035em] text-balance text-text sm:text-[58px]">
           Be the brand{" "}
           <span className="relative isolate whitespace-nowrap">
-            <span aria-hidden className="absolute inset-x-0 bottom-[0.08em] -z-10 h-[0.32em] rounded-full" style={{ backgroundColor: SIGNAL_GREEN }} />
+            <span aria-hidden className="absolute inset-x-0 bottom-[0.08em] -z-10 h-[0.32em] rounded-full" style={{ backgroundColor: BRAND_ORANGE }} />
             AI recommends
           </span>
         </h1>
@@ -190,7 +190,7 @@ export function Testimonials() {
   return (
     <Section full={false} tone="paper">
       <Container>
-        <RevealHeading eyebrow="Customers" title="Teams already showing up in AI answers" description="How brands use MentionIndex to get named, ranked and recommended." />
+        <RevealHeading eyebrow="Customers" title="Teams already showing up in AI answers" description="How brands use Metrix to get named, ranked and recommended." />
         <TestimonialCarousel />
       </Container>
     </Section>

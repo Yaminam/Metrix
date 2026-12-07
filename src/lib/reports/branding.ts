@@ -1,7 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { reportsAllowed } from "./plan-gate";
 
-/** How a workspace's reports look to its clients (white-label). Absent = MentionIndex branding. */
+/** How a workspace's reports look to its clients (white-label). Absent = Metrix branding. */
 export type ReportBranding = {
   displayName: string | null;
   logoUrl: string | null;
@@ -34,7 +34,7 @@ export function cleanBranding(input: BrandingInput): { ok: true; value: ReportBr
 
   const hide = input.hidePlatformBranding === true || input.hidePlatformBranding === "on" || input.hidePlatformBranding === "true";
   // Hiding our name leaves the report unbranded unless the agency puts its own name on it.
-  if (hide && !displayName) return { ok: false, error: "Add your name before hiding MentionIndex branding." };
+  if (hide && !displayName) return { ok: false, error: "Add your name before hiding Metrix branding." };
 
   return {
     ok: true,
@@ -44,7 +44,7 @@ export function cleanBranding(input: BrandingInput): { ok: true; value: ReportBr
 
 /**
  * The workspace's white-label branding, or NO_BRANDING. White-label is a paid feature: a workspace that
- * downgraded keeps its saved row, but reports (public links included) show MentionIndex branding again until
+ * downgraded keeps its saved row, but reports (public links included) show Metrix branding again until
  * it is on a paid plan.
  */
 export async function loadBranding(db: SupabaseClient, orgId: string): Promise<ReportBranding> {

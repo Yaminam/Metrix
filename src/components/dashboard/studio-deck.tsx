@@ -315,7 +315,7 @@ export function DeckStage({
             type="button"
             onClick={() => goTo(index - 1)}
             aria-label={`Back: ${panels[index - 1].label}`}
-            className="absolute top-1/2 left-0 z-20 hidden h-12 w-10 -translate-y-1/2 md:grid place-items-center rounded-r-2xl border border-l-0 border-line bg-paper/95 text-text-muted shadow-[0_18px_40px_-20px_rgba(29,29,31,0.55)] transition-colors hover:bg-paper hover:text-text"
+            className="absolute top-1/2 left-0 z-20 hidden h-12 w-10 -translate-y-1/2 md:grid place-items-center rounded-r-2xl border border-l-0 border-line bg-paper/95 text-text-muted shadow-[0_18px_40px_-20px_rgba(23,26,31,0.55)] transition-colors hover:bg-paper hover:text-text"
           >
             <ChevronLeft className="h-4 w-4" strokeWidth={2.5} />
           </button>
@@ -324,7 +324,7 @@ export function DeckStage({
         {!explored && count > 1 && (
           <div
             aria-hidden
-            className="pointer-events-none absolute bottom-4 left-1/2 z-20 hidden -translate-x-1/2 items-center gap-2.5 rounded-full border border-line bg-paper/95 py-1.5 pr-3.5 pl-2 text-[12.5px] text-text-muted shadow-[0_10px_30px_-18px_rgba(29,29,31,0.5)] md:flex"
+            className="pointer-events-none absolute bottom-4 left-1/2 z-20 hidden -translate-x-1/2 items-center gap-2.5 rounded-full border border-line bg-paper/95 py-1.5 pr-3.5 pl-2 text-[12.5px] text-text-muted shadow-[0_10px_30px_-18px_rgba(23,26,31,0.5)] md:flex"
           >
             <span className="relative grid h-7 w-[18px] place-items-start justify-center rounded-full border-[1.5px] border-text-faint pt-1">
               <span className="animate-wheel-dot block h-1.5 w-[3px] rounded-full bg-text-muted" />
@@ -335,7 +335,7 @@ export function DeckStage({
         {!explored && count > 1 && (
           <div
             aria-hidden
-            className="pointer-events-none absolute bottom-3 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-line bg-paper/95 px-3 py-1.5 text-[12px] whitespace-nowrap text-text-muted shadow-[0_10px_30px_-18px_rgba(29,29,31,0.5)] md:hidden"
+            className="pointer-events-none absolute bottom-3 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-line bg-paper/95 px-3 py-1.5 text-[12px] whitespace-nowrap text-text-muted shadow-[0_10px_30px_-18px_rgba(23,26,31,0.5)] md:hidden"
           >
             Swipe to explore {count - 1} more screens
             <span className="animate-nudge-x flex items-center text-text">
@@ -422,7 +422,7 @@ export function DeckStage({
             type="button"
             onClick={() => goTo(index + 1)}
             disabled={!next}
-            className="group relative inline-flex h-10 shrink-0 items-center gap-2 rounded-full bg-text pr-4 pl-5 text-sm font-semibold text-paper shadow-[0_12px_26px_-12px_rgba(29,29,31,0.7)] transition-[transform,opacity] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-30"
+            className="group relative inline-flex h-10 shrink-0 items-center gap-2 rounded-full bg-text pr-4 pl-5 text-sm font-semibold text-paper shadow-[0_12px_26px_-12px_rgba(23,26,31,0.7)] transition-[transform,opacity] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-30"
           >
             {!explored && next && !reduce && (
               <span aria-hidden className="pointer-events-none absolute inset-0 animate-ping rounded-full bg-text opacity-20 [animation-duration:2s]" />

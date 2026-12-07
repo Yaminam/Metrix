@@ -47,7 +47,7 @@ export function ReportFinalCta({ isAuthenticated }: { isAuthenticated: boolean }
                 <form
                   action="/platform/get-a-free-brand-report/report"
                   method="get"
-                  className="flex flex-col gap-2 rounded-[22px] border border-line bg-paper p-1.5 shadow-[0_18px_40px_-24px_rgba(29,29,31,0.45)] transition-shadow focus-within:shadow-[0_0_0_5px_rgba(17,17,17,0.06),0_18px_40px_-24px_rgba(29,29,31,0.45)] sm:flex-row sm:items-center sm:rounded-full"
+                  className="flex flex-col gap-2 rounded-[22px] border border-line bg-paper p-1.5 shadow-[0_18px_40px_-24px_rgba(23,26,31,0.45)] transition-shadow focus-within:shadow-[0_0_0_5px_rgba(17,17,17,0.06),0_18px_40px_-24px_rgba(23,26,31,0.45)] sm:flex-row sm:items-center sm:rounded-full"
                 >
                   <div className="flex min-w-0 flex-1 items-center gap-2">
                     <Globe className="ml-3.5 h-4 w-4 shrink-0 text-text-faint" />

@@ -30,7 +30,7 @@ function Stat({ icon: Icon, label, value, caption }: { icon: React.ComponentType
         </span>
         {label}
       </p>
-      <p className="mt-3 text-3xl leading-none font-bold tracking-tight text-text tabular-nums">{value}</p>
+      <p className="font-display mt-3 text-3xl leading-none font-bold tracking-tight text-text tabular-nums">{value}</p>
       <p className="mt-2 text-xs text-text-muted">{caption}</p>
     </div>
   );
@@ -41,7 +41,7 @@ function Card({ item, base }: { item: Improvement; base: string }) {
   const StatusIcon = status.icon;
   return (
     <li>
-      <details className="group rounded-2xl border border-line bg-paper open:shadow-[0_8px_24px_-18px_rgba(29,29,31,0.4)]">
+      <details className="group rounded-2xl border border-line bg-paper open:shadow-[0_8px_24px_-18px_rgba(23,26,31,0.4)]">
         <summary className="flex cursor-pointer list-none items-start gap-3 p-4 marker:content-none [&::-webkit-details-marker]:hidden">
           <StatusIcon className={`mt-0.5 h-4.5 w-4.5 shrink-0 ${status.style}`} aria-hidden />
           <div className="min-w-0 flex-1">
@@ -123,7 +123,7 @@ export function ImprovementsView({
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-2xl leading-tight font-bold tracking-tight text-text sm:text-3xl">Improvements</h1>
+        <h1 className="font-display text-2xl leading-tight font-bold tracking-tight text-text sm:text-3xl">Improvements</h1>
         <p className="mt-1 max-w-2xl text-sm text-text-muted">
           Everything that can make {brandName} easier for AI assistants to find, understand and name. Items marked <span className="font-medium text-text">To do</span> come from your own
           scan and checks; <span className="font-medium text-text">Review yourself</span> items are proven practices we can&apos;t measure for you.

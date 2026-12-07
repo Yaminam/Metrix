@@ -24,10 +24,10 @@ export default async function LoginPage(props: {
 
   return (
     <AuthShell>
-      <h1 className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-text">
+      <h1 className="mx-title text-[32px] text-text">
         Welcome back
       </h1>
-      <p className="mt-2 text-[15px] text-text-muted">Log in to your MentionIndex account.</p>
+      <p className="mt-2 text-[15px] text-text-muted">Log in to your Metrix account.</p>
 
       {error && (
         <div className="mt-5">

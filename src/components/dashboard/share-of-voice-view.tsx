@@ -49,7 +49,7 @@ export function ShareOfVoiceView({
   const header = (
     <div className="flex flex-wrap items-end justify-between gap-4">
       <div>
-        <h1 className="text-2xl sm:text-3xl leading-tight font-bold tracking-tight text-text">Share of Voice</h1>
+        <h1 className="font-display text-2xl sm:text-3xl leading-tight font-bold tracking-tight text-text">Share of Voice</h1>
         <p className="mt-1 text-sm text-text-muted">
           How often {brandName} is mentioned relative to its tracked competitors - last {days} days.
         </p>
@@ -80,7 +80,7 @@ export function ShareOfVoiceView({
   const colorByName = new Map<string, string>();
   let shade = 0;
   for (const s of metrics.trendSeries) {
-    colorByName.set(s.name, s.name === brandName ? "var(--color-text)" : MONO_SHADES[shade++ % MONO_SHADES.length]);
+    colorByName.set(s.name, s.name === brandName ? "var(--color-signal)" : MONO_SHADES[shade++ % MONO_SHADES.length]);
   }
   const trendByName = new Map(metrics.trendSeries.map((s) => [s.name, s.values]));
 
@@ -110,7 +110,7 @@ export function ShareOfVoiceView({
                 <div className="flex items-start justify-between gap-4">
                   <div>
                     <Eyebrow>Your share of voice</Eyebrow>
-                    <p className="mt-5 text-6xl leading-none font-bold tracking-tight text-text tabular-nums">{yours?.pct ?? 0}%</p>
+                    <p className="font-display mt-5 text-6xl leading-none font-bold tracking-tight text-text tabular-nums">{yours?.pct ?? 0}%</p>
                     <div className="mt-4 flex items-center gap-2">
                       <DeltaChip value={shareDelta} suffix=" pts" />
                     </div>
@@ -196,12 +196,12 @@ export function ShareOfVoiceView({
                   <li
                     key={row.name}
                     className={`grid grid-cols-[28px_32px_minmax(0,1fr)_56px] items-center gap-3 rounded-xl px-2 py-2 sm:grid-cols-[28px_32px_minmax(0,170px)_minmax(0,1fr)_56px] sm:gap-4 ${
-                      isYou ? "bg-canvas/70" : ""
+                      isYou ? "bg-signal-wash/60" : ""
                     }`}
                   >
                     <span
                       className={`grid h-7 w-7 place-items-center rounded-full text-xs font-semibold tabular-nums ${
-                        isYou ? "bg-text text-paper" : "bg-canvas text-text-muted"
+                        isYou ? "bg-signal text-white" : "bg-canvas text-text-muted"
                       }`}
                     >
                       {i + 1}
@@ -210,7 +210,7 @@ export function ShareOfVoiceView({
                     <span className={`truncate text-sm ${isYou ? "font-semibold text-text" : "text-text"}`}>{labelFor(row.name)}</span>
                     <span className="col-span-4 col-start-2 h-2 overflow-hidden rounded-full bg-canvas sm:col-span-1 sm:col-start-auto">
                       <span
-                        className={`block h-full rounded-full ${isYou ? "bg-text" : "bg-text-faint"}`}
+                        className={`block h-full rounded-full ${isYou ? "bg-signal" : "bg-text-faint/70"}`}
                         style={{ width: `${Math.min(100, row.pct)}%` }}
                       />
                     </span>
@@ -256,7 +256,7 @@ export function ShareOfVoiceView({
                           <Sparkline
                             values={trendByName.get(row.name) ?? []}
                             fill={false}
-                            stroke={isYou ? "var(--color-text)" : "var(--color-text-faint)"}
+                            stroke={isYou ? "var(--color-signal)" : "var(--color-text-faint)"}
                             strokeWidth={isYou ? 2 : 1.5}
                             className="h-7 w-32"
                           />

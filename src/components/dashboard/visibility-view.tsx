@@ -167,7 +167,7 @@ function StatCard({
       </p>
       <div className="mt-3 flex items-end justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
-          <p className="text-[34px] leading-none font-bold tracking-tight whitespace-nowrap text-text tabular-nums">{value}</p>
+          <p className="font-display text-[34px] leading-none font-bold tracking-tight whitespace-nowrap text-text tabular-nums">{value}</p>
           <div className="min-w-0 space-y-1">
             {chip}
             <p className="text-xs text-text-muted">{caption}</p>
@@ -336,7 +336,7 @@ export function VisibilityView({
         <div className="relative flex flex-wrap items-center justify-between gap-4 sm:gap-6 px-4 sm:px-6 py-6 sm:px-8 sm:py-7">
           <div className="flex min-w-0 items-center gap-4">
             {domain ? (
-              <span className="grid h-16 w-16 shrink-0 place-items-center surface-panel shadow-[0_10px_24px_-16px_rgba(29,29,31,0.4)]">
+              <span className="grid h-16 w-16 shrink-0 place-items-center surface-panel shadow-[0_10px_24px_-16px_rgba(23,26,31,0.4)]">
                 {/* eslint-disable-next-line @next/next/no-img-element -- remote favicon, not worth next/image's overhead */}
                 <img
                   src={`https://www.google.com/s2/favicons?sz=128&domain=${domain}`}
@@ -354,7 +354,7 @@ export function VisibilityView({
             )}
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2.5">
-                <h1 className="text-[28px] leading-tight font-bold tracking-tight text-text">{brandName}</h1>
+                <h1 className="font-display text-[28px] leading-tight font-bold tracking-tight text-text">{brandName}</h1>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-paper px-2.5 py-0.5 text-xs font-medium text-text-muted">
                   <span className="h-1.5 w-1.5 rounded-full bg-chart-positive" />
                   Active
@@ -508,7 +508,7 @@ export function VisibilityView({
                 {rankedEngines.map((e, i) => (
                   <div
                     key={e.id}
-                    className="rounded-xl border border-line bg-paper px-4 py-3.5 transition-shadow hover:shadow-[0_6px_18px_-12px_rgba(29,29,31,0.35)]"
+                    className="rounded-xl border border-line bg-paper px-4 py-3.5 transition-shadow hover:shadow-[0_6px_18px_-12px_rgba(23,26,31,0.35)]"
                   >
                     <div className="flex items-center justify-between gap-3">
                       <span className="flex min-w-0 items-center gap-2.5 text-sm font-medium text-text">
@@ -520,10 +520,10 @@ export function VisibilityView({
                           <span className="block text-[11px] font-normal text-text-faint">Rank #{i + 1}</span>
                         </span>
                       </span>
-                      <span className="text-lg font-bold tracking-tight text-text tabular-nums">{e.visibility}%</span>
+                      <span className="font-display text-xl font-extrabold tracking-[-0.03em] text-text tabular-nums">{e.visibility}%</span>
                     </div>
                     <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-canvas">
-                      <div className="h-full rounded-full bg-text" style={{ width: `${e.visibility}%` }} />
+                      <div className="h-full rounded-full" style={{ width: `${e.visibility}%`, backgroundColor: ENGINE_META[e.id as EngineId]?.colorVar ?? "var(--color-text)" }} />
                     </div>
                     <div className="mt-2.5 flex items-center justify-between gap-3">
                       <span className="truncate text-xs text-text-muted">
@@ -617,7 +617,7 @@ export function VisibilityView({
                           ) : (
                             <div className="flex items-center gap-3">
                               <div className="h-1.5 w-24 overflow-hidden rounded-full bg-canvas group-hover:bg-line">
-                                <div className="h-full rounded-full bg-text" style={{ width: `${p.visibility}%` }} />
+                                <div className="h-full rounded-full bg-signal" style={{ width: `${p.visibility}%` }} />
                               </div>
                               <span className="w-9 text-[13px] font-medium text-text tabular-nums">{p.visibility}%</span>
                             </div>
@@ -650,14 +650,6 @@ export function VisibilityView({
         </>
       )}
 
-      {/* Footer */}
-      <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t border-line pt-5 text-[13px]">
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
-          <span className="font-medium text-text">MentionIndex</span>
-          <span className="text-text-faint">Be seen. Be considered.</span>
-        </div>
-        <p className="text-text-faint">Your brand. Through the lens of AI.</p>
-      </div>
     </div>
   );
 }

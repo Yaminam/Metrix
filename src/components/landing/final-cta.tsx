@@ -35,7 +35,7 @@ export function FinalCta({
                 {isAuthenticated ? (
                   <Link
                     href="/dashboard"
-                    className="group inline-flex h-12 items-center gap-2 rounded-full bg-text px-7 text-[15px] font-medium text-paper shadow-[0_14px_30px_-14px_rgba(29,29,31,0.75)] transition-all active:scale-[0.98]"
+                    className="group inline-flex h-12 items-center gap-2 rounded-full bg-text px-7 text-[15px] font-medium text-paper shadow-[0_14px_30px_-14px_rgba(23,26,31,0.75)] transition-all active:scale-[0.98]"
                   >
                     Open your dashboard
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -44,7 +44,7 @@ export function FinalCta({
                   <>
                     <Link
                       href="/signup"
-                      className="group inline-flex h-12 items-center gap-2 rounded-full bg-text px-7 text-[15px] font-medium text-paper shadow-[0_14px_30px_-14px_rgba(29,29,31,0.75)] transition-all active:scale-[0.98]"
+                      className="group inline-flex h-12 items-center gap-2 rounded-full bg-text px-7 text-[15px] font-medium text-paper shadow-[0_14px_30px_-14px_rgba(23,26,31,0.75)] transition-all active:scale-[0.98]"
                     >
                       Start free
                       <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />

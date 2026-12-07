@@ -174,7 +174,7 @@ export function StatusPill({ tone = "gray", children, dot = true }: { tone?: key
   );
 }
 
-const AVATAR_TINTS = ["#eef0ff", "#e8f7ef", "#fff3e6", "#fdecef", "#e9f5f8", "#f1ecf8"];
+const AVATAR_TINTS = ["#fdeee9", "#eef0f3", "#e7ecf2", "#fbf1e3", "#f3f4f6", "#f6e6e0"];
 export function Avatar({ name, size = 28 }: { name: string; size?: number }) {
   const initials = name.split(/[\s@._-]+/).filter(Boolean).slice(0, 2).map((p) => p[0]?.toUpperCase()).join("") || "?";
   const tint = AVATAR_TINTS[[...name].reduce((a, c) => a + c.charCodeAt(0), 0) % AVATAR_TINTS.length];

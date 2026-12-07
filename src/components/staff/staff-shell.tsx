@@ -60,7 +60,7 @@ function Brand({ compact, adminBase }: { compact?: boolean; adminBase: string })
       <AppIcon className="size-8" />
       {!compact && (
         <span className="leading-tight">
-          <span className="block text-[14px] font-semibold tracking-tight text-text">MentionIndex</span>
+          <span className="block font-display text-[17px] font-extrabold lowercase leading-none tracking-[-0.05em] text-text">Metrix</span>
           <span className="block text-[10.5px] font-medium tracking-[0.14em] text-text-muted uppercase">Admin</span>
         </span>
       )}

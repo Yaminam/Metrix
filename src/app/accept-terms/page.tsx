@@ -30,7 +30,7 @@ export default async function AcceptTermsPage(props: {
 
   return (
     <AuthShell>
-      <h1 className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-text">
+      <h1 className="mx-title text-[32px] text-text">
         One last step
         <span className="block text-text-muted">to get started</span>
       </h1>

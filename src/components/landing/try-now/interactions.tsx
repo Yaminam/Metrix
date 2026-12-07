@@ -5,7 +5,7 @@ import Link from "next/link";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
-import { SIGNAL_GREEN } from "@/components/brand/logo";
+import { BRAND_ORANGE } from "@/components/brand/logo";
 import { EASE } from "../motion-primitives";
 
 /**
@@ -140,7 +140,7 @@ export function SpotlightTracker() {
 export function ScrollProgress() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 200, damping: 40, restDelta: 0.001 });
-  return <motion.div aria-hidden className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left will-change-transform" style={{ scaleX, backgroundColor: SIGNAL_GREEN }} />;
+  return <motion.div aria-hidden className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left will-change-transform" style={{ scaleX, backgroundColor: BRAND_ORANGE }} />;
 }
 
 export function RevealHeading({ eyebrow, title, description }: { eyebrow?: string; title: string; description?: string }) {
@@ -156,7 +156,7 @@ export function RevealHeading({ eyebrow, title, description }: { eyebrow?: strin
           transition={{ duration: 0.5, ease: EASE }}
           className="inline-flex items-center gap-2 rounded-full border border-line bg-paper px-3 py-1 text-[11px] font-semibold tracking-[0.16em] text-text-muted uppercase"
         >
-          <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: SIGNAL_GREEN }} />
+          <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: BRAND_ORANGE }} />
           {eyebrow}
         </motion.p>
       )}

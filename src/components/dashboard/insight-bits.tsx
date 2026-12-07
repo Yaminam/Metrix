@@ -103,7 +103,7 @@ export function PageHeader({ title, subtitle, children }: { title: string; subti
   return (
     <div className="flex flex-wrap items-end justify-between gap-4">
       <div className="min-w-0">
-        <h1 className="text-2xl leading-tight font-bold tracking-tight text-text sm:text-3xl">{title}</h1>
+        <h1 className="font-display text-2xl leading-tight font-bold tracking-tight text-text sm:text-3xl">{title}</h1>
         <p className="mt-1 text-sm text-text-muted">{subtitle}</p>
       </div>
       {children}

@@ -1,4 +1,4 @@
-# MentionIndex: on-demand, search-backed visibility (build spec)
+# Metrix: on-demand, search-backed visibility (build spec)
 
 Goal: work like Peec AI, but with (1) runs that start ONLY when a customer clicks Run, (2) official provider APIs with
 web search (no scraping, no new paid services), (3) plans measured in run credits, ~90% margin on API cost at full use.

@@ -2,9 +2,9 @@ import { Check, TriangleAlert, X } from "lucide-react";
 import type { CheckResult, ReadinessReport, Status } from "@/lib/readiness/check";
 
 const STATUS_STYLE: Record<Status, { color: string; label: string }> = {
-  pass: { color: "var(--color-engine-chatgpt)", label: "Pass" },
-  warn: { color: "var(--color-engine-claude)", label: "Improve" },
-  fail: { color: "#d64545", label: "Fix" },
+  pass: { color: "var(--color-chart-positive)", label: "Pass" },
+  warn: { color: "var(--color-amber)", label: "Improve" },
+  fail: { color: "var(--color-red)", label: "Fix" },
 };
 
 function StatusIcon({ status }: { status: Status }) {
@@ -18,7 +18,7 @@ function StatusIcon({ status }: { status: Status }) {
 }
 
 function ScoreRing({ score, grade }: { score: number; grade: string }) {
-  const color = score >= 85 ? "var(--color-engine-chatgpt)" : score >= 65 ? "var(--color-engine-gemini)" : score >= 40 ? "var(--color-engine-claude)" : "#d64545";
+  const color = score >= 85 ? "var(--color-chart-positive)" : score >= 65 ? "var(--color-signal)" : score >= 40 ? "var(--color-amber)" : "var(--color-red)";
   return (
     <div
       role="img"
@@ -27,7 +27,7 @@ function ScoreRing({ score, grade }: { score: number; grade: string }) {
       style={{ background: `conic-gradient(${color} ${score * 3.6}deg, var(--color-line) 0deg)` }}
     >
       <div className="flex h-[92px] w-[92px] flex-col items-center justify-center rounded-full bg-paper">
-        <span className="text-[30px] leading-none font-bold tracking-tight text-text">{score}</span>
+        <span className="font-display text-[30px] leading-none font-bold tracking-tight text-text">{score}</span>
         <span className="mt-1 text-[11px] text-text-faint">out of 100</span>
       </div>
     </div>
@@ -100,7 +100,7 @@ export function ReportBody({ report, children }: { report: ReadinessReport; chil
               <span
                 className="shrink-0 font-medium"
                 title={c.blockedPaths?.length ? `Blocked sections: ${c.blockedPaths.join(", ")}` : undefined}
-                style={{ color: c.status === "blocked" || c.status === "error" ? "#d64545" : c.status === "partial" ? "var(--color-engine-claude)" : c.status === "allowed" ? "var(--color-engine-chatgpt)" : "var(--color-text-faint)" }}
+                style={{ color: c.status === "blocked" || c.status === "error" ? "var(--color-red)" : c.status === "partial" ? "var(--color-amber)" : c.status === "allowed" ? "var(--color-chart-positive)" : "var(--color-text-faint)" }}
               >
                 {c.status === "unknown" ? "No rules" : c.status === "allowed" ? "Allowed" : c.status === "partial" ? "Partly blocked" : c.status === "error" ? "Server error" : "Blocked"}
               </span>

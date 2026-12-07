@@ -11,7 +11,7 @@ export default async function ResetPasswordPage(props: { searchParams: Promise<{
 
   return (
     <AuthShell>
-      <h1 className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-text">
+      <h1 className="mx-title text-[32px] text-text">
         Set a new password
       </h1>
       <p className="mt-2 text-[15px] text-text-muted">Choose a new password for your account.</p>

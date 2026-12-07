@@ -5,7 +5,7 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Check, Lock } from "lucide-react";
 import { ENGINE_META, MARKETED_ENGINES, TRIAL_ENGINE_IDS } from "@/lib/engines";
-import { SIGNAL_GREEN } from "@/components/brand/logo";
+import { BRAND_ORANGE } from "@/components/brand/logo";
 import { EngineLogo } from "../engine-logo";
 import { EASE } from "../motion-primitives";
 import { TryNowHeroBackdrop } from "./hero-backdrop";
@@ -46,12 +46,12 @@ export function TryNowFinalCtaPanel({ isAuthenticated }: { isAuthenticated: bool
         </PauseOffscreen>
         <div className="relative mx-auto flex max-w-2xl flex-col items-center px-6 py-16 text-center sm:py-24">
           <span className="inline-flex items-center gap-2 rounded-full border border-line bg-paper px-3.5 py-1 text-[12px] font-medium text-text-muted">
-            <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: SIGNAL_GREEN }} />
+            <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: BRAND_ORANGE }} />
             7-day free trial · no card
           </span>
           <h2 className="mt-6 text-[36px] leading-[1.02] font-bold tracking-[-0.04em] text-balance sm:text-[56px]">
             Ask AI about your brand.{" "}
-            <span style={{ color: SIGNAL_GREEN }}>Before</span>{" "}
+            <span style={{ color: BRAND_ORANGE }}>Before</span>{" "}
             your buyers do.
           </h2>
 
@@ -76,8 +76,8 @@ export function TryNowFinalCtaPanel({ isAuthenticated }: { isAuthenticated: bool
                 />
                 <button
                   type="submit"
-                  className="group inline-flex h-12 shrink-0 items-center justify-center gap-1.5 rounded-full px-5 sm:h-11 text-[14.5px] font-semibold text-[#111] transition-transform active:scale-[0.97]"
-                  style={{ backgroundColor: SIGNAL_GREEN }}
+                  className="group inline-flex h-12 shrink-0 items-center justify-center gap-1.5 rounded-full px-5 sm:h-11 text-[14.5px] font-semibold text-white transition-transform active:scale-[0.97]"
+                  style={{ backgroundColor: BRAND_ORANGE }}
                 >
                   Check my brand
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />

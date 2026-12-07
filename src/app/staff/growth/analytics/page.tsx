@@ -97,7 +97,7 @@ export default async function StaffAnalyticsPage() {
     <div className="space-y-8">
       <PageHeader
         title="Analytics"
-        description="Site traffic from MentionIndex's own cookieless counter, and product activity from the database."
+        description="Site traffic from Metrix's own cookieless counter, and product activity from the database."
         meta={<StatusPill tone="gray" dot={false}>Last {DAYS} days</StatusPill>}
       />
 

@@ -24,13 +24,13 @@ function MetricRow({ metric }: { metric: NonNullable<PlanStep["metric"]> }) {
         <span className="flex items-center gap-1.5 font-semibold tabular-nums">
           <span className="text-text">{metric.from}</span>
           <ArrowRight className="h-3 w-3 text-text-faint" aria-hidden />
-          <span className="text-chart-positive">{metric.to}</span>
+          <span className="font-semibold text-signal-strong">{metric.to}</span>
         </span>
       </div>
       {from !== null && to !== null && (
         <div className="relative mt-2 h-2 overflow-hidden rounded-full bg-canvas" aria-hidden>
-          <span className="absolute inset-y-0 left-0 rounded-full bg-chart-positive/25" style={{ width: `${Math.min(100, to)}%` }} />
-          <span className="absolute inset-y-0 left-0 rounded-full bg-text" style={{ width: `${Math.min(100, from)}%` }} />
+          <span className="absolute inset-y-0 left-0 rounded-full bg-signal/30" style={{ width: `${Math.min(100, to)}%` }} />
+          <span className="absolute inset-y-0 left-0 rounded-full bg-signal" style={{ width: `${Math.min(100, from)}%` }} />
         </div>
       )}
     </div>
@@ -40,7 +40,7 @@ function MetricRow({ metric }: { metric: NonNullable<PlanStep["metric"]> }) {
 function Step({ step, index, base, open }: { step: PlanStep; index: number; base: string; open: boolean }) {
   return (
     <li>
-      <details open={open} className="group rounded-2xl border border-line bg-paper transition-shadow open:shadow-[0_10px_28px_-20px_rgba(29,29,31,0.45)]">
+      <details open={open} className="group rounded-2xl border border-line bg-paper transition-shadow open:shadow-[0_10px_28px_-20px_rgba(23,26,31,0.45)]">
         <summary className="flex cursor-pointer list-none items-center gap-3 p-4 marker:content-none [&::-webkit-details-marker]:hidden">
           <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-text text-[12.5px] font-semibold text-paper">{index + 1}</span>
           <span className="min-w-0 flex-1">
@@ -48,7 +48,7 @@ function Step({ step, index, base, open }: { step: PlanStep; index: number; base
             {(step.lift || step.metric) && (
               <span className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11.5px]">
                 {step.lift && (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-chart-positive/10 px-2 py-0.5 font-medium text-chart-positive">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-signal-wash px-2 py-0.5 font-semibold text-signal-strong">
                     <TrendingUp className="h-3 w-3" aria-hidden />
                     {step.lift}
                   </span>
@@ -75,8 +75,8 @@ function Step({ step, index, base, open }: { step: PlanStep; index: number; base
             ))}
           </ul>
 
-          <div className="mt-4 rounded-xl border border-chart-positive/25 bg-chart-positive/8 p-3.5">
-            <p className="flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.1em] text-chart-positive uppercase">
+          <div className="mt-4 rounded-xl border border-signal/20 bg-signal-wash/60 p-3.5">
+            <p className="flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.1em] text-signal-strong uppercase">
               <Target className="h-3.5 w-3.5" aria-hidden />
               What should change
             </p>
@@ -111,7 +111,7 @@ export function ImprovementPlanCard({ plan, base }: { plan: ImprovementPlan; bas
             How to improve
             <span className="rounded-full bg-paper/80 px-2 py-0.5 tracking-normal normal-case text-text ring-1 ring-line">{tone.label}</span>
           </p>
-          <h2 id="improve-heading" className="mt-1 text-xl leading-tight font-semibold tracking-tight text-text sm:text-2xl">
+          <h2 id="improve-heading" className="font-display mt-1 text-xl leading-tight font-semibold tracking-tight text-text sm:text-2xl">
             {plan.headline}
           </h2>
           <p className="mt-1.5 max-w-2xl text-[13.5px] leading-snug text-text-muted">{plan.detail}</p>
@@ -161,7 +161,7 @@ export function ImprovementPlanCard({ plan, base }: { plan: ImprovementPlan; bas
         </p>
         <Link
           href={`${base}/improvements`}
-          className="group inline-flex h-10 shrink-0 items-center gap-2 rounded-xl bg-text px-4 text-sm font-medium text-paper shadow-[0_8px_20px_-10px_rgba(29,29,31,0.6)] transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-text/30 focus-visible:outline-none"
+          className="group inline-flex h-10 shrink-0 items-center gap-2 rounded-xl bg-text px-4 text-sm font-medium text-paper shadow-[0_8px_20px_-10px_rgba(23,26,31,0.6)] transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-text/30 focus-visible:outline-none"
         >
           <ListChecks className="h-4 w-4" aria-hidden />
           See all required improvements

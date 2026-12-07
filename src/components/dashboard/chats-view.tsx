@@ -21,7 +21,7 @@ function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div className={`${panelClass} p-4`}>
       <p className="text-xs text-text-muted">{label}</p>
-      <p className="mt-1 text-2xl font-semibold tracking-tight text-text tabular-nums">{value}</p>
+      <p className="font-display mt-1 text-2xl font-semibold tracking-tight text-text tabular-nums">{value}</p>
     </div>
   );
 }

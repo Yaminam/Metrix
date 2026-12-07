@@ -5,9 +5,11 @@ import { ThemeProvider as NextThemesProvider } from "next-themes";
 
 /** Routes that always render in the light theme, whatever the visitor's system or saved preference. */
 const LIGHT_ONLY_PREFIXES = ["/platform/"];
+/** Exact routes that always render light: the home page sets its own light palette. */
+const LIGHT_ONLY_EXACT = ["/"];
 
 export function isLightOnlyPath(pathname: string | null) {
-  return !!pathname && LIGHT_ONLY_PREFIXES.some((p) => pathname.startsWith(p));
+  return !!pathname && (LIGHT_ONLY_EXACT.includes(pathname) || LIGHT_ONLY_PREFIXES.some((p) => pathname.startsWith(p)));
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {

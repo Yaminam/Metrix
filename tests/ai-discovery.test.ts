@@ -28,7 +28,7 @@ describe("RSS feed", () => {
 describe("AI discovery files", () => {
   it("summary.json states what the product is and lists plans", async () => {
     const body = await summary().json();
-    expect(body.name).toBe("MentionIndex");
+    expect(body.name).toBe("Metrix");
     expect(body.engines).toContain("ChatGPT");
     expect(body.plans.length).toBeGreaterThan(0);
   });

@@ -25,7 +25,7 @@ import { SITE_URL } from "@/lib/site";
 import { breadcrumbNode, faqNode, graph, metaDescription, organizationNode, softwareApplicationNode, webPageNode, websiteNode } from "@/lib/seo";
 
 const PATH = "/platform/try-now";
-const TITLE = "Try MentionIndex";
+const TITLE = "Try Metrix";
 const DESCRIPTION = metaDescription(
   "See how ChatGPT, Gemini, Claude, Perplexity and Grok talk about your brand, which competitors they recommend, and which sources they cite.",
 );
@@ -48,9 +48,9 @@ export const metadata = {
   openGraph: {
     type: "website",
     url: `${SITE_URL}${PATH}`,
-    title: `${TITLE} | MentionIndex`,
+    title: `${TITLE} | Metrix`,
     description: DESCRIPTION,
-    siteName: "MentionIndex",
+    siteName: "Metrix",
     locale: "en_IN",
     images: [{ url: `${SITE_URL}/opengraph-image`, width: 1200, height: 630 }],
   },
@@ -70,7 +70,7 @@ export default async function TryNowPage() {
     organizationNode(),
     websiteNode(),
     softwareApplicationNode(planRows),
-    webPageNode({ url: `${SITE_URL}${PATH}`, name: `${TITLE} | MentionIndex`, description: DESCRIPTION, primaryTopic: "AI search visibility" }),
+    webPageNode({ url: `${SITE_URL}${PATH}`, name: `${TITLE} | Metrix`, description: DESCRIPTION, primaryTopic: "AI search visibility" }),
     breadcrumbNode([
       { name: "Home", path: "/" },
       { name: TITLE, path: PATH },

@@ -177,7 +177,7 @@ export function QueryFanoutBoard({
           <div className="min-w-0 max-w-2xl">
             <Eyebrow>Insights</Eyebrow>
             <div className="mt-2 flex items-center gap-3">
-              <h1 className="text-2xl sm:text-3xl leading-tight font-bold tracking-tight text-text">Query Fan-Out</h1>
+              <h1 className="font-display text-2xl sm:text-3xl leading-tight font-bold tracking-tight text-text">Query Fan-Out</h1>
               <BrandLogo name={brandName} domain={host} size="sm" />
             </div>
             <p className="mt-1.5 text-sm text-text-muted">
@@ -204,7 +204,7 @@ export function QueryFanoutBoard({
             <div className="flex flex-col items-start gap-2 sm:items-end">
               <Link
                 href={`/orgs/${orgId}/billing`}
-                className="inline-flex h-10 items-center gap-2 rounded-xl bg-text px-4 text-sm font-medium text-paper shadow-[0_8px_20px_-10px_rgba(29,29,31,0.6)] transition-opacity hover:opacity-90"
+                className="inline-flex h-10 items-center gap-2 rounded-xl bg-text px-4 text-sm font-medium text-paper shadow-[0_8px_20px_-10px_rgba(23,26,31,0.6)] transition-opacity hover:opacity-90"
               >
                 <Sparkles className="h-4 w-4" />
                 Upgrade to generate
@@ -216,7 +216,7 @@ export function QueryFanoutBoard({
               type="button"
               onClick={handleGenerateMissing}
               disabled={batch !== null || missingCount === 0 || prompts.length === 0}
-              className="inline-flex h-10 items-center gap-2 rounded-xl bg-text px-4 text-sm font-medium text-paper shadow-[0_8px_20px_-10px_rgba(29,29,31,0.6)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex h-10 items-center gap-2 rounded-xl bg-text px-4 text-sm font-medium text-paper shadow-[0_8px_20px_-10px_rgba(23,26,31,0.6)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {batch ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
               {batch
@@ -323,7 +323,7 @@ export function QueryFanoutBoard({
                   });
 
                 return (
-                  <div key={prompt.id} className={`${panelClass} overflow-hidden transition-shadow ${isOpen ? "shadow-[0_10px_30px_-20px_rgba(29,29,31,0.35)]" : ""}`}>
+                  <div key={prompt.id} className={`${panelClass} overflow-hidden transition-shadow ${isOpen ? "shadow-[0_10px_30px_-20px_rgba(23,26,31,0.35)]" : ""}`}>
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-3 px-4 py-3.5 sm:px-5">
                       <button type="button" onClick={toggle} aria-expanded={isOpen} className="flex min-w-0 flex-1 items-center gap-3.5 text-left">
                         <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-line bg-canvas/60 text-text-muted">

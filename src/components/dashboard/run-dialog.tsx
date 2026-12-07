@@ -73,7 +73,7 @@ export function RunButton({
 
   const styles: Record<ButtonVariant, string> = {
     primary:
-      "inline-flex h-10 items-center gap-2 rounded-xl bg-text px-4 text-sm font-medium text-paper shadow-[0_8px_20px_-10px_rgba(29,29,31,0.6)] transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-text/30 focus-visible:outline-none",
+      "inline-flex h-10 items-center gap-2 rounded-xl bg-text px-4 text-sm font-medium text-paper shadow-[0_8px_20px_-10px_rgba(23,26,31,0.6)] transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-text/30 focus-visible:outline-none",
     secondary:
       "inline-flex h-10 items-center gap-2 rounded-xl border border-line bg-paper px-4 text-sm font-medium text-text transition-colors hover:bg-canvas focus-visible:ring-2 focus-visible:ring-text/30 focus-visible:outline-none",
     link: "text-sm font-medium text-text underline-offset-4 hover:underline focus-visible:underline focus-visible:outline-none",

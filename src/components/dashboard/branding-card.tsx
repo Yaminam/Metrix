@@ -50,7 +50,7 @@ export function BrandingCard({ orgId, initial, canManage, paid }: { orgId: strin
       <label className="flex items-start gap-2 text-sm text-text">
         <input type="checkbox" checked={hide} onChange={(e) => setHide(e.target.checked)} disabled={disabled} className="mt-0.5" />
         <span>
-          Hide &quot;MentionIndex&quot; on reports
+          Hide &quot;Metrix&quot; on reports
           <span className="block text-xs text-text-muted">Reports then show only your agency name.</span>
         </span>
       </label>

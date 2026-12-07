@@ -20,8 +20,8 @@ import { EASE } from "../motion-primitives";
 
 type Choice = "free" | PaidPlanId;
 
-const BLUE = "var(--color-engine-gemini)";
-const blueTint = (pct: number) => `color-mix(in srgb, var(--color-engine-gemini) ${pct}%, transparent)`;
+const BLUE = "var(--color-signal-strong)";
+const blueTint = (pct: number) => `color-mix(in srgb, var(--color-signal) ${pct}%, transparent)`;
 const VISIBLE_ROWS = 8;
 
 // Sample buyer questions for the fictional demo brand.
@@ -204,7 +204,7 @@ export function ReportVsTracking() {
                   className={`pointer-events-none absolute inset-y-0 right-0 flex w-[calc(4*var(--col)+4*8px+12px)] items-center justify-center rounded-xl transition-opacity duration-500 ${lockedCount ? "opacity-100" : "opacity-0"}`}
                   style={{ background: "linear-gradient(to right, transparent, color-mix(in srgb, var(--color-canvas) 70%, transparent) 18%)" }}
                 >
-                  <span className="flex items-center gap-1.5 rounded-full border border-line bg-paper px-3 py-1.5 text-[12px] font-medium text-text shadow-[0_8px_20px_-14px_rgba(29,29,31,0.5)]">
+                  <span className="flex items-center gap-1.5 rounded-full border border-line bg-paper px-3 py-1.5 text-[12px] font-medium text-text shadow-[0_8px_20px_-14px_rgba(23,26,31,0.5)]">
                     <Lock className="h-3 w-3 text-text-faint" />
                     <span className="sm:hidden">+{lockedCount} on paid</span>
                     <span className="hidden sm:inline">{lockedCount} more assistants on paid plans</span>

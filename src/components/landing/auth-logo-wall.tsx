@@ -3,7 +3,7 @@ import { EngineLogo } from "./engine-logo";
 import { LogoMark } from "@/components/brand/logo";
 
 // Auth brand-panel artwork: a tilted 3D wall of glossy tiles carrying the
-// official AI-engine logos, with the occasional AV brand tile mixed in.
+// official AI-engine logos, with the occasional Orange Metrix tile mixed in.
 // Columns drift up/down in alternating directions.
 //
 // Motion is transform-only CSS (see .animate-wall-up / .animate-wall-down in
@@ -29,8 +29,8 @@ const columns = Array.from({ length: COLUMNS }, (_, c) => ({
 function LogoTile({ tile }: { tile: Tile }) {
   if (tile === "av") {
     return (
-      <div className="relative grid h-24 w-24 place-items-center overflow-hidden rounded-3xl bg-[#111111] font-mono text-xl font-bold text-white shadow-[0_24px_60px_-16px_rgba(17,17,17,0.75)]">
-        <span className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.35),transparent_55%)]" />
+      <div className="relative grid h-24 w-24 place-items-center overflow-hidden rounded-3xl bg-[#F05A36] font-mono text-xl font-bold text-[#171A1F] shadow-[0_24px_60px_-16px_rgba(240,90,54,0.6)]">
+        <span className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.3),transparent_55%)]" />
         <LogoMark className="relative w-11" />
       </div>
     );

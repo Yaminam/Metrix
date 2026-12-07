@@ -21,7 +21,7 @@ const STEPS = [
   { title: "Engines", description: "Where to track" },
 ] as const;
 
-// Follows the MentionIndex dashboard concept: a Mist sidebar with the step
+// Follows the Metrix dashboard concept: a Mist sidebar with the step
 // timeline and progress, white content, graphite pill actions, and the V mark
 // as a faint watermark (as on the brand's website hero). Pass `nav={null}`
 // once the steps are done (running the first check, results). `wide` gives

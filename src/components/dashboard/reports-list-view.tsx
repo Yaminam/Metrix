@@ -89,7 +89,7 @@ function ReportRow({
   error?: string | null;
 }) {
   return (
-    <div className="flex flex-wrap items-center gap-x-5 gap-y-3 rounded-xl border border-line bg-paper p-4 transition-shadow hover:shadow-[0_8px_24px_-18px_rgba(29,29,31,0.4)] sm:p-5">
+    <div className="flex flex-wrap items-center gap-x-5 gap-y-3 rounded-xl border border-line bg-paper p-4 transition-shadow hover:shadow-[0_8px_24px_-18px_rgba(23,26,31,0.4)] sm:p-5">
       <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-canvas text-text">
         <Icon className="h-5 w-5" />
       </span>
@@ -219,7 +219,7 @@ export function ReportsListView({
         <LogoMark accent={false} className="pointer-events-none absolute right-24 -bottom-20 hidden h-64 w-auto text-text/[0.04] sm:block" />
         <div className="relative flex flex-wrap items-center justify-between gap-4 sm:gap-6 px-4 sm:px-6 py-6 sm:px-8 sm:py-7">
           <div className="min-w-0">
-            <h1 className="text-2xl sm:text-3xl leading-tight font-bold tracking-tight text-text">Reports</h1>
+            <h1 className="font-display text-2xl sm:text-3xl leading-tight font-bold tracking-tight text-text">Reports</h1>
             <p className="mt-1 text-sm text-text-muted">
               Branded, print-ready reports for <span className="font-medium text-text">{brandName}</span> - generated from your real check data.
             </p>
@@ -301,7 +301,7 @@ export function ReportsListView({
                 <button
                   type="button"
                   onClick={() => window.open(`${dashboardReportHref}?window=${brandReportWindow}`, "_blank", "noopener,noreferrer")}
-                  className="inline-flex h-9 min-w-[164px] items-center justify-center gap-2 rounded-xl bg-text px-4 text-[13px] font-medium whitespace-nowrap text-paper shadow-[0_8px_20px_-10px_rgba(29,29,31,0.6)] transition-opacity hover:opacity-90"
+                  className="inline-flex h-9 min-w-[164px] items-center justify-center gap-2 rounded-xl bg-text px-4 text-[13px] font-medium whitespace-nowrap text-paper shadow-[0_8px_20px_-10px_rgba(23,26,31,0.6)] transition-opacity hover:opacity-90"
                 >
                   <FileText className="h-4 w-4 shrink-0" />
                   Generate report
@@ -382,7 +382,7 @@ export function ReportsListView({
                 href={`/orgs/${orgId}/projects/${projectId}/reports/prompts/${p.id}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center gap-3.5 rounded-xl border border-line bg-paper px-4 py-3 transition-shadow hover:shadow-[0_8px_24px_-18px_rgba(29,29,31,0.4)]"
+                className="group flex items-center gap-3.5 rounded-xl border border-line bg-paper px-4 py-3 transition-shadow hover:shadow-[0_8px_24px_-18px_rgba(23,26,31,0.4)]"
               >
                 <FileSearch className="h-[18px] w-[18px] shrink-0 text-text-muted" />
                 <span className="min-w-0 flex-1 truncate text-sm text-text">{p.text}</span>

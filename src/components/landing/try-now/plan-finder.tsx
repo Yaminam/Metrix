@@ -36,14 +36,14 @@ export function PlanFinder({ plans }: { plans: PlanRow[] }) {
           </div>
         </div>
 
-        <div className="rounded-3xl bg-[#111] p-6 text-white">
+        <div className="rounded-3xl bg-[#171A1F] p-6 text-white">
           <p className="text-[11px] font-semibold tracking-[0.16em] text-white/45 uppercase">You need</p>
           <AnimatePresence mode="wait">
             <motion.div key={trialFits ? "trial" : (fit?.plan ?? "custom")} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.3, ease: EASE }}>
               {trialFits ? (
                 <>
                   <p className="mt-2 flex items-center gap-2 text-[30px] font-bold tracking-[-0.03em]">
-                    Free trial <Sparkles className="h-5 w-5 text-[#C6FF3D]" />
+                    Free trial <Sparkles className="h-5 w-5 text-[#F05A36]" />
                   </p>
                   <p className="mt-1 text-[13.5px] text-white/60">7 days, 1 brand, 5 prompts on ChatGPT. No card.</p>
                 </>
@@ -64,7 +64,7 @@ export function PlanFinder({ plans }: { plans: PlanRow[] }) {
           </AnimatePresence>
           <Link
             href={fit || trialFits ? "/signup" : "/contact"}
-            className="group mt-6 inline-flex h-10 items-center gap-1.5 rounded-full bg-[#C6FF3D] px-5 text-[13.5px] font-semibold text-[#111]"
+            className="group mt-6 inline-flex h-10 items-center gap-1.5 rounded-full bg-[#F05A36] px-5 text-[13.5px] font-semibold text-white"
           >
             {fit || trialFits ? "Start free" : "Contact us"}
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />

@@ -1,13 +1,15 @@
 import type { SnapshotData } from "@/lib/reports/snapshot";
 
-const section = "surface-panel p-5 break-inside-avoid";
-const h = "text-[13px] font-semibold tracking-wide text-text-muted uppercase";
+const section = "rounded-[16px] border border-line bg-paper p-5 break-inside-avoid";
+const h = "flex items-center gap-2 font-display text-[15px] font-bold tracking-[-0.015em] text-text before:size-2 before:shrink-0 before:bg-signal before:content-['']";
+const figure = "mt-3 font-display text-[40px] font-extrabold leading-none tracking-[-0.04em] tabular-nums";
 
-function Delta({ value, unit = " pts", invert = false }: { value: number | null; unit?: string; invert?: boolean }) {
-  if (value === null || value === 0) return <span className="text-text-muted">no change</span>;
+function Delta({ value, unit = " pts", invert = false, onInk = false }: { value: number | null; unit?: string; invert?: boolean; onInk?: boolean }) {
+  if (value === null || value === 0) return <span className={onInk ? "text-[#C9CED5]" : "text-text-muted"}>no change</span>;
   const good = invert ? value < 0 : value > 0;
+  const tone = onInk ? (good ? "text-[#7FD49A]" : "text-[#F2A0AD]") : good ? "text-chart-positive" : "text-chart-negative";
   return (
-    <span className={good ? "text-chart-positive" : "text-chart-negative"}>
+    <span className={`font-semibold ${tone}`}>
       {value > 0 ? "+" : ""}
       {value}
       {unit}
@@ -22,23 +24,28 @@ export function SnapshotReportView({ data }: { data: SnapshotData }) {
   return (
     <>
       <div className="grid gap-4 sm:grid-cols-3">
-        <div className={section}>
-          <p className={h}>Visibility</p>
-          <p className="mt-2 text-3xl font-bold text-text">{data.visibility.current === null ? "-" : `${data.visibility.current}%`}</p>
-          <p className="mt-1 text-sm text-text-muted">
-            of answers mention {data.brand} · <Delta value={data.visibility.delta} /> vs previous month
+        <div className="break-inside-avoid rounded-[16px] bg-[#171A1F] p-5 text-white">
+          <p className="text-[13px] font-semibold text-[#A4ABB5]">Visibility</p>
+          <p className={`${figure} text-white`}>{data.visibility.current === null ? "-" : `${data.visibility.current}%`}</p>
+          {data.visibility.current !== null && (
+            <span aria-hidden className="mt-4 block h-1 overflow-hidden rounded-full bg-white/15">
+              <span className="block h-full rounded-full bg-signal" style={{ width: `${Math.min(100, data.visibility.current)}%` }} />
+            </span>
+          )}
+          <p className="mt-3 text-sm text-[#C9CED5]">
+            of answers mention {data.brand} · <Delta value={data.visibility.delta} onInk /> vs previous month
           </p>
         </div>
         <div className={section}>
-          <p className={h}>Average position</p>
-          <p className="mt-2 text-3xl font-bold text-text">{data.avgPosition.current === null ? "-" : `#${data.avgPosition.current}`}</p>
+          <p className="text-[13px] font-semibold text-text-faint">Average position</p>
+          <p className={`${figure} text-text`}>{data.avgPosition.current === null ? "-" : `#${data.avgPosition.current}`}</p>
           <p className="mt-1 text-sm text-text-muted">
             when mentioned · <Delta value={posDelta} unit="" invert />
           </p>
         </div>
         <div className={section}>
-          <p className={h}>Answers analysed</p>
-          <p className="mt-2 text-3xl font-bold text-text">{data.answers.current}</p>
+          <p className="text-[13px] font-semibold text-text-faint">Answers analysed</p>
+          <p className={`${figure} text-text`}>{data.answers.current}</p>
           <p className="mt-1 text-sm text-text-muted">{data.answers.previous} the month before</p>
         </div>
       </div>
@@ -82,7 +89,7 @@ export function SnapshotReportView({ data }: { data: SnapshotData }) {
                 <li key={s.name} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 text-sm">
                   <span className="flex items-center gap-2">
                     <span className="h-2 overflow-hidden rounded-full bg-canvas" style={{ width: "40%" }}>
-                      <span className={`block h-full rounded-full ${s.isBrand ? "bg-chart-positive" : "bg-text-faint"}`} style={{ width: `${Math.min(100, s.pct)}%` }} />
+                      <span className={`block h-full rounded-full ${s.isBrand ? "bg-signal" : "bg-text-faint/50"}`} style={{ width: `${Math.min(100, s.pct)}%` }} />
                     </span>
                     <span className={s.isBrand ? "font-semibold text-text" : "text-text-muted"}>{s.name}</span>
                   </span>
@@ -124,12 +131,12 @@ export function SnapshotReportView({ data }: { data: SnapshotData }) {
           <ul className="mt-3 space-y-1.5 text-sm">
             {data.prompts.won.map((p) => (
               <li key={`w-${p.text}`} className="text-text">
-                <span className="text-chart-positive">▲</span> “{p.text}” <span className="text-text-muted">{p.before}% → {p.after}%</span>
+                <span className="text-chart-positive">▲</span> “{p.text}” <span className="tabular-nums text-text-muted">{p.before}% → {p.after}%</span>
               </li>
             ))}
             {data.prompts.lost.map((p) => (
               <li key={`l-${p.text}`} className="text-text">
-                <span className="text-chart-negative">▼</span> “{p.text}” <span className="text-text-muted">{p.before}% → {p.after}%</span>
+                <span className="text-chart-negative">▼</span> “{p.text}” <span className="tabular-nums text-text-muted">{p.before}% → {p.after}%</span>
               </li>
             ))}
           </ul>

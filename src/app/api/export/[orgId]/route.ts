@@ -79,7 +79,7 @@ export async function GET(_req: Request, props: { params: Promise<{ orgId: strin
   return new NextResponse(JSON.stringify(body, null, 2), {
     headers: {
       "Content-Type": "application/json",
-      "Content-Disposition": `attachment; filename="mentionindex-${exportSlug(org?.name)}.json"`,
+      "Content-Disposition": `attachment; filename="metrix-${exportSlug(org?.name)}.json"`,
       "Cache-Control": "no-store",
     },
   });

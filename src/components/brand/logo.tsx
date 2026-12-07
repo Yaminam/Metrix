@@ -1,18 +1,19 @@
 import { SITE_NAME } from "@/lib/site";
 
-// MentionIndex identity. The mark is the app-icon glyph: two tall rounded bars with a shorter Signal Green
-// bar between them. The outer bars use currentColor (ink on light surfaces, white on dark); the middle
-// bar is Signal Green (#C6FF3D). Faint background watermarks pass accent={false} so the green does not
-// show through at full strength.
+// Metrix identity. The mark is two interlocking angled blocks (an abstract "M" read as a rising signal).
+// It uses currentColor: Ink on light surfaces, white on Ink, Ink on Orange. The wordmark is lowercase
+// Manrope ExtraBold with tight tracking.
 
-export const SIGNAL_GREEN = "#C6FF3D";
+export const BRAND_ORANGE = "#F05A36";
+export const BRAND_INK = "#171A1F";
 
-export function LogoMark({ className = "h-3.5 w-auto", accent = true }: { className?: string; accent?: boolean }) {
+/** Path data for the mark, shared with OG images, emails and the favicon. viewBox 0 0 169 136. */
+export const LOGO_MARK_PATH = "M0 47 48 0H110V47H70L0 117ZM169 20V88L122 136H56V88H101Z";
+
+export function LogoMark({ className = "h-3.5 w-auto" }: { className?: string; accent?: boolean }) {
   return (
-    <svg viewBox="0 0 24 20" fill="none" aria-hidden className={className}>
-      <rect x="1.5" y="1" width="5" height="18" rx="2.5" fill="currentColor" />
-      <rect x="17.5" y="1" width="5" height="18" rx="2.5" fill="currentColor" />
-      <rect x="9.75" y="6" width="4.5" height="8" rx="2.25" fill={accent ? SIGNAL_GREEN : "currentColor"} />
+    <svg viewBox="0 0 169 136" fill="none" aria-hidden className={className}>
+      <path fill="currentColor" d={LOGO_MARK_PATH} />
     </svg>
   );
 }
@@ -20,7 +21,7 @@ export function LogoMark({ className = "h-3.5 w-auto", accent = true }: { classN
 /** Brand wordmark. Inherits font size and colour. */
 export function Wordmark({ className = "" }: { className?: string }) {
   return (
-    <span className={`font-medium tracking-[-0.02em] ${className}`}>
+    <span className={`font-display font-extrabold lowercase leading-none tracking-[-0.055em] ${className}`}>
       {SITE_NAME}
     </span>
   );
@@ -30,25 +31,27 @@ export function Wordmark({ className = "" }: { className?: string }) {
 export function Logo({
   className = "",
   markClassName = "h-3.5 w-auto",
-  textClassName = "text-[16px]",
+  textClassName = "text-[18px]",
 }: {
   className?: string;
   markClassName?: string;
   textClassName?: string;
 }) {
   return (
-    <span className={`inline-flex items-center gap-2 text-text ${className}`}>
+    <span className={`inline-flex items-center gap-[0.4em] text-text ${className}`}>
       <LogoMark className={markClassName} />
       <Wordmark className={textClassName} />
     </span>
   );
 }
 
-/** The app icon: ink tile with the mark. For headers and sidebars. */
+/** The app icon: Orange tile with the Ink mark, as on the identity sheet. For headers and sidebars. */
 export function AppIcon({ className = "size-8" }: { className?: string }) {
   return (
-    <span className={`grid shrink-0 place-items-center rounded-[10px] bg-[#111111] text-white shadow-[0_4px_10px_-4px_rgba(17,17,17,0.5)] ring-1 ring-white/10 ${className}`}>
-      <LogoMark className="h-[45%] w-auto" />
+    <span
+      className={`grid shrink-0 place-items-center rounded-[10px] bg-[#F05A36] text-[#171A1F] shadow-[0_4px_12px_-5px_rgba(240,90,54,0.7)] ring-1 ring-black/5 ${className}`}
+    >
+      <LogoMark className="h-[48%] w-auto" />
     </span>
   );
 }

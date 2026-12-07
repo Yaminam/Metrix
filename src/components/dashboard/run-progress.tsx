@@ -180,7 +180,7 @@ export function RunProgress({
         aria-valuenow={pct}
         className="mt-4 h-2 overflow-hidden rounded-full bg-canvas"
       >
-        <div className="h-full rounded-full bg-text transition-[width] duration-500" style={{ width: `${pct}%` }} />
+        <div className="h-full rounded-full bg-signal transition-[width] duration-500" style={{ width: `${pct}%` }} />
       </div>
 
       <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-[13px] sm:grid-cols-4">

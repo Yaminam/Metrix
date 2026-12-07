@@ -1,8 +1,8 @@
-# MentionIndex
+# Metrix
 
 **Be seen. Be considered.**
 
-AI search visibility for brands. MentionIndex tracks how often ChatGPT, Gemini, Claude, Perplexity and Grok mention your brand, where you rank inside those answers, how you are described, and which sources the assistants cited.
+AI search visibility for brands. Metrix tracks how often ChatGPT, Gemini, Claude, Perplexity and Grok mention your brand, where you rank inside those answers, how you are described, and which sources the assistants cited.
 
 Search is moving from a list of links to a single generated answer. When someone asks an assistant for the best product in a category, one brand gets named first and the rest are invisible. Traditional rank trackers cannot see any of it.
 

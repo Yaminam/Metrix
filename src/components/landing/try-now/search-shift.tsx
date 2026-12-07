@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { Search, Sparkles } from "lucide-react";
-import { SIGNAL_GREEN } from "@/components/brand/logo";
+import { BRAND_ORANGE } from "@/components/brand/logo";
 import { PauseOffscreen } from "./interactions";
 
 /**
@@ -43,7 +43,7 @@ export function SearchShift() {
         <p className="text-center text-[11px] font-semibold tracking-[0.16em] text-white/45 uppercase">The shift is already happening</p>
 
         <div className="mt-8 grid items-center gap-10 md:grid-cols-[auto_1fr] md:gap-14">
-          <motion.p className="text-center text-[96px] leading-none font-bold tracking-[-0.05em] tabular-nums sm:text-[132px] md:text-left" style={{ color: SIGNAL_GREEN }}>
+          <motion.p className="text-center text-[96px] leading-none font-bold tracking-[-0.05em] tabular-nums sm:text-[132px] md:text-left" style={{ color: BRAND_ORANGE }}>
             {pct}
           </motion.p>
           <div className="text-center md:text-left">
@@ -56,7 +56,7 @@ export function SearchShift() {
 
         <div className="mt-12 space-y-4 rounded-3xl border border-white/10 bg-[#161616] p-5 sm:p-7">
           <Bar icon={<Search className="h-4 w-4" />} label="Search engines" width={searchWidth} fill="rgba(255,255,255,0.75)" />
-          <Bar icon={<Sparkles className="h-4 w-4" />} label="AI assistants" width={aiWidth} fill={SIGNAL_GREEN} />
+          <Bar icon={<Sparkles className="h-4 w-4" />} label="AI assistants" width={aiWidth} fill={BRAND_ORANGE} />
           <p className="pt-2 text-[14px] text-white/60">
             Buyers who ask an assistant get one answer, not ten blue links.{" "}
             <span className="font-semibold text-white">If you are not in the answer, you are not in the running.</span>

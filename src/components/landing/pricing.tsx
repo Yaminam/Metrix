@@ -1,5 +1,5 @@
 import { Check, ChevronDown } from "lucide-react";
-import { Container, Section } from "./landing-ui";
+import { Container, Eyebrow, Section } from "./landing-ui";
 import { Reveal } from "./motion-primitives";
 import { PAPER_GRAIN } from "./paper";
 import { PricingPlans, type PlanRow } from "./pricing-plans";
@@ -29,14 +29,14 @@ function CreditGauge() {
   return (
     <div>
       <div className="flex h-10 overflow-hidden rounded-xl border border-line text-[12px] font-semibold">
-        <span className="flex items-center justify-center bg-text px-2 text-paper" style={{ width: pct(full) }}>
+        <span className="flex items-center justify-center bg-[#171A1F] px-2 text-white dark:bg-white dark:text-[#171A1F]" style={{ width: pct(full) }}>
           Full run · ~{full}
         </span>
-        <span className="flex items-center justify-center border-l border-paper bg-[color-mix(in_srgb,var(--color-text)_55%,transparent)] px-2 text-paper" style={{ width: pct(standard) }}>
+        <span className="flex items-center justify-center border-l border-paper bg-signal px-2 text-white" style={{ width: pct(standard) }}>
           Standard · ~{standard}
         </span>
         {left > 0 && (
-          <span className="flex items-center justify-center bg-signal px-1 text-ink" style={{ width: pct(left) }}>
+          <span className="flex items-center justify-center bg-signal-wash px-1 text-signal-strong" style={{ width: pct(left) }}>
             <span className="truncate">spare</span>
           </span>
         )}
@@ -63,14 +63,14 @@ export function Pricing({
   const Heading = headingAs;
 
   return (
-    <Section id="pricing" tone="paper">
+    <Section id="pricing" tone="canvas" wash="orange">
       <Container>
         <div className="mx-auto max-w-5xl text-center">
-          <p className="text-[11px] font-semibold tracking-[0.16em] text-text-faint uppercase">Pricing</p>
-          <Heading className="mt-3 text-[30px] leading-[1.08] font-medium tracking-[-0.025em] text-balance text-text sm:text-[40px] lg:text-[46px] short:lg:text-[36px] short:sm:text-[34px] tiny:text-[25px]">
+          <Eyebrow>Pricing</Eyebrow>
+          <Heading className="mx-display mt-5 text-[38px] text-text sm:text-[52px] lg:text-[60px] short:lg:text-[46px] short:sm:text-[40px] tiny:text-[30px]">
             {heading}
           </Heading>
-          <p className="mx-auto mt-4 max-w-md text-[15px] text-text-muted max-sm:hidden short:hidden">
+          <p className="mx-auto mt-5 max-w-md text-[16px] leading-relaxed text-text-muted max-sm:hidden short:hidden">
             Try it free for {TRIAL_DEF.days} days: {TRIAL_DEF.brands} brand, {TRIAL_DEF.prompts} prompts on {TRIAL_DEF.engineName}, no card.
           </p>
         </div>
@@ -82,8 +82,8 @@ export function Pricing({
           <ul className="mx-auto flex max-w-4xl flex-wrap justify-center gap-2">
             <li className="inline-flex items-center px-1 text-[12.5px] font-semibold text-text">Every paid plan includes</li>
             {INCLUDED.map((f) => (
-              <li key={f} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-paper px-3 py-1.5 text-[12.5px] text-text">
-                <Check className="h-3.5 w-3.5 text-chart-positive" strokeWidth={3} />
+              <li key={f} className="mx-hairline inline-flex items-center gap-1.5 rounded-full border bg-paper px-3 py-1.5 text-[12.5px] text-text">
+                <Check className="h-3.5 w-3.5 text-signal" strokeWidth={3} />
                 {f}
               </li>
             ))}
@@ -91,7 +91,7 @@ export function Pricing({
         </Reveal>
 
         {/* Credits and add-ons: one tidy panel, closed until asked for */}
-        <details className="group mx-auto mt-5 max-w-4xl rounded-[20px] border border-line bg-paper open:p-6 sm:mt-6" style={{ backgroundImage: PAPER_GRAIN }}>
+        <details className="mx-card group mx-auto mt-5 max-w-4xl open:p-6 sm:mt-6" style={{ backgroundImage: PAPER_GRAIN }}>
           <summary className="flex cursor-pointer list-none items-center justify-center gap-2 px-5 py-3.5 text-[13.5px] font-semibold text-text group-open:mb-5 group-open:p-0 [&::-webkit-details-marker]:hidden">
             <span className="lg:hidden short:inline">What&apos;s included, credits and add-ons</span>
             <span className="hidden lg:inline short:hidden">How credits work, and add-ons</span>
@@ -99,8 +99,8 @@ export function Pricing({
           </summary>
           <ul className="mb-6 flex flex-wrap gap-2 lg:hidden short:flex">
             {INCLUDED.map((f) => (
-              <li key={f} className="inline-flex items-center gap-1.5 rounded-full border border-line px-2.5 py-1 text-[12px] text-text">
-                <Check className="h-3 w-3 text-chart-positive" strokeWidth={3} />
+              <li key={f} className="mx-hairline inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[12px] text-text">
+                <Check className="h-3 w-3 text-signal" strokeWidth={3} />
                 {f}
               </li>
             ))}

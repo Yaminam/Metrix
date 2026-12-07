@@ -13,7 +13,7 @@ function Report({ report }: { report: ReadinessReport }) {
       <div className="rounded-2xl border border-line bg-text p-6 text-paper">
         <p className="text-[18px] font-semibold tracking-tight">Being readable is step one. Are you actually named?</p>
         <p className="mt-1.5 max-w-xl text-[13.5px] opacity-80">
-          This check covers the technical side. MentionIndex measures whether ChatGPT, Gemini, Claude, Perplexity and Grok actually name your brand when buyers ask, and where you rank against competitors.
+          This check covers the technical side. Metrix measures whether ChatGPT, Gemini, Claude, Perplexity and Grok actually name your brand when buyers ask, and where you rank against competitors.
         </p>
         <Link href="/signup" className="mt-4 inline-flex h-10 items-center gap-2 rounded-xl bg-paper px-4 text-[13.5px] font-medium text-text transition-opacity hover:opacity-90">
           Measure whether AI names you <ArrowRight className="h-4 w-4" />

@@ -3,14 +3,14 @@
 import { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, ChevronDown, ChevronRight, Users } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { MARKETED_ENGINES, ENGINE_META, type MarketedEngineId } from "@/lib/engines";
 import type { MarketingPageContent } from "@/lib/marketing-content";
 import { getExtras, type MarketingExtras } from "@/lib/marketing-extras";
 import type { PageSeo } from "@/lib/marketing-seo";
 import { Reveal, RevealGroup, fadeUpItem, EASE, Counter } from "./motion-primitives";
 import { EngineLogo } from "./engine-logo";
-import { ACCENTS, Container, Eyebrow, Section, tint, type AccentKey } from "./landing-ui";
+import { Container, CtaGhost, CtaPrimary, Eyebrow, InkCta, PageHero, SampleHeader, Section } from "./landing-ui";
 
 const SAMPLE_SCORES: Record<MarketedEngineId, number> = {
   chatgpt: 74,
@@ -20,116 +20,76 @@ const SAMPLE_SCORES: Record<MarketedEngineId, number> = {
   grok: 33,
 };
 
-const CYCLE: AccentKey[] = ["blue", "purple", "teal", "orange", "green"];
-
-function MarketingHero({ content }: { content: MarketingPageContent }) {
+/** The illustrative product card in the hero: one headline score, then the other engines as bars. */
+function HeroCard({ content }: { content: MarketingPageContent }) {
   const focus = content.heroEngineFocus;
   const secondary = MARKETED_ENGINES.filter((id) => id !== focus).slice(0, 3);
-  const focusColor = ENGINE_META[focus].colorVar;
 
   return (
-    <section className="relative overflow-hidden bg-canvas pt-28 pb-14 md:pt-32">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 opacity-60"
-        style={{
-          backgroundImage: `radial-gradient(55% 45% at 12% 0%, ${tint("blue", 14)}, transparent 62%), radial-gradient(45% 40% at 88% 10%, ${tint("purple", 12)}, transparent 62%)`,
-        }}
-      />
-
-      <Container>
-        <nav className="flex items-center gap-1.5 text-[12px] text-text-faint">
-          <Link href="/" className="transition-colors hover:text-text">
-            Home
-          </Link>
-          <ChevronRight className="h-3 w-3" />
-          <Link href={content.kicker === "Product" ? "/#product" : "/#platforms"} className="transition-colors hover:text-text">
-            {content.kicker}
-          </Link>
-          <ChevronRight className="h-3 w-3" />
-          <span className="text-text-muted">{content.eyebrow}</span>
-        </nav>
-
-        <div className="mt-7 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)] lg:items-center lg:gap-14">
-          <Reveal>
-            <Eyebrow accent="blue">{content.eyebrow}</Eyebrow>
-            <h1 className="mt-3 text-[32px] leading-[1.05] font-bold tracking-[-0.035em] text-balance text-text sm:text-[42px] lg:text-[48px]">
-              {content.headline}
-            </h1>
-            <p className="mt-4 max-w-xl text-[15.5px] leading-relaxed text-pretty text-text-muted">{content.subhead}</p>
-
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              <Link
-                href="/signup"
-                className="group inline-flex h-11 items-center gap-2 rounded-full bg-text px-5 text-[14px] font-semibold text-paper shadow-[0_14px_30px_-14px_rgba(29,29,31,0.75)] transition-transform active:scale-[0.98]"
-              >
-                {content.primaryCta}
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-              </Link>
-              <Link
-                href="/#pricing"
-                className="inline-flex h-11 items-center rounded-full border border-line bg-paper px-5 text-[14px] font-medium text-text transition-colors hover:bg-canvas"
-              >
-                {content.secondaryCta}
-              </Link>
+    <Reveal delay={0.12}>
+      <div className="relative">
+        <span
+          aria-hidden
+          className="pointer-events-none absolute -inset-6 -z-10 rounded-[36px] blur-3xl"
+          style={{ backgroundColor: "color-mix(in srgb, var(--color-signal) 12%, transparent)" }}
+        />
+        <div className="mx-card mx-card-lift overflow-hidden">
+          <SampleHeader />
+          <div className="p-6">
+            <div className="flex items-center gap-3">
+              <span className="mx-hairline grid h-11 w-11 shrink-0 place-items-center rounded-2xl border bg-canvas">
+                <EngineLogo id={focus} variant="brand" className="h-5 w-5 text-text" />
+              </span>
+              <p className="text-[13px] font-semibold text-text-muted">
+                {content.heroStatLabel} · {ENGINE_META[focus].label}
+              </p>
             </div>
-            <p className="mt-3 text-[12px] text-text-faint">{content.microCopy}</p>
-          </Reveal>
+            <p className="mx-display mt-5 flex items-baseline gap-3 text-[68px] text-text tabular-nums">
+              <Counter value={content.heroStatValue} suffix="%" />
+              <span className="rounded-full bg-signal-wash px-2.5 py-1 text-[13px] font-bold tracking-normal text-signal-strong">+12 pp</span>
+            </p>
 
-          <Reveal delay={0.12}>
-            <div className="relative">
-              <span
-                aria-hidden
-                className="pointer-events-none absolute -inset-5 -z-10 rounded-[28px] blur-3xl"
-                style={{ backgroundColor: `color-mix(in srgb, ${focusColor} 14%, transparent)` }}
-              />
-              <div className="surface-panel p-5 shadow-[0_30px_70px_-45px_rgba(29,29,31,0.55)]">
-                <div className="flex items-center gap-3">
-                  <span
-                    className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl"
-                    style={{ backgroundColor: `color-mix(in srgb, ${focusColor} 12%, transparent)` }}
-                  >
-                    <EngineLogo id={focus} variant="brand" className="h-6 w-6 text-text" />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="text-[10.5px] font-semibold tracking-[0.14em] text-text-faint uppercase">{content.heroStatLabel}</p>
-                    <p className="mt-0.5 text-[26px] leading-none font-bold tracking-tight text-text">
-                      <span style={{ color: focusColor }}>
-                        <Counter value={content.heroStatValue} suffix="%" />
-                      </span>{" "}
-                      in {ENGINE_META[focus].label}
-                    </p>
+            <div className="mx-hairline mt-6 space-y-3 border-t pt-5">
+              {secondary.map((id, i) => (
+                <div key={id} className="flex items-center gap-3">
+                  <EngineLogo id={id} variant="brand" className="h-4 w-4 shrink-0" />
+                  <span className="w-20 shrink-0 text-[13px] text-text-muted">{ENGINE_META[id].label}</span>
+                  <div className="h-2 flex-1 overflow-hidden rounded-full bg-canvas">
+                    <motion.div
+                      className="h-full rounded-full bg-signal"
+                      style={{ opacity: 1 - i * 0.22 }}
+                      initial={{ width: 0 }}
+                      whileInView={{ width: `${SAMPLE_SCORES[id]}%` }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.8, ease: EASE, delay: i * 0.08 }}
+                    />
                   </div>
+                  <span className="w-9 shrink-0 text-right text-[12.5px] font-semibold text-text tabular-nums">{SAMPLE_SCORES[id]}%</span>
                 </div>
-
-                <div className="mt-5 space-y-2.5 border-t border-line pt-5">
-                  {secondary.map((id, i) => (
-                    <div key={id} className="flex items-center gap-3">
-                      <EngineLogo id={id} variant="brand" className="h-4 w-4 shrink-0" />
-                      <span className="w-20 shrink-0 text-[13px] text-text-muted">{ENGINE_META[id].label}</span>
-                      <div className="h-2 flex-1 overflow-hidden rounded-full bg-canvas">
-                        <motion.div
-                          className="h-full rounded-full"
-                          style={{ backgroundColor: ENGINE_META[id].colorVar }}
-                          initial={{ width: 0 }}
-                          whileInView={{ width: `${SAMPLE_SCORES[id]}%` }}
-                          viewport={{ once: true }}
-                          transition={{ duration: 0.8, ease: EASE, delay: i * 0.08 }}
-                        />
-                      </div>
-                      <span className="w-9 shrink-0 text-right text-[12px] font-semibold text-text tabular-nums">
-                        {SAMPLE_SCORES[id]}%
-                      </span>
-                    </div>
-                  ))}
-                </div>
-                <p className="mt-4 text-[11px] text-text-faint">Sample data shown for illustration.</p>
-              </div>
+              ))}
             </div>
-          </Reveal>
+          </div>
         </div>
-      </Container>
-    </section>
+      </div>
+    </Reveal>
+  );
+}
+
+function MarketingHero({ content }: { content: MarketingPageContent }) {
+  return (
+    <PageHero
+      breadcrumbs={[{ label: "Home", href: "/" }, { label: content.kicker, href: "/#product" }, { label: content.eyebrow }]}
+      eyebrow={content.eyebrow}
+      title={content.headline}
+      lede={content.subhead}
+      aside={<HeroCard content={content} />}
+    >
+      <div className="mt-8 flex flex-wrap items-center gap-3">
+        <CtaPrimary href="/signup">{content.primaryCta}</CtaPrimary>
+        <CtaGhost href="/pricing">{content.secondaryCta}</CtaGhost>
+      </div>
+      <p className="mt-4 text-[13px] text-text-faint">{content.microCopy}</p>
+    </PageHero>
   );
 }
 
@@ -143,38 +103,50 @@ function MarketingHero({ content }: { content: MarketingPageContent }) {
  */
 function AnswerSection({ seo }: { seo: PageSeo }) {
   return (
-    <Section full={false} tone="paper" className="!py-12">
+    <Section tone="paper" className="!py-[clamp(64px,9vh,112px)]">
       <Container>
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] lg:gap-14">
-          <Reveal>
-            <Eyebrow accent="green">Quick answer</Eyebrow>
-            <h2 className="mt-3 text-[24px] leading-[1.12] font-bold tracking-[-0.03em] text-balance text-text sm:text-[30px]">
-              {seo.question}
-            </h2>
-            <p className="mt-4 max-w-2xl border-l-2 pl-4 text-[15.5px] leading-relaxed text-text" style={{ borderColor: ACCENTS.green }}>
-              {seo.answer}
-            </p>
-          </Reveal>
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:gap-16">
+          <div>
+            <Eyebrow>Quick answer</Eyebrow>
+            <h2 className="mx-title mt-4 text-[30px] text-text sm:text-[40px]">{seo.question}</h2>
+            <p className="mt-6 max-w-2xl border-l-2 border-signal pl-5 text-[17px] leading-relaxed text-text">{seo.answer}</p>
+          </div>
 
-          <Reveal delay={0.1}>
-            <ul className="space-y-2.5">
-              {seo.facts.map((fact, i) => {
-                const accent = CYCLE[i % CYCLE.length];
-                return (
-                  <li key={fact} className="flex gap-3 rounded-xl border border-line bg-canvas p-3.5">
-                    <span
-                      className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full text-[10px] font-bold"
-                      style={{ backgroundColor: tint(accent, 16), color: ACCENTS[accent] }}
-                    >
-                      {i + 1}
-                    </span>
-                    <p className="text-[13.5px] leading-relaxed text-text-muted">{fact}</p>
-                  </li>
-                );
-              })}
-            </ul>
-          </Reveal>
+          <ol className="mx-card divide-y divide-[var(--mx-hair)] self-start">
+            {seo.facts.map((fact, i) => (
+              <li key={fact} className="flex gap-4 px-6 py-5">
+                <span className="font-mono text-[12px] font-semibold text-signal-strong tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                <p className="text-[14.5px] leading-relaxed text-text-muted">{fact}</p>
+              </li>
+            ))}
+          </ol>
         </div>
+      </Container>
+    </Section>
+  );
+}
+
+function MetricsSection({ extras }: { extras: MarketingExtras }) {
+  return (
+    <Section tone="ink" className="!py-[clamp(64px,9vh,112px)]">
+      <Container>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <Eyebrow tone="dark">Illustrative data</Eyebrow>
+            <h2 className="mx-title mt-4 max-w-xl text-[30px] text-white sm:text-[40px]">{extras.metricsTitle}</h2>
+          </div>
+          <span className="text-[12.5px] text-white/45">Sample figures, shown for illustration</span>
+        </div>
+
+        <RevealGroup className="mt-10 grid gap-px overflow-hidden rounded-[22px] border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
+          {extras.metrics.map((metric, i) => (
+            <motion.div key={metric.label} variants={fadeUpItem} className="bg-[#171A1F] p-6">
+              <p className="text-[11px] font-bold tracking-[0.14em] text-white/50 uppercase">{metric.label}</p>
+              <p className={`mx-display mt-4 text-[46px] tabular-nums ${i === 0 ? "text-[#F05A36]" : "text-white"}`}>{metric.value}</p>
+              <p className="mt-3 text-[13.5px] leading-relaxed text-white/60">{metric.note}</p>
+            </motion.div>
+          ))}
+        </RevealGroup>
       </Container>
     </Section>
   );
@@ -182,36 +154,24 @@ function AnswerSection({ seo }: { seo: PageSeo }) {
 
 function WhySection({ content }: { content: MarketingPageContent }) {
   return (
-    <Section full={false} tone="paper" className="!py-12">
+    <Section tone="canvas">
       <Container>
-        <div className="max-w-2xl">
-          <Eyebrow accent="orange">Why it matters</Eyebrow>
-          <h2 className="mt-3 text-[24px] leading-[1.12] font-bold tracking-[-0.03em] text-balance text-text sm:text-[30px]">
-            {content.whyTitle}
-          </h2>
-          <p className="mt-3 text-[14.5px] leading-relaxed text-text-muted">{content.whyIntro}</p>
-        </div>
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <Eyebrow>Why it matters</Eyebrow>
+            <h2 className="mx-title mt-4 text-[30px] text-text sm:text-[40px]">{content.whyTitle}</h2>
+            <p className="mt-4 text-[16px] leading-relaxed text-text-muted">{content.whyIntro}</p>
+          </div>
 
-        <RevealGroup className="mt-8 grid gap-3.5 sm:grid-cols-2">
-          {content.whyPoints.map((point, i) => {
-            const accent = CYCLE[i % CYCLE.length];
-            return (
-              <motion.div
-                key={i}
-                variants={fadeUpItem}
-                className="flex gap-3.5 surface-panel p-4 transition-colors hover:border-text-faint/50"
-              >
-                <span
-                  className="grid h-8 w-8 shrink-0 place-items-center rounded-lg font-mono text-[11px] font-bold"
-                  style={{ backgroundColor: tint(accent, 14), color: ACCENTS[accent] }}
-                >
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <p className="text-[13.5px] leading-relaxed text-text-muted">{point}</p>
+          <RevealGroup className="mx-card divide-y divide-[var(--mx-hair)]">
+            {content.whyPoints.map((point, i) => (
+              <motion.div key={i} variants={fadeUpItem} className="flex gap-5 px-6 py-6">
+                <span className="mx-display w-8 shrink-0 text-[22px] text-signal tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                <p className="text-[15px] leading-relaxed text-text">{point}</p>
               </motion.div>
-            );
-          })}
-        </RevealGroup>
+            ))}
+          </RevealGroup>
+        </div>
       </Container>
     </Section>
   );
@@ -219,47 +179,58 @@ function WhySection({ content }: { content: MarketingPageContent }) {
 
 function HowSection({ content }: { content: MarketingPageContent }) {
   return (
-    <Section full={false} className="!py-12" wash="purple">
+    <Section tone="paper">
       <Container>
         <div className="max-w-2xl">
-          <Eyebrow accent="purple">How it works</Eyebrow>
-          <h2 className="mt-3 text-[24px] leading-[1.12] font-bold tracking-[-0.03em] text-balance text-text sm:text-[30px]">
-            {content.howTitle}
-          </h2>
-          <p className="mt-3 text-[14.5px] leading-relaxed text-text-muted">{content.howIntro}</p>
+          <Eyebrow>How it works</Eyebrow>
+          <h2 className="mx-title mt-4 text-[30px] text-text sm:text-[40px]">{content.howTitle}</h2>
+          <p className="mt-4 text-[16px] leading-relaxed text-text-muted">{content.howIntro}</p>
         </div>
 
-        <RevealGroup className="mt-8 grid gap-3.5 md:grid-cols-3">
-          {content.howSteps.map((step, i) => {
-            const accent = CYCLE[i % CYCLE.length];
-            return (
-              <motion.div key={step.title} variants={fadeUpItem} className="surface-panel p-5">
-                <span
-                  className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10.5px] font-semibold tracking-[0.1em] uppercase"
-                  style={{ backgroundColor: tint(accent, 13), color: ACCENTS[accent] }}
-                >
-                  <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: ACCENTS[accent] }} />
-                  Step {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3 className="mt-3.5 text-[15.5px] font-semibold tracking-tight text-text">{step.title}</h3>
-                <p className="mt-1.5 text-[13px] leading-relaxed text-text-muted">{step.body}</p>
-              </motion.div>
-            );
-          })}
+        <RevealGroup className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
+          {content.howSteps.map((step, i) => (
+            <motion.div key={step.title} variants={fadeUpItem} className="mx-hairline relative border-t pt-6">
+              <span aria-hidden className="absolute -top-px left-0 h-[2px] w-12 bg-signal" />
+              <p className="font-mono text-[13px] font-semibold text-text-faint">{String(i + 1).padStart(2, "0")}</p>
+              <h3 className="mx-title mt-3 text-[22px] text-text">{step.title}</h3>
+              <p className="mt-3 text-[15px] leading-relaxed text-text-muted">{step.body}</p>
+            </motion.div>
+          ))}
         </RevealGroup>
 
         {content.techPanel && (
-          <Reveal delay={0.15} className="mt-4 overflow-hidden surface-panel">
-            <div className="divide-y divide-line">
+          <Reveal delay={0.15} className="mx-card mt-12 overflow-hidden">
+            <dl className="divide-y divide-[var(--mx-hair)]">
               {content.techPanel.map((fact) => (
-                <div key={fact.label} className="grid gap-1 px-5 py-3.5 sm:grid-cols-[200px_1fr] sm:gap-4">
-                  <p className="text-[10.5px] font-semibold tracking-[0.14em] text-text-faint uppercase">{fact.label}</p>
-                  <p className="text-[13.5px] text-text-muted">{fact.value}</p>
+                <div key={fact.label} className="grid gap-1 px-6 py-4 sm:grid-cols-[220px_1fr] sm:gap-6">
+                  <dt className="text-[11px] font-bold tracking-[0.14em] text-text-faint uppercase">{fact.label}</dt>
+                  <dd className="text-[14.5px] text-text">{fact.value}</dd>
                 </div>
               ))}
-            </div>
+            </dl>
           </Reveal>
         )}
+      </Container>
+    </Section>
+  );
+}
+
+function UseCasesSection({ extras }: { extras: MarketingExtras }) {
+  return (
+    <Section tone="sand">
+      <Container>
+        <Eyebrow>Who it&apos;s for</Eyebrow>
+        <h2 className="mx-title mt-4 max-w-2xl text-[30px] text-text sm:text-[40px]">{extras.useCasesTitle}</h2>
+
+        <RevealGroup className="mt-10 grid gap-4 md:grid-cols-3">
+          {extras.useCases.map((useCase) => (
+            <motion.div key={useCase.title} variants={fadeUpItem} className="mx-card p-6">
+              <span aria-hidden className="block h-2.5 w-2.5 rounded-[2px] bg-signal" />
+              <p className="mt-5 text-[17px] font-bold tracking-[-0.015em] text-text">{useCase.title}</p>
+              <p className="mt-2 text-[14.5px] leading-relaxed text-text-muted">{useCase.body}</p>
+            </motion.div>
+          ))}
+        </RevealGroup>
       </Container>
     </Section>
   );
@@ -268,41 +239,27 @@ function HowSection({ content }: { content: MarketingPageContent }) {
 function FaqSection({ content }: { content: MarketingPageContent }) {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <Section full={false} tone="paper" className="!py-12">
+    <Section tone="paper">
       <Container>
-        <div className="grid gap-8 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-14">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
           <div>
-            <Eyebrow accent="blue">FAQ</Eyebrow>
-            <h2 className="mt-3 text-[24px] leading-[1.12] font-bold tracking-[-0.03em] text-text sm:text-[30px]">
-              Frequently asked questions
-            </h2>
+            <Eyebrow>FAQ</Eyebrow>
+            <h2 className="mx-title mt-4 text-[30px] text-text sm:text-[40px]">Frequently asked questions</h2>
           </div>
 
-          <ul className="divide-y divide-line border-y border-line">
+          <ul className="mx-hairline border-b">
             {content.faq.map((item, i) => {
               const isOpen = open === i;
               return (
-                <li key={item.q}>
+                <li key={item.q} className="mx-hairline border-t" data-open={isOpen}>
                   <button
                     type="button"
                     onClick={() => setOpen(isOpen ? null : i)}
                     aria-expanded={isOpen}
-                    className="flex w-full items-center gap-4 py-4 text-left"
+                    className="flex w-full items-center justify-between gap-5 py-5 text-left font-display text-[17px] font-bold tracking-[-0.015em] text-text"
                   >
-                    <span
-                      className="font-mono text-[11px] tabular-nums"
-                      style={{ color: isOpen ? ACCENTS.blue : "var(--color-text-faint)" }}
-                    >
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span className={`min-w-0 flex-1 text-[15px] text-text ${isOpen ? "font-semibold" : "font-medium"}`}>{item.q}</span>
-                    <ChevronDown
-                      className="h-4 w-4 shrink-0 transition-transform duration-300"
-                      style={{
-                        color: isOpen ? ACCENTS.blue : "var(--color-text-faint)",
-                        transform: isOpen ? "rotate(180deg)" : "none",
-                      }}
-                    />
+                    {item.q}
+                    <i aria-hidden className="mx-plus" />
                   </button>
                   {/* The answer stays mounted whether or not the row is open,
                       so crawlers and assistants read every answer on the page
@@ -314,12 +271,7 @@ function FaqSection({ content }: { content: MarketingPageContent }) {
                     className="overflow-hidden"
                     aria-hidden={!isOpen}
                   >
-                    <p
-                      className="mb-5 ml-8 border-l-2 pl-4 text-[13.5px] leading-relaxed text-text-muted"
-                      style={{ borderColor: tint("blue", 40) }}
-                    >
-                      {item.a}
-                    </p>
+                    <p className="pr-8 pb-6 text-[15px] leading-relaxed text-text-muted">{item.a}</p>
                   </motion.div>
                 </li>
               );
@@ -333,182 +285,33 @@ function FaqSection({ content }: { content: MarketingPageContent }) {
 
 function RelatedSection({ content }: { content: MarketingPageContent }) {
   return (
-    <Section full={false} className="!py-12">
+    <Section tone="canvas" className="!py-[clamp(56px,8vh,96px)]">
       <Container>
-        <Eyebrow accent="teal">Keep exploring</Eyebrow>
-        <h2 className="mt-3 text-[20px] font-bold tracking-[-0.02em] text-text">Related pages</h2>
+        <Eyebrow>Keep exploring</Eyebrow>
+        <h2 className="mx-title mt-4 text-[26px] text-text sm:text-[32px]">Related pages</h2>
 
-        <RevealGroup className="mt-6 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-          {content.related.map((link, i) => {
-            const accent = CYCLE[i % CYCLE.length];
-            return (
-              <motion.div key={link.href} variants={fadeUpItem}>
-                <Link
-                  href={link.href}
-                  className="group flex h-full items-start gap-3 surface-panel p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-text-faint/50 hover:shadow-[0_14px_30px_-24px_rgba(29,29,31,0.45)]"
-                >
-                  <span
-                    className="grid h-9 w-9 shrink-0 place-items-center rounded-xl"
-                    style={{ backgroundColor: tint(accent, 13), color: ACCENTS[accent] }}
-                  >
-                    {link.engineId ? <EngineLogo id={link.engineId} variant="brand" className="h-4 w-4" /> : <ArrowRight className="h-4 w-4" />}
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block text-[14px] font-semibold text-text">{link.title}</span>
-                    <span className="mt-0.5 block text-[12.5px] leading-relaxed text-text-muted">{link.subtitle}</span>
-                  </span>
-                </Link>
-              </motion.div>
-            );
-          })}
-        </RevealGroup>
-      </Container>
-    </Section>
-  );
-}
-
-function FinalCtaSection({ content }: { content: MarketingPageContent }) {
-  return (
-    <section className="bg-canvas px-5 pb-12 sm:px-6 lg:px-8">
-      <Container className="px-0">
-        <Reveal>
-          <div className="relative isolate overflow-hidden rounded-[28px] bg-ink px-6 py-12 sm:px-10">
-            {/* Colour bloom from the engine palette */}
-            <span
-              aria-hidden
-              className="pointer-events-none absolute inset-0 -z-10 opacity-[0.55] blur-[90px]"
-              style={{
-                backgroundImage: `radial-gradient(40% 60% at 10% 0%, ${ENGINE_META.gemini.colorVar}, transparent 60%), radial-gradient(40% 60% at 95% 20%, ${ENGINE_META.grok.colorVar}, transparent 60%), radial-gradient(45% 60% at 60% 120%, ${ENGINE_META.perplexity.colorVar}, transparent 60%)`,
-              }}
-            />
-            <span
-              aria-hidden
-              className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_60%_70%_at_50%_0%,black,transparent)]"
-            />
-            <span
-              aria-hidden
-              className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent"
-            />
-
-            <div className="relative grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_auto]">
-              <div>
-                <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[10.5px] font-semibold tracking-[0.14em] text-white/70 uppercase backdrop-blur">
-                  <span className="relative flex h-1.5 w-1.5">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-chart-positive opacity-70" />
-                    <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-chart-positive" />
-                  </span>
-                  Free to start
-                </span>
-
-                <h2 className="mt-4 max-w-xl text-[26px] leading-[1.08] font-bold tracking-[-0.03em] text-balance text-white sm:text-[34px]">
-                  {content.finalCtaTitle}
-                </h2>
-                <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-white/60">{content.finalCtaBody}</p>
-
-                <div className="mt-7 flex flex-wrap items-center gap-3">
-                  <Link
-                    href="/signup"
-                    className="group inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 text-[15px] font-semibold text-ink shadow-[0_16px_36px_-16px_rgba(255,255,255,0.6)] transition-transform active:scale-[0.98]"
-                  >
-                    Get started free
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                  </Link>
-                  <Link
-                    href="/#pricing"
-                    className="inline-flex h-12 items-center rounded-full border border-white/15 bg-white/[0.06] px-6 text-[15px] font-medium text-white backdrop-blur transition-colors hover:bg-white/10"
-                  >
-                    See pricing
-                  </Link>
-                </div>
-                <p className="mt-3 text-[12px] text-white/40">Free 7-day trial. No card required.</p>
-              </div>
-
-              {/* Engine rail */}
-              <div className="hidden lg:block">
-                <p className="mb-3 text-right text-[10.5px] tracking-[0.14em] text-white/35 uppercase">Tracked from day one</p>
-                <div className="flex flex-col gap-2">
-                  {MARKETED_ENGINES.map((id) => (
-                    <span
-                      key={id}
-                      className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.05] px-3 py-2 backdrop-blur"
-                    >
-                      <span className="grid h-6 w-6 place-items-center rounded-lg bg-white">
-                        <EngineLogo id={id} variant="brand" className="h-3.5 w-3.5 text-ink" />
-                      </span>
-                      <span className="text-[12.5px] font-medium text-white/75">{ENGINE_META[id].label}</span>
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </Reveal>
-      </Container>
-    </section>
-  );
-}
-
-function MetricsSection({ extras }: { extras: MarketingExtras }) {
-  return (
-    <Section full={false} tone="paper" className="!py-10">
-      <Container>
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <h2 className="text-[20px] font-bold tracking-[-0.02em] text-text sm:text-[24px]">{extras.metricsTitle}</h2>
-          <span className="text-[12px] text-text-faint">Sample figures, shown for illustration</span>
-        </div>
-
-        <RevealGroup className="mt-6 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
-          {extras.metrics.map((metric, i) => {
-            const accent = CYCLE[i % CYCLE.length];
-            return (
-              <motion.div
-                key={metric.label}
-                variants={fadeUpItem}
-                className="relative overflow-hidden surface-panel p-5"
+        <RevealGroup className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {content.related.map((link) => (
+            <motion.div key={link.href} variants={fadeUpItem}>
+              <Link
+                href={link.href}
+                className="mx-card group flex h-full items-start gap-4 p-5 transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[var(--mx-lift-shadow)]"
               >
-                <span aria-hidden className="absolute inset-x-0 top-0 h-1" style={{ backgroundColor: ACCENTS[accent] }} />
-                <p className="text-[10.5px] font-semibold tracking-[0.12em] text-text-muted uppercase">{metric.label}</p>
-                <p className="mt-2.5 text-[28px] leading-none font-bold tracking-tight" style={{ color: ACCENTS[accent] }}>
-                  {metric.value}
-                </p>
-                <p className="mt-2 text-[12.5px] leading-relaxed text-text-muted">{metric.note}</p>
-              </motion.div>
-            );
-          })}
-        </RevealGroup>
-      </Container>
-    </Section>
-  );
-}
-
-function UseCasesSection({ extras }: { extras: MarketingExtras }) {
-  return (
-    <Section full={false} className="!py-10" wash="teal">
-      <Container>
-        <h2 className="text-[20px] font-bold tracking-[-0.02em] text-text sm:text-[24px]">{extras.useCasesTitle}</h2>
-
-        <RevealGroup className="mt-6 grid gap-3.5 md:grid-cols-3">
-          {extras.useCases.map((useCase, i) => {
-            const accent = CYCLE[(i + 2) % CYCLE.length];
-            return (
-              <motion.div
-                key={useCase.title}
-                variants={fadeUpItem}
-                className="flex gap-3.5 surface-panel p-5 transition-colors hover:border-text-faint/50"
-              >
-                <span
-                  className="grid h-9 w-9 shrink-0 place-items-center rounded-xl"
-                  style={{ backgroundColor: tint(accent, 14), color: ACCENTS[accent] }}
-                >
-                  <Users className="h-4 w-4" />
+                <span className="mx-hairline grid h-10 w-10 shrink-0 place-items-center rounded-xl border bg-canvas text-text">
+                  {link.engineId ? (
+                    <EngineLogo id={link.engineId} variant="brand" className="h-[18px] w-[18px]" />
+                  ) : (
+                    <span aria-hidden className="h-2.5 w-2.5 rounded-[2px] bg-signal" />
+                  )}
                 </span>
-                <div className="min-w-0">
-                  <p className="text-[14.5px] font-semibold text-text">{useCase.title}</p>
-                  <p className="mt-1.5 text-[13px] leading-relaxed text-text-muted">{useCase.body}</p>
-                </div>
-              </motion.div>
-            );
-          })}
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[15px] font-semibold text-text">{link.title}</span>
+                  <span className="mt-1 block text-[13px] leading-relaxed text-text-muted">{link.subtitle}</span>
+                </span>
+                <ArrowUpRight className="h-4 w-4 shrink-0 text-text-faint transition-colors group-hover:text-signal-strong" />
+              </Link>
+            </motion.div>
+          ))}
         </RevealGroup>
       </Container>
     </Section>
@@ -526,8 +329,14 @@ export function MarketingPage({ content, seo }: { content: MarketingPageContent;
       <HowSection content={content} />
       {extras && <UseCasesSection extras={extras} />}
       <FaqSection content={content} />
-      <FinalCtaSection content={content} />
       <RelatedSection content={content} />
+      <InkCta
+        title={content.finalCtaTitle}
+        body={content.finalCtaBody}
+        primary={{ href: "/signup", label: "Get started free" }}
+        secondary={{ href: "/pricing", label: "See pricing" }}
+        note="Free 7-day trial. No card required."
+      />
     </>
   );
 }

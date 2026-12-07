@@ -25,7 +25,7 @@ export default async function SignupPage(props: {
   return (
     <AuthShell>
       {domain && <PendingDomain domain={domain} />}
-      <h1 className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-text">
+      <h1 className="mx-title text-[32px] text-text">
         Create your account
       </h1>
       <p className="mt-2 text-[15px] text-text-muted">

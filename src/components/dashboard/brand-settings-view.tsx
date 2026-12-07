@@ -25,7 +25,7 @@ function SubmitButton({ children, variant = "primary" }: { children: React.React
       disabled={pending}
       className={
         variant === "primary"
-          ? "inline-flex h-10 items-center gap-2 rounded-xl bg-text px-5 text-sm font-medium whitespace-nowrap text-paper shadow-[0_8px_20px_-10px_rgba(29,29,31,0.6)] transition-opacity hover:opacity-90 disabled:cursor-wait disabled:opacity-60"
+          ? "inline-flex h-10 items-center gap-2 rounded-xl bg-text px-5 text-sm font-medium whitespace-nowrap text-paper shadow-[0_8px_20px_-10px_rgba(23,26,31,0.6)] transition-opacity hover:opacity-90 disabled:cursor-wait disabled:opacity-60"
           : "inline-flex h-11 items-center gap-2 rounded-xl border border-line bg-paper px-5 text-sm font-medium whitespace-nowrap text-text transition-colors hover:bg-canvas disabled:cursor-wait disabled:opacity-60"
       }
     >
@@ -143,7 +143,7 @@ export function BrandSettingsView({
             <BrandLogo key={host ?? "none"} name={displayName} domain={host} size="lg" />
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2.5">
-                <h2 className="truncate text-2xl leading-tight font-bold tracking-tight text-text">{displayName}</h2>
+                <h2 className="font-display truncate text-2xl leading-tight font-bold tracking-tight text-text">{displayName}</h2>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-chart-positive/10 px-2.5 py-0.5 text-xs font-medium text-chart-positive">
                   <span className="h-1.5 w-1.5 rounded-full bg-chart-positive" />
                   Active

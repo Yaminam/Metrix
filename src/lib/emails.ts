@@ -32,7 +32,7 @@ export function sendWelcomeEmail(to: string) {
     preheader: "Here is how to get your first visibility score in a few minutes.",
     heading: `Welcome to ${SITE_NAME}`,
     paragraphs: [
-      "Thanks for signing up. MentionIndex shows how AI assistants like ChatGPT, Gemini, Claude, Perplexity and Grok talk about your brand, and what to do about it.",
+      "Thanks for signing up. Metrix shows how AI assistants like ChatGPT, Gemini, Claude, Perplexity and Grok talk about your brand, and what to do about it.",
       "To get your first result: add your brand, choose the questions your customers ask, pick an engine, and run your first check. It takes a few minutes.",
     ],
     cta: { label: "Set up your brand", href: `${SITE_URL}/dashboard` },
@@ -48,11 +48,11 @@ export function sendWelcomeEmail(to: string) {
 export function sendWaitlistEmail(to: string) {
   return sendBranded({
     to,
-    subject: "You're on the MentionIndex waitlist",
+    subject: "You're on the Metrix waitlist",
     preheader: "We'll email you the moment it opens in your region.",
     heading: "You're on the list",
     paragraphs: [
-      "Thanks for your interest. MentionIndex is launching in India first, and we'll email you as soon as it opens in your region.",
+      "Thanks for your interest. Metrix is launching in India first, and we'll email you as soon as it opens in your region.",
       "We use your email only to tell you about availability.",
     ],
   });
@@ -169,10 +169,10 @@ export async function sendUnsuspendEmail(orgId: string, orgName: string) {
 export function sendAccountDeletedEmail(to: string, workspaces: number) {
   return sendBranded({
     to,
-    subject: "Your MentionIndex account was deleted",
+    subject: "Your Metrix account was deleted",
     heading: "Your account has been deleted",
     paragraphs: [
-      `As you asked, we deleted your MentionIndex account${workspaces > 0 ? ` and ${workspaces} workspace${workspaces === 1 ? "" : "s"} you were the only member of` : ""}. This cannot be undone.`,
+      `As you asked, we deleted your Metrix account${workspaces > 0 ? ` and ${workspaces} workspace${workspaces === 1 ? "" : "s"} you were the only member of` : ""}. This cannot be undone.`,
       "If you did not do this, contact us right away.",
     ],
     cta: { label: "Contact us", href: `${SITE_URL}/contact` },

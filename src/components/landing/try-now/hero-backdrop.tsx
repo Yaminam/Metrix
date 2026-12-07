@@ -2,7 +2,7 @@ import { Parallax } from "./interactions";
 
 /**
  * Ambient backdrop for the /platform/try-now hero, CSS only (keyframes in globals.css).
- * Two monochrome colonnades of rounded bars, the MentionIndex mark's tall/short/tall pill bars
+ * Two monochrome colonnades of rounded bars, the Metrix mark's tall/short/tall pill bars
  * turned into 3D columns, recede toward the headline from either side. A height wave runs
  * down each row like a signal meter and the whole scene sways slightly, with film grain on
  * top. No colour: shading is mixed from the text colour, so it works in both themes.

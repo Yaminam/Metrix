@@ -71,7 +71,7 @@ export default async function ActionsPage(props: { params: Promise<{ orgId: stri
     >
       <div className="space-y-5">
         <div>
-          <h1 className="text-2xl leading-tight font-bold tracking-tight text-text sm:text-3xl">Actions</h1>
+          <h1 className="font-display text-2xl leading-tight font-bold tracking-tight text-text sm:text-3xl">Actions</h1>
           <p className="mt-1 text-sm text-text-muted">
             The work that should move {project.brand_name}&apos;s AI visibility. Mark an action shipped and its prompts are checked again after 7, 14
             and 28 days, so you can see whether it worked.

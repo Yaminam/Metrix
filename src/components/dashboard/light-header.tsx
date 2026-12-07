@@ -53,7 +53,7 @@ export function LightHeader({
               <DropdownMenu.Content
                 align="end"
                 sideOffset={8}
-                className="dropdown-content w-60 rounded-xl border border-line bg-paper p-1.5 shadow-[0_20px_50px_-20px_rgba(16,19,26,0.35)]"
+                className="dropdown-content w-60 rounded-xl border border-line bg-paper p-1.5 shadow-[0_20px_50px_-20px_rgba(23,26,31,0.35)]"
               >
                 <div className="flex items-center gap-2.5 px-2.5 py-2">
                   <EntityAvatar name={userEmail} text={deriveInitials(userEmail)} size="sm" shape="circle" />

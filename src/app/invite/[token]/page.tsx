@@ -25,7 +25,7 @@ export default async function InvitePage(props: { params: Promise<{ token: strin
   if (!invite) {
     return (
       <AuthShell>
-        <h1 className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-text">This invitation isn&apos;t valid</h1>
+        <h1 className="mx-title text-[32px] text-text">This invitation isn&apos;t valid</h1>
         <p className="mt-2 text-[15px] text-text-muted">It may have expired, been used already, or been cancelled. Ask the person who invited you to send a new one.</p>
         <Link href="/login" className={`${authSecondaryButtonClass} mt-6`}>
           Go to sign in
@@ -39,9 +39,9 @@ export default async function InvitePage(props: { params: Promise<{ token: strin
 
   return (
     <AuthShell>
-      <h1 className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-text">Join {invite.orgName}</h1>
+      <h1 className="mx-title text-[32px] text-text">Join {invite.orgName}</h1>
       <p className="mt-2 text-[15px] text-text-muted">
-        You&apos;ve been invited to {invite.orgName} on MentionIndex as {roleText}. The invitation is for <span className="font-medium text-text">{maskEmail(invite.email)}</span>.
+        You&apos;ve been invited to {invite.orgName} on Metrix as {roleText}. The invitation is for <span className="font-medium text-text">{maskEmail(invite.email)}</span>.
       </p>
       {errorCopy && (
         <div className="mt-5">

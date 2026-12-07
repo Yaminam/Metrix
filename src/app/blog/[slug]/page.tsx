@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check, ChevronRight, Clock, Sparkles } from "lucide-react";
 import { LandingHeader } from "@/components/landing/landing-header";
 import { LandingFooter } from "@/components/landing/landing-footer";
+import { LogoMark } from "@/components/brand/logo";
 import { Container } from "@/components/landing/landing-ui";
 import { sectionId } from "@/lib/blog-content";
 import { BlogSectionView } from "@/components/blog/section-view";
@@ -43,11 +44,12 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
   };
 }
 
+// One accent for every category: Metrix Orange (the text-safe shade).
 const CATEGORY_COLOR: Record<string, string> = {
-  Fundamentals: "var(--color-engine-gemini)",
-  Strategy: "var(--color-engine-grok)",
-  Playbook: "var(--color-engine-perplexity)",
-  Measurement: "var(--color-engine-chatgpt)",
+  Fundamentals: "var(--color-signal-strong)",
+  Strategy: "var(--color-signal-strong)",
+  Playbook: "var(--color-signal-strong)",
+  Measurement: "var(--color-signal-strong)",
 };
 
 function formatDate(iso: string) {
@@ -109,7 +111,7 @@ export default async function BlogPostPage(props: { params: Promise<{ slug: stri
   ];
 
   return (
-    <div className="flex min-w-0 flex-1 flex-col bg-canvas">
+    <div className="mx-warm flex min-w-0 flex-1 flex-col">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }} />
       <LandingHeader />
 
@@ -136,7 +138,7 @@ export default async function BlogPostPage(props: { params: Promise<{ slug: stri
                 {post.category}
               </span>
 
-              <h1 className="mt-4 max-w-3xl text-[30px] leading-[1.08] font-bold tracking-[-0.035em] text-balance text-text sm:text-[40px]">
+              <h1 className="mx-display mt-5 max-w-3xl text-[36px] text-text sm:text-[52px]">
                 {post.title}
               </h1>
 
@@ -191,8 +193,8 @@ export default async function BlogPostPage(props: { params: Promise<{ slug: stri
               </div>
 
               {/* Takeaways */}
-              <div className="mt-12 surface-panel p-5">
-                <h2 className="text-[15px] font-semibold text-text">Key takeaways</h2>
+              <div className="mx-card mt-12 p-6">
+                <h2 className="mx-title text-[20px] text-text">Key takeaways</h2>
                 <ul className="mt-3 space-y-2.5">
                   {post.takeaways.map((item) => (
                     <li key={item} className="flex items-start gap-2.5 text-[14px] leading-relaxed text-text-muted">
@@ -207,35 +209,26 @@ export default async function BlogPostPage(props: { params: Promise<{ slug: stri
 
               {/* FAQ: plain details elements so crawlers read the answers without JS */}
               <section id="faq" className="mt-12 scroll-mt-28">
-                <h2 className="text-[21px] font-bold tracking-[-0.02em] text-text sm:text-[24px]">Frequently asked questions</h2>
-                <div className="mt-4 divide-y divide-line border-y border-line">
+                <h2 className="mx-title text-[24px] text-text sm:text-[28px]">Frequently asked questions</h2>
+                <div className="mx-hairline mt-5 divide-y divide-[var(--mx-hair)] border-y">
                   {post.faq.map((item) => (
-                    <details key={item.q} className="group py-4">
-                      <summary className="flex cursor-pointer list-none items-center gap-3 text-[15px] font-medium text-text marker:hidden">
-                        <ChevronRight
-                          className="h-4 w-4 shrink-0 text-text-faint transition-transform duration-200 group-open:rotate-90"
-                          style={{ color: accent }}
-                        />
+                    <details key={item.q} className="group py-5">
+                      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-[17px] font-bold tracking-[-0.015em] text-text marker:hidden">
                         {item.q}
+                        <i aria-hidden className="mx-plus" />
                       </summary>
-                      <p className="mt-2.5 ml-7 text-[14px] leading-relaxed text-text-muted">{item.a}</p>
+                      <p className="mt-3 pr-8 text-[15px] leading-relaxed text-text-muted">{item.a}</p>
                     </details>
                   ))}
                 </div>
               </section>
 
               {/* CTA */}
-              <div className="relative mt-12 overflow-hidden rounded-2xl bg-ink p-6 text-white sm:p-8">
-                <span
-                  aria-hidden
-                  className="pointer-events-none absolute inset-0 opacity-50 blur-[80px]"
-                  style={{
-                    backgroundImage: `radial-gradient(45% 70% at 10% 0%, ${accent}, transparent 60%), radial-gradient(40% 60% at 90% 40%, var(--color-engine-grok), transparent 60%)`,
-                  }}
-                />
+              <div className="mx-ink relative mt-12 overflow-hidden rounded-[22px] p-6 sm:p-8">
+                <LogoMark className="pointer-events-none absolute -right-6 -bottom-8 h-auto w-[150px] text-[#F05A36] opacity-90" />
                 <div className="relative flex flex-wrap items-center justify-between gap-5">
                   <div className="max-w-md">
-                    <h2 className="text-[20px] leading-snug font-bold tracking-[-0.02em] sm:text-[24px]">
+                    <h2 className="mx-title text-[24px] text-white sm:text-[28px]">
                       See what AI says about your brand
                     </h2>
                     <p className="mt-2 text-[14px] leading-relaxed text-white/60">
@@ -244,7 +237,7 @@ export default async function BlogPostPage(props: { params: Promise<{ slug: stri
                   </div>
                   <Link
                     href="/signup"
-                    className="group inline-flex h-11 shrink-0 items-center gap-2 rounded-full bg-white px-5 text-[14px] font-semibold text-ink transition-transform active:scale-[0.98]"
+                    className="group relative inline-flex h-11 shrink-0 items-center gap-2 rounded-full bg-[#F05A36] px-5 text-[14px] font-semibold text-white shadow-[0_14px_30px_-14px_rgba(240,90,54,0.9)] transition-transform hover:bg-[#E14E2B] active:scale-[0.98]"
                   >
                     Start free
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -260,7 +253,7 @@ export default async function BlogPostPage(props: { params: Promise<{ slug: stri
                     <Link
                       key={link.href}
                       href={link.href}
-                      className="group flex items-start gap-2 rounded-xl border border-line bg-paper p-4 transition-colors hover:border-text-faint/50"
+                      className="mx-card group flex items-start gap-2 !rounded-2xl p-4 transition-shadow hover:shadow-[var(--mx-lift-shadow)]"
                     >
                       <span className="min-w-0 flex-1 text-[13.5px] font-medium text-text">{link.label}</span>
                       <ArrowUpRight className="h-4 w-4 shrink-0 text-text-faint transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -292,7 +285,7 @@ export default async function BlogPostPage(props: { params: Promise<{ slug: stri
                   </a>
                 </nav>
 
-                <div className="mt-6 rounded-xl border border-line bg-paper p-4">
+                <div className="mx-card mt-6 !rounded-2xl p-4">
                   <p className="text-[13px] font-semibold text-text">Track your own numbers</p>
                   <p className="mt-1 text-[12.5px] leading-relaxed text-text-muted">
                     Run these questions against five assistants and see where you stand.

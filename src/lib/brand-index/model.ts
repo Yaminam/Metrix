@@ -9,7 +9,7 @@ export const QUESTIONS_PER_NICHE = 30;
 export const STEADY_BELOW_POINTS = 1;
 export const RUNS_PER_MONTH = 2;
 export const ANSWERS_PER_MONTH = QUESTIONS_PER_NICHE * INDEX_AIS.length * RUNS_PER_MONTH;
-/** Average cost of one question across all 5 AIs, from MentionIndex's own checks over 90 days. */
+/** Average cost of one question across all 5 AIs, from Metrix's own checks over 90 days. */
 export const COST_PER_QUESTION_ALL_AIS = 0.052;
 export const COST_PER_NICHE_MONTH = Math.round(COST_PER_QUESTION_ALL_AIS * QUESTIONS_PER_NICHE * RUNS_PER_MONTH * 100) / 100;
 

@@ -7,40 +7,41 @@
 /* Small, short phones (e.g. 360x740): the tightest spacing and type. */
 @custom-variant tiny (@media (max-height: 780px) and (max-width: 640px));
 
-/* MentionIndex brand: Ink #111111, Paper #F7F7F4, Soft Grey #E8E8E3, Signal Green #C6FF3D.
-   Signal Green is a highlight colour: it fills bars, rings, chips and primary buttons (always with ink
-   text on top). Text and icons that need the accent use --color-signal-strong, a deep olive that stays
-   readable on white. Engine and chart colours keep their meaning across themes. */
+/* Metrix brand: Ink #171A1F, Orange #F05A36, White #FFFFFF, Cloud #F3F4F6, Slate #68717D.
+   Orange is the one accent. It fills primary actions, bars, rings and highlights (white text on top).
+   Text and icons that need the accent use --color-signal-strong, a deeper orange that stays readable on
+   white. Token names (signal / brand) are kept so every surface picks up the identity from here. Engine
+   and chart colours keep their meaning across themes. */
 :root {
-  --color-ink: #111111;
-  --color-ink-2: #1c1c1c;
-  --color-ink-3: #2a2a2a;
+  --color-ink: #171a1f;
+  --color-ink-2: #1f232a;
+  --color-ink-3: #2b3038;
   --color-ink-line: rgba(255, 255, 255, 0.1);
-  --color-ink-muted: #8a8a84;
+  --color-ink-muted: #8b939e;
 
-  --color-canvas: #f7f7f4;
+  --color-canvas: #f3f4f6;
   --color-paper: #ffffff;
-  --color-line: #e8e8e3;
+  --color-line: #e3e6ea;
 
-  --color-text: #111111;
-  --color-text-muted: #5e5e58;
-  --color-text-faint: #85857e;
-  --color-brand: #3f6212;
-  --color-brand-wash: #f1f9db;
-  --nav-active-bg: #ececE7;
-  --nav-active-text: #111111;
-  --surface-shadow: 0 1px 2px rgba(17, 17, 17, 0.03), 0 8px 28px -20px rgba(17, 17, 17, 0.14);
-  --app-atmosphere: radial-gradient(ellipse 80% 45% at 85% 0%, #eef6d8, transparent 70%), linear-gradient(180deg, #fafaf7, #f7f7f4);
+  --color-text: #171a1f;
+  --color-text-muted: #5b6470;
+  --color-text-faint: #68717d;
+  --color-brand: #c23f1c;
+  --color-brand-wash: #fdeee9;
+  --nav-active-bg: #171a1f;
+  --nav-active-text: #ffffff;
+  --surface-shadow: 0 1px 2px rgba(23, 26, 31, 0.04), 0 10px 30px -22px rgba(23, 26, 31, 0.18);
+  --app-atmosphere: radial-gradient(ellipse 70% 40% at 88% -4%, #fde6dd, transparent 70%), linear-gradient(180deg, #f7f8f9, #f3f4f6);
 
-  --color-signal: #c6ff3d;
-  --color-signal-strong: #3f6212;
-  --color-signal-wash: #f1f9db;
+  --color-signal: #f05a36;
+  --color-signal-strong: #c23f1c;
+  --color-signal-wash: #fdeee9;
 
   --color-amber: #a86a0a;
   --color-amber-wash: #faf1e0;
 
-  --color-red: #c23b2f;
-  --color-red-wash: #f9ebe9;
+  --color-red: #b4232f;
+  --color-red-wash: #fbebec;
 
   /* Engine identity — validated categorical palette (dataviz skill, all 6 checks pass) */
   --color-engine-chatgpt: #12a37f;
@@ -50,43 +51,43 @@
   --color-engine-grok: #7d4fa6;
   --color-engine-google: #34a853;
 
-  /* Chart status — sentiment (distinct from engine hues) */
-  --color-chart-positive: #3e8e1e;
+  /* Chart status — sentiment (distinct from engine hues and from the brand orange) */
+  --color-chart-positive: #2f8a4c;
   --color-chart-neutral: #c9a227;
-  --color-chart-negative: #d0342c;
+  --color-chart-negative: #c8304f;
 
   /* Chart chrome */
-  --color-chart-grid: #ececE7;
-  --color-chart-axis: #d6d6d0;
+  --color-chart-grid: #eceef1;
+  --color-chart-axis: #d5d9de;
 
   /* shadcn/ui base radius */
   --radius: 0.875rem;
 }
 
-/* Dark theme: ink surfaces with Signal Green as the accent. Off-white text (never pure white) and
-   softened engine/chart hues keep long sessions comfortable. */
+/* Dark theme: Ink surfaces with Orange as the accent. Off-white text (never pure white) and softened
+   engine/chart hues keep long sessions comfortable. */
 .dark {
-  --color-canvas: #0f0f0f;
-  --color-paper: #181818;
+  --color-canvas: #111317;
+  --color-paper: #191c21;
   --color-line: rgba(255, 255, 255, 0.08);
 
-  --color-text: #ededE9;
-  --color-text-muted: #a3a39b;
-  --color-text-faint: #76766f;
-  --color-brand: #c6ff3d;
-  --color-brand-wash: rgba(198, 255, 61, 0.1);
-  --nav-active-bg: #242424;
-  --nav-active-text: #ededE9;
+  --color-text: #eceef1;
+  --color-text-muted: #a4abb5;
+  --color-text-faint: #7b838e;
+  --color-brand: #ff8a6b;
+  --color-brand-wash: rgba(240, 90, 54, 0.13);
+  --nav-active-bg: #f05a36;
+  --nav-active-text: #ffffff;
   --surface-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px -24px rgba(0, 0, 0, 0.7);
-  --app-atmosphere: radial-gradient(ellipse 80% 45% at 85% 0%, #1a1d12, transparent 70%), linear-gradient(180deg, #121212, #0f0f0f);
+  --app-atmosphere: radial-gradient(ellipse 70% 40% at 88% -4%, #2a1a15, transparent 70%), linear-gradient(180deg, #14161a, #111317);
 
-  --color-signal: #b9ee3c;
-  --color-signal-strong: #c6ff3d;
-  --color-signal-wash: rgba(198, 255, 61, 0.09);
+  --color-signal: #f2643f;
+  --color-signal-strong: #ff8a6b;
+  --color-signal-wash: rgba(240, 90, 54, 0.12);
   --color-amber: #d2a04f;
   --color-amber-wash: rgba(210, 160, 79, 0.12);
-  --color-red: #de7b73;
-  --color-red-wash: rgba(222, 123, 115, 0.12);
+  --color-red: #ec7a86;
+  --color-red-wash: rgba(236, 122, 134, 0.12);
 
   --color-engine-chatgpt: #52b394;
   --color-engine-gemini: #7496e6;
@@ -95,20 +96,19 @@
   --color-engine-grok: #a489c4;
   --color-engine-google: #67b27e;
 
-  --color-chart-positive: #8bcf4f;
+  --color-chart-positive: #6cc287;
   --color-chart-neutral: #d2b457;
-  --color-chart-negative: #de7b73;
+  --color-chart-negative: #ec7a86;
   --color-chart-grid: rgba(255, 255, 255, 0.05);
   --color-chart-axis: rgba(255, 255, 255, 0.14);
 }
 
-/* Signal Green is light in both themes, so any accent surface written with white or paper text gets
-   ink text instead. Deliberately outside any @layer so it wins over the utility classes. */
-.bg-signal.text-white,
-.bg-signal.text-paper,
-.dark .bg-signal-strong.text-white,
-.dark .hover\:bg-signal-strong.text-white:hover {
-  color: #111111;
+/* Orange is a mid-tone, so accent surfaces always carry white text, whatever the utility said.
+   Deliberately outside any @layer so it wins over the utility classes. */
+.bg-signal,
+.bg-signal-strong,
+.hover\:bg-signal-strong:hover {
+  color: #ffffff;
 }
 
 @theme inline {
@@ -148,9 +148,10 @@
   --color-chart-neutral: var(--color-chart-neutral);
   --color-chart-negative: var(--color-chart-negative);
 
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-inter);
   --font-mono: var(--font-geist-mono);
-  --font-display: var(--font-display);
+  --font-display: var(--font-manrope);
+  --font-serif: var(--font-baskervville);
 
   /* shadcn/ui tokens — aliased directly onto our existing, dataviz-validated
      palette above. No second palette: every shadcn component that reaches
@@ -167,7 +168,7 @@
   --color-popover-foreground: var(--color-text);
 
   --color-primary: var(--color-signal);
-  --color-primary-foreground: var(--color-paper);
+  --color-primary-foreground: #ffffff;
 
   --color-secondary: var(--color-canvas);
   --color-secondary-foreground: var(--color-text);
@@ -237,34 +238,62 @@ body {
   /* Soft brand glow behind the Overview's headline number; dimmer in dark mode. */
   .hero-glow {
     background-image:
-      radial-gradient(70% 90% at 100% 0%, color-mix(in srgb, var(--color-signal) 16%, transparent), transparent 62%),
-      radial-gradient(60% 80% at 0% 100%, color-mix(in srgb, var(--color-engine-chatgpt) 10%, transparent), transparent 60%);
+      radial-gradient(70% 90% at 100% 0%, color-mix(in srgb, var(--color-signal) 13%, transparent), transparent 62%),
+      radial-gradient(60% 70% at 0% 100%, color-mix(in srgb, var(--color-signal) 5%, transparent), transparent 60%);
   }
   .dark .hero-glow {
     background-image:
-      radial-gradient(70% 90% at 100% 0%, color-mix(in srgb, var(--color-signal) 8%, transparent), transparent 62%),
-      radial-gradient(60% 80% at 0% 100%, color-mix(in srgb, var(--color-engine-chatgpt) 5%, transparent), transparent 60%);
+      radial-gradient(70% 90% at 100% 0%, color-mix(in srgb, var(--color-signal) 10%, transparent), transparent 62%),
+      radial-gradient(60% 70% at 0% 100%, color-mix(in srgb, var(--color-signal) 4%, transparent), transparent 60%);
   }
 
+  /* Page headers: a white card with a faint orange corner, like the identity sheet's product frame. */
   .page-heading-panel {
-    border: 1px solid color-mix(in srgb, var(--color-line) 80%, transparent);
+    border: 1px solid var(--color-line);
     border-radius: 20px;
-    background: linear-gradient(120deg, var(--color-paper) 60%, var(--color-signal-wash));
+    background:
+      radial-gradient(60% 140% at 100% 0%, color-mix(in srgb, var(--color-signal) 9%, transparent), transparent 70%),
+      var(--color-paper);
     box-shadow: var(--surface-shadow);
   }
 }
 
-.workspace-ui [data-slot="sidebar-inner"] {
+/* Sidebar: an Ink panel in both themes, with a faint orange glow at the top and the mark rising from the
+   bottom corner (the "Your next customer is asking AI" panel of the identity sheet). */
+.workspace-ui [data-slot="sidebar-inner"],
+[data-slot="sidebar"][data-mobile="true"] {
+  position: relative;
   overflow: hidden;
-  border: 1px solid var(--color-line);
-  border-radius: 24px;
-  background: linear-gradient(180deg, var(--color-paper) 72%, color-mix(in srgb, var(--color-canvas) 40%, var(--color-paper)));
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-paper) 60%, transparent), 0 4px 10px -6px color-mix(in srgb, var(--color-text) 16%, transparent), 0 20px 45px -24px color-mix(in srgb, var(--color-text) 22%, transparent);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 22px;
+  background:
+    radial-gradient(120% 40% at 0% 0%, rgba(240, 90, 54, 0.16), transparent 62%),
+    linear-gradient(180deg, #1b1f25 0%, #171a1f 55%, #15171b 100%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 6px 14px -8px rgba(23, 26, 31, 0.45), 0 28px 50px -28px rgba(23, 26, 31, 0.6);
 }
 
-/* The shadow above is mixed from the text colour, which is light in dark mode and would glow. */
-.dark .workspace-ui [data-slot="sidebar-inner"] {
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.03), 0 4px 10px -6px rgba(0, 0, 0, 0.5), 0 20px 45px -24px rgba(0, 0, 0, 0.6);
+.workspace-ui [data-slot="sidebar-inner"]::after {
+  content: "";
+  position: absolute;
+  right: -46px;
+  bottom: -54px;
+  width: 190px;
+  height: 153px;
+  pointer-events: none;
+  background: #f05a36;
+  opacity: 0.07;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 169 136'%3E%3Cpath d='M0 47 48 0H110V47H70L0 117ZM169 20V88L122 136H56V88H101Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 169 136'%3E%3Cpath d='M0 47 48 0H110V47H70L0 117ZM169 20V88L122 136H56V88H101Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.workspace-ui [data-collapsible="icon"] [data-slot="sidebar-inner"]::after {
+  display: none;
+}
+
+.workspace-ui [data-slot="sidebar-inner"] > *,
+[data-slot="sidebar"][data-mobile="true"] > * {
+  position: relative;
+  z-index: 1;
 }
 
 .workspace-ui [data-slot="sidebar-container"] {
@@ -285,15 +314,12 @@ body {
   background: transparent;
 }
 
+/* Active page: an Orange pill with white text, the one loud thing in the sidebar. */
 .workspace-navigation-link[aria-current="page"] {
-  background: var(--nav-active-bg);
-  color: var(--nav-active-text);
+  background: linear-gradient(180deg, #f2653f, #ec5129);
+  color: #ffffff;
   border-color: transparent;
-  box-shadow: 0 3px 8px -3px color-mix(in srgb, var(--color-text) 25%, transparent), inset 0 1px 0 rgba(255,255,255,0.08);
-}
-
-.dark .workspace-navigation-link[aria-current="page"] {
-  box-shadow: 0 3px 8px -3px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  box-shadow: 0 6px 16px -8px rgba(240, 90, 54, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
 .workspace-navigation-link[aria-current="page"] .nav-icon {
@@ -301,12 +327,11 @@ body {
 }
 
 .workspace-sidebar-header {
-  background: radial-gradient(ellipse at 5% 0%, color-mix(in srgb, var(--color-brand-wash) 65%, transparent), transparent 85%);
+  background: transparent;
 }
 
 .workspace-navigation-link:not([aria-current="page"]):hover .nav-icon {
-  background-color: var(--color-brand-wash);
-  color: var(--color-brand);
+  color: #ff9a7e;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -325,8 +350,8 @@ body {
 }
 
 .workspace-ui .app-content h1 {
-  font-weight: 600;
-  letter-spacing: -0.04em;
+  font-weight: 700;
+  letter-spacing: -0.035em;
 }
 
 .workspace-ui :is(button, a).bg-text,
@@ -350,13 +375,13 @@ summary::-webkit-details-marker {
   }
 }
 
-/* A soft wash of the brand green, with the text keeping its own colour: readable, not neon. */
+/* A soft wash of the brand orange, with the text keeping its own colour. */
 ::selection {
-  background: rgba(132, 190, 30, 0.22);
+  background: rgba(240, 90, 54, 0.18);
   color: inherit;
 }
 .dark ::selection {
-  background: rgba(198, 255, 61, 0.2);
+  background: rgba(240, 90, 54, 0.26);
   color: inherit;
 }
 
@@ -472,6 +497,10 @@ summary::-webkit-details-marker {
   }
   html {
     @apply font-sans;
+  }
+  /* Manrope carries every headline; Inter stays on body copy and controls. */
+  :where(h1, h2, h3, h4) {
+    font-family: var(--font-manrope), var(--font-inter), system-ui, sans-serif;
   }
 }
 
@@ -970,47 +999,3 @@ summary::-webkit-details-marker {
   .animate-text-shimmer { animation: none; }
 }
 
-/* Load splash: the MentionIndex tile builds itself, then the whole screen fades away (CSS only). */
-.hl-splash {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
-  background: var(--color-canvas, #f7f7f4);
-  animation: hl-splash-out 0.5s cubic-bezier(0.65, 0, 0.35, 1) 1.15s forwards;
-}
-.hl-splash-tile {
-  display: grid;
-  place-items: center;
-  width: 88px;
-  height: 88px;
-  border-radius: 26px;
-  background: #111111 radial-gradient(120% 90% at 22% 12%, rgba(255, 255, 255, 0.16), transparent 55%);
-  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.12), 0 22px 44px -18px rgba(17, 17, 17, 0.55);
-  animation: hl-tile-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-.hl-splash-mark { width: 44px; height: auto; overflow: visible; }
-.hl-bar { transform-box: fill-box; transform-origin: 50% 100%; }
-.hl-bar-l { animation: hl-bar-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both; }
-.hl-bar-r { animation: hl-bar-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.32s both; }
-.hl-bar-m { transform-origin: 50% 50%; animation: hl-bar-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.55s both; }
-.hl-splash-word {
-  font-size: 17px;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  color: #111111;
-  animation: hl-word-in 0.5s ease 0.6s both;
-}
-@keyframes hl-tile-in { from { opacity: 0; transform: scale(0.7) rotate(-8deg); } to { opacity: 1; transform: none; } }
-@keyframes hl-bar-up { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-@keyframes hl-bar-pop { from { transform: scale(0); } to { transform: scale(1); } }
-@keyframes hl-word-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-@keyframes hl-splash-out { to { opacity: 0; visibility: hidden; pointer-events: none; } }
-@media (prefers-reduced-motion: reduce) {
-  .hl-splash { animation-delay: 0.3s; animation-duration: 0.3s; }
-  .hl-splash-tile, .hl-bar, .hl-splash-word { animation: none; }
-}

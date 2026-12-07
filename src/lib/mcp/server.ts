@@ -44,7 +44,7 @@ export const TOOLS: Tool[] = [
   {
     name: "list_brands",
     title: "List brands",
-    description: "The brands tracked in this MentionIndex workspace, with their ids. Call this first to get a brand_id.",
+    description: "The brands tracked in this Metrix workspace, with their ids. Call this first to get a brand_id.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
     run: (ctx) => listBrands(ctx),
   },
@@ -112,7 +112,7 @@ export async function handleMcpMessage(ctx: ApiContext, msg: unknown): Promise<R
         capabilities: { tools: { listChanged: false } },
         serverInfo: SERVER_INFO,
         instructions:
-          "Read-only access to one MentionIndex workspace. Start with list_brands to get brand ids. Visibility = % of AI answers that mention the brand; share of voice = the brand's share of all brand mentions.",
+          "Read-only access to one Metrix workspace. Start with list_brands to get brand ids. Visibility = % of AI answers that mention the brand; share of voice = the brand's share of all brand mentions.",
       });
     case "ping":
       return ok(m.id, {});
@@ -130,7 +130,7 @@ export async function handleMcpMessage(ctx: ApiContext, msg: unknown): Promise<R
         return ok(m.id, { content: [{ type: "text", text: JSON.stringify(data) }], structuredContent: structured, isError: false });
       } catch (e) {
         // Input and not-found problems are tool errors the model can see and correct; anything else is hidden.
-        const message = e instanceof ApiError ? e.message : "Something went wrong reading MentionIndex. Please try again.";
+        const message = e instanceof ApiError ? e.message : "Something went wrong reading Metrix. Please try again.";
         if (!(e instanceof ApiError)) console.error(`mcp tool ${tool.name} failed:`, e instanceof Error ? e.message : e);
         return ok(m.id, { content: [{ type: "text", text: message }], isError: true });
       }

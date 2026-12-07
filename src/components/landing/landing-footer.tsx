@@ -1,8 +1,9 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { MARKETED_ENGINES, ENGINE_META } from "@/lib/engines";
-import { AppIcon, Wordmark } from "@/components/brand/logo";
-import { Container } from "./landing-ui";
+import { LOGO_MARK_PATH } from "@/components/brand/logo";
 import { CookieSettingsLink } from "./cookie-settings-link";
+import "./home/chrome.css";
 
 const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
   {
@@ -23,9 +24,8 @@ const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
   {
     title: "Company",
     links: [
-      { label: "Pricing", href: "/pricing" },
       { label: "How it works", href: "/#how-it-works" },
-      { label: "FAQ", href: "/#faq" },
+      { label: "For agencies", href: "/#agencies" },
       { label: "Blog", href: "/blog" },
       { label: "Compare", href: "/compare" },
       { label: "AI visibility checker", href: "/tools/ai-visibility-checker" },
@@ -37,7 +37,6 @@ const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
     title: "Legal",
     links: [
       { label: "Legal", href: "/legal" },
-      { label: "Privacy", href: "/privacy" },
       { label: "Terms", href: "/terms" },
       { label: "Refund policy", href: "/refunds" },
       { label: "Delivery", href: "/delivery" },
@@ -50,67 +49,64 @@ const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
   },
 ];
 
-export function LandingFooter({ isAuthenticated = false }: { isAuthenticated?: boolean }) {
+/**
+ * The Ink footer from the Framer landing: a sitemap for every marketing page, then the wordmark
+ * row with the four primary links. `lead` renders above the sitemap (the home page puts its trial
+ * actions there) and `decoration` is an absolutely positioned layer such as the copper wire.
+ */
+export function LandingFooter({
+  isAuthenticated = false,
+  lead,
+  decoration,
+}: {
+  isAuthenticated?: boolean;
+  lead?: ReactNode;
+  decoration?: ReactNode;
+}) {
   return (
-    <footer className="border-t border-line bg-paper py-8 lg:py-14">
-      <Container>
-        <div className="grid grid-cols-2 gap-x-6 gap-y-6 lg:grid-cols-[1.4fr_repeat(4,1fr)] lg:gap-10">
-          <div className="col-span-2 lg:col-span-1">
-            <Link href="/" className="flex items-center gap-2.5">
-              <AppIcon className="size-8" />
-              <Wordmark className="text-[16px] text-text" />
-            </Link>
-            <p className="mt-4 hidden max-w-xs text-[13.5px] leading-relaxed text-text-muted lg:block">
-              Your brand. Through the lens of AI. Track how ChatGPT, Gemini, Claude, Perplexity and Grok talk about you, and what to
-              do about it.
-            </p>
-            <div className="mt-5 hidden flex-wrap items-center gap-3 lg:flex">
-              <Link
-                href={isAuthenticated ? "/dashboard" : "/signup"}
-                className="inline-flex h-9 items-center rounded-full bg-text px-4 text-[13px] font-medium text-paper transition-opacity hover:opacity-90"
-              >
-                {isAuthenticated ? "Go to dashboard" : "Start free"}
-              </Link>
-              {!isAuthenticated && (
-                <Link href="/login" className="text-[13px] font-medium text-text-muted transition-colors hover:text-text">
-                  Log in
-                </Link>
-              )}
-            </div>
-          </div>
-
+    <footer id="site-footer" className="mx-footer" data-flush={lead ? undefined : ""}>
+      {decoration}
+      <div className="mx-footer-in">
+        {lead}
+        <nav aria-label="Site map" className="mx-footer-map">
           {COLUMNS.map((col) => (
             <div key={col.title}>
-              <p className="text-[11px] font-semibold tracking-[0.14em] text-text-faint uppercase">{col.title}</p>
-              <ul className="mt-3 space-y-1.5 tiny:flex tiny:flex-wrap tiny:gap-x-3 tiny:gap-y-1 tiny:space-y-0 lg:mt-4 lg:space-y-2.5">
+              <h2>{col.title}</h2>
+              <ul>
                 {col.links.map((link) => (
                   <li key={link.label}>
-                    <Link href={link.href} className="text-[13.5px] text-text-muted transition-colors hover:text-text">
-                      {link.label}
-                    </Link>
+                    <Link href={link.href}>{link.label}</Link>
                   </li>
                 ))}
               </ul>
             </div>
           ))}
+        </nav>
+        <div className="mx-footer-bar" data-wire="nav">
+          <Link href="/" className="mx-wordmark" aria-label="Metrix home">
+            <svg viewBox="0 0 169 136" aria-hidden="true">
+              <path fill="currentColor" d={LOGO_MARK_PATH} />
+            </svg>
+            metrix
+          </Link>
+          <nav aria-label="Footer" className="mx-footer-links">
+            <Link href="/#faq">FAQ</Link>
+            <Link href="/pricing">Pricing</Link>
+            <Link href="/privacy">Privacy</Link>
+            {isAuthenticated ? <Link href="/dashboard">Dashboard</Link> : <Link href="/login">Log in</Link>}
+          </nav>
         </div>
-
-        <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-line pt-5 sm:flex-row lg:mt-12 lg:pt-6">
-          <p className="text-[12.5px] text-text-faint">
-            © {new Date().getFullYear()} MentionIndex · Be seen. Be considered.
+        <div className="mx-footer-legal">
+          <p>© {new Date().getFullYear()} Metrix · See how AI sees your brand.</p>
+          <p>
+            This product includes GeoLite2 data created by MaxMind, available from{" "}
+            <a href="https://www.maxmind.com" target="_blank" rel="noopener noreferrer">
+              https://www.maxmind.com
+            </a>
+            . <CookieSettingsLink />
           </p>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <p className="hidden text-[12.5px] text-text-faint lg:block">Built for teams and agencies tracking brands across AI search.</p>
-            <CookieSettingsLink />
-          </div>
         </div>
-        <p className="mt-4 text-center text-[11.5px] text-text-faint sm:text-left">
-          This product includes GeoLite2 data created by MaxMind, available from{" "}
-          <a href="https://www.maxmind.com" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-text">
-            https://www.maxmind.com
-          </a>
-        </p>
-      </Container>
+      </div>
     </footer>
   );
 }

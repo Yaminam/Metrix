@@ -73,7 +73,7 @@ export function AcceptTermsForm({ next, suggestedUsername }: { next: string; sug
           {showProblem
             ? problem
             : trimmed
-              ? `This is how you'll appear in MentionIndex. You can change it later.`
+              ? `This is how you'll appear in Metrix. You can change it later.`
               : "Leave blank to use your account name."}
         </p>
       </div>

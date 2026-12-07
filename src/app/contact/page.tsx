@@ -1,8 +1,8 @@
-import { Clock, CreditCard, LifeBuoy, Mail, MessageSquare, Sparkles } from "lucide-react";
+import { ArrowRight, Clock, CreditCard, LifeBuoy, Mail, Sparkles } from "lucide-react";
 import { jsonLdString } from "@/lib/jsonld";
 import { LandingHeader } from "@/components/landing/landing-header";
 import { LandingFooter } from "@/components/landing/landing-footer";
-import { Container, Section } from "@/components/landing/landing-ui";
+import { Container, Eyebrow, Section } from "@/components/landing/landing-ui";
 import { ErrorBanner, SuccessBanner } from "@/components/ui";
 import { submitContactForm } from "./actions";
 import { SITE_URL } from "@/lib/site";
@@ -11,13 +11,13 @@ import { breadcrumbNode, graph, organizationNode, webPageNode, websiteNode } fro
 
 export const metadata = {
   title: "Contact",
-  description: "Talk to the MentionIndex team. Ask for a demo, get help with AI search visibility tracking, or send a question about plans and data.",
+  description: "Talk to the Metrix team. Ask for a demo, get help with AI search visibility tracking, or send a question about plans and data.",
   alternates: { canonical: `${SITE_URL}/contact` },
 };
 
 const field =
-  "mt-1.5 h-11 w-full rounded-xl border border-line bg-paper px-3.5 text-[14px] text-text transition-[border-color,box-shadow] placeholder:text-text-faint hover:border-text-faint/60 focus:border-text-faint focus:shadow-[0_0_0_3px_var(--color-signal-wash)] focus:outline-none";
-const label = "text-[12.5px] font-medium text-text";
+  "mt-1.5 h-11 w-full rounded-xl border border-line bg-paper px-3.5 text-[14px] text-text transition-[border-color,box-shadow] placeholder:text-text-faint hover:border-text-faint/60 focus:border-signal focus:shadow-[0_0_0_4px_var(--color-signal-wash)] focus:outline-none";
+const label = "text-[12.5px] font-semibold text-text";
 
 export default async function ContactPage(props: { searchParams: Promise<{ sent?: string; error?: string; plan?: string }> }) {
   const { sent, error, plan } = await props.searchParams;
@@ -30,7 +30,7 @@ export default async function ContactPage(props: { searchParams: Promise<{ sent?
     websiteNode(),
     webPageNode({
       url: `${SITE_URL}/contact`,
-      name: "Contact MentionIndex",
+      name: "Contact Metrix",
       description: metadata.description,
     }),
     breadcrumbNode([
@@ -46,39 +46,36 @@ export default async function ContactPage(props: { searchParams: Promise<{ sent?
   ];
 
   return (
-    <div className="flex min-w-0 flex-1 flex-col bg-canvas">
+    <div className="mx-warm flex min-w-0 flex-1 flex-col">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }} />
       <LandingHeader />
       {/* The header floats over the page: leave room for it at every size (Section's own padding is smaller). */}
-      <Section full={false} wash="blue" className="!pt-32 !pb-20 md:!pt-40 md:!pb-24">
+      <Section full={false} wash="orange" className="!pt-32 !pb-20 md:!pt-40 md:!pb-24">
         <Container className="max-w-6xl">
           <div className="grid gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
             {/* Left: who to talk to */}
             <div>
-              <p className="inline-flex items-center gap-2 rounded-full border border-line bg-paper px-3 py-1 text-[11.5px] font-semibold tracking-[0.12em] text-text-muted uppercase shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
-                <MessageSquare className="h-3.5 w-3.5" />
-                Contact
-              </p>
-              <h1 className="mt-5 text-[38px] leading-[1.05] font-bold tracking-[-0.04em] text-balance text-text sm:text-[48px]">Talk to us</h1>
-              <p className="mt-4 max-w-md text-[15.5px] leading-relaxed text-text-muted">
+              <Eyebrow>Contact</Eyebrow>
+              <h1 className="mx-display mt-5 text-[44px] text-text sm:text-[60px]">Talk to us.</h1>
+              <p className="mt-5 max-w-md text-[17px] leading-relaxed text-text-muted">
                 Questions, a demo, help with your account, or anything else. Tell us what you need and a person on the team will reply.
               </p>
 
               <p className="mt-6 inline-flex items-center gap-2 text-[13px] text-text-muted">
-                <Clock className="h-4 w-4" />
+                <Clock className="h-4 w-4 text-signal" />
                 We usually reply within one working day.
               </p>
 
               <ul className="mt-8 space-y-3">
                 {channels.map((c) => (
-                  <li key={c.title} className="flex items-start gap-3.5 rounded-2xl border border-line bg-paper/80 p-4 backdrop-blur">
-                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-canvas ring-1 ring-line">
-                      <c.icon className="h-4 w-4 text-text" />
+                  <li key={c.title} className="mx-card flex items-start gap-4 p-5">
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-signal-wash">
+                      <c.icon className="h-[18px] w-[18px] text-signal-strong" />
                     </span>
                     <span className="min-w-0">
-                      <span className="block text-[14px] font-semibold text-text">{c.title}</span>
+                      <span className="block text-[15px] font-bold tracking-[-0.01em] text-text">{c.title}</span>
                       <span className="mt-0.5 block text-[12.5px] text-text-muted">{c.detail}</span>
-                      <a href={`mailto:${c.email}`} className="mt-1.5 inline-flex items-center gap-1.5 text-[12.5px] font-medium text-text underline-offset-4 hover:underline">
+                      <a href={`mailto:${c.email}`} className="mt-2 inline-flex items-center gap-1.5 text-[13px] font-semibold text-text decoration-signal decoration-[1.5px] underline-offset-4 hover:underline">
                         <Mail className="h-3.5 w-3.5" />
                         {c.email}
                       </a>
@@ -89,8 +86,8 @@ export default async function ContactPage(props: { searchParams: Promise<{ sent?
             </div>
 
             {/* Right: the form */}
-            <div className="rounded-[26px] border border-line bg-paper p-6 shadow-[0_40px_80px_-56px_rgba(29,29,31,0.45)] sm:p-8">
-              <h2 className="text-[20px] font-semibold tracking-[-0.02em] text-text">Send us a message</h2>
+            <div className="mx-card mx-card-lift !rounded-[26px] p-6 sm:p-8">
+              <h2 className="mx-title text-[24px] text-text">Send us a message</h2>
               <p className="mt-1 text-[13px] text-text-muted">All fields except company are required.</p>
 
               {sent && (
@@ -145,9 +142,10 @@ export default async function ContactPage(props: { searchParams: Promise<{ sent?
 
                 <button
                   type="submit"
-                  className="h-12 w-full rounded-xl bg-text text-[14px] font-semibold text-paper shadow-[0_14px_30px_-14px_rgba(29,29,31,0.75)] transition-[opacity,transform] hover:opacity-90 active:scale-[0.99]"
+                  className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[linear-gradient(164deg,#3d4248,#171a1f_55%)] text-[15px] font-semibold text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.25),0_14px_30px_-14px_rgba(23,26,31,0.8)] transition-transform active:scale-[0.99] dark:bg-[linear-gradient(164deg,#ffffff,#e9eaec)] dark:text-[#171A1F]"
                 >
                   Send message
+                  <ArrowRight className="h-4 w-4 text-[#F05A36] transition-transform group-hover:translate-x-0.5" />
                 </button>
                 <p className="text-center text-[11.5px] text-text-faint">We only use your details to reply to you.</p>
               </form>

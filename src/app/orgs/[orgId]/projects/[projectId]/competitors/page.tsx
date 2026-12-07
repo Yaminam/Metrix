@@ -57,7 +57,7 @@ export default async function CompetitorsPage(props: {
           <LogoMark accent={false} className="pointer-events-none absolute right-24 -bottom-20 hidden h-64 w-auto text-text/[0.04] sm:block" />
           <div className="relative flex flex-wrap items-center justify-between gap-4 sm:gap-6 px-4 sm:px-6 py-6 sm:px-8 sm:py-7">
             <div className="min-w-0 max-w-3xl">
-              <h1 className="text-2xl sm:text-3xl leading-tight font-bold tracking-tight text-text">Competitors</h1>
+              <h1 className="font-display text-2xl sm:text-3xl leading-tight font-bold tracking-tight text-text">Competitors</h1>
               <p className="mt-1 text-sm text-text-muted">
                 Named competitors show up in <span className="font-medium text-text">{project.brand_name}</span>&apos;s share-of-voice comparison. A
                 few are usually found automatically when a brand is created, from its domain.

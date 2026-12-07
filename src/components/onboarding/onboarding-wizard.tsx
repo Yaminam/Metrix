@@ -621,7 +621,7 @@ function FirstCheckChoice({ value, onChange }: { value: boolean; onChange: (run:
               aria-checked={selected}
               onClick={() => onChange(o.run)}
               className={`flex items-start gap-3 rounded-xl border p-4 text-left transition-[border-color,box-shadow,background-color] ${
-                selected ? "border-text bg-paper shadow-[0_8px_24px_-16px_rgba(29,29,31,0.45)]" : "border-line bg-paper/60 hover:border-text-faint"
+                selected ? "border-text bg-paper shadow-[0_8px_24px_-16px_rgba(23,26,31,0.45)]" : "border-line bg-paper/60 hover:border-text-faint"
               }`}
             >
               <span aria-hidden className={`mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-full border ${selected ? "border-text" : "border-text-faint"}`}>
@@ -661,7 +661,7 @@ function StepHeader({
   return (
     <div className="flex items-start justify-between gap-4 sm:gap-6">
       <div className="min-w-0">
-        <h1 ref={headingRef} tabIndex={-1} className="text-[28px] leading-[1.15] font-bold tracking-tight text-text outline-none sm:text-[32px]">
+        <h1 ref={headingRef} tabIndex={-1} className="font-display text-[28px] leading-[1.15] font-bold tracking-tight text-text outline-none sm:text-[32px]">
           {title}
         </h1>
         <p className="mt-3 max-w-lg text-base leading-relaxed text-text-muted">{description}</p>
@@ -739,7 +739,7 @@ function DomainStep({
           Website
         </label>
         <div
-          className={`mt-2 flex h-14 items-center gap-3 rounded-2xl border bg-paper pr-2 pl-4 shadow-[0_10px_30px_-18px_rgba(29,29,31,0.35)] transition-[border-color,box-shadow] focus-within:shadow-[0_0_0_4px_var(--color-signal-wash),0_10px_30px_-18px_rgba(29,29,31,0.35)] ${
+          className={`mt-2 flex h-14 items-center gap-3 rounded-2xl border bg-paper pr-2 pl-4 shadow-[0_10px_30px_-18px_rgba(23,26,31,0.35)] transition-[border-color,box-shadow] focus-within:shadow-[0_0_0_4px_var(--color-signal-wash),0_10px_30px_-18px_rgba(23,26,31,0.35)] ${
             looksValid ? "border-chart-positive/50" : "border-line hover:border-text-faint/60 focus-within:border-text-faint"
           }`}
         >
@@ -794,7 +794,7 @@ function DomainStep({
       </div>
 
       {/* What happens next */}
-      <div className="mt-10 overflow-hidden surface-panel shadow-[0_30px_60px_-40px_rgba(29,29,31,0.4)]">
+      <div className="mt-10 overflow-hidden surface-panel shadow-[0_30px_60px_-40px_rgba(23,26,31,0.4)]">
         <div className="flex items-center gap-2 border-b border-line bg-canvas/70 px-4 py-2.5">
           <span className="h-2.5 w-2.5 rounded-full bg-line" />
           <span className="h-2.5 w-2.5 rounded-full bg-line" />
@@ -1052,7 +1052,7 @@ function ProfileStep({
       <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_19rem]">
         <div className="space-y-4">
           {/* Live brand card */}
-          <div className="relative isolate overflow-hidden surface-panel p-5 shadow-[0_30px_60px_-44px_rgba(29,29,31,0.45)]">
+          <div className="relative isolate overflow-hidden surface-panel p-5 shadow-[0_30px_60px_-44px_rgba(23,26,31,0.45)]">
             <div
               aria-hidden
               className="pointer-events-none absolute inset-0 -z-10 opacity-[0.12] blur-[50px]"
@@ -1062,7 +1062,7 @@ function ProfileStep({
               }}
             />
             <div className="flex items-center gap-4">
-              <span className="grid h-14 w-14 shrink-0 place-items-center surface-panel shadow-[0_8px_20px_-10px_rgba(29,29,31,0.4)]">
+              <span className="grid h-14 w-14 shrink-0 place-items-center surface-panel shadow-[0_8px_20px_-10px_rgba(23,26,31,0.4)]">
                 <Favicon domain={domain} size={28} className="rounded-md" />
               </span>
               <div className="min-w-0 flex-1">
@@ -1404,7 +1404,7 @@ function ProfileStep({
             ) : (
               <div className="px-5 py-6 text-center">
                 <div className="mx-auto flex w-fit items-center">
-                  <span className="z-10 grid h-10 w-10 place-items-center rounded-full border border-line bg-paper shadow-[0_6px_16px_-8px_rgba(29,29,31,0.4)]">
+                  <span className="z-10 grid h-10 w-10 place-items-center rounded-full border border-line bg-paper shadow-[0_6px_16px_-8px_rgba(23,26,31,0.4)]">
                     <Favicon domain={domain} size={18} className="rounded" />
                   </span>
                   <span className="-ml-2 h-10 w-10 rounded-full border border-dashed border-text-faint/60 bg-canvas" />
@@ -1609,7 +1609,7 @@ function PromptsStep({
               </div>
             )}
             {/* Add your own */}
-            <div className={`rounded-2xl border bg-paper p-2 shadow-[0_10px_30px_-20px_rgba(29,29,31,0.35)] transition-[border-color,box-shadow,opacity] ${atMax ? "border-line opacity-60" : addError ? "border-red/50" : "border-line"} focus-within:border-text-faint focus-within:shadow-[0_0_0_4px_var(--color-signal-wash),0_10px_30px_-20px_rgba(29,29,31,0.35)]`}>
+            <div className={`rounded-2xl border bg-paper p-2 shadow-[0_10px_30px_-20px_rgba(23,26,31,0.35)] transition-[border-color,box-shadow,opacity] ${atMax ? "border-line opacity-60" : addError ? "border-red/50" : "border-line"} focus-within:border-text-faint focus-within:shadow-[0_0_0_4px_var(--color-signal-wash),0_10px_30px_-20px_rgba(23,26,31,0.35)]`}>
               <div className="flex items-center gap-2 pl-2.5">
                 <PenLine className="h-4 w-4 shrink-0 text-text-faint" />
                 <input
@@ -1697,7 +1697,7 @@ function PromptsStep({
                                   ? "border-transparent"
                                   : disabled
                                     ? "cursor-not-allowed border-line opacity-60"
-                                    : "border-line hover:-translate-y-px hover:border-text-faint/60 hover:shadow-[0_10px_24px_-18px_rgba(29,29,31,0.5)]"
+                                    : "border-line hover:-translate-y-px hover:border-text-faint/60 hover:shadow-[0_10px_24px_-18px_rgba(23,26,31,0.5)]"
                               }`}
                               style={isSelected ? { boxShadow: `0 0 0 1.5px ${topic.accent}, 0 12px 28px -20px ${topic.accent}` } : undefined}
                             >
@@ -1737,7 +1737,7 @@ function PromptsStep({
 
           {/* Question set tray */}
           <aside className="lg:sticky lg:top-8 lg:self-start">
-            <div className="overflow-hidden surface-panel shadow-[0_24px_50px_-36px_rgba(29,29,31,0.5)]">
+            <div className="overflow-hidden surface-panel shadow-[0_24px_50px_-36px_rgba(23,26,31,0.5)]">
               <div className="border-b border-line p-5">
                 <div className="flex items-center justify-between gap-3">
                   <h2 className="text-[15px] font-semibold text-text">Your question set</h2>
@@ -1751,7 +1751,7 @@ function PromptsStep({
                     </button>
                   )}
                 </div>
-                <p className="mt-2 text-[28px] leading-none font-bold tracking-tight text-text tabular-nums">
+                <p className="font-display mt-2 text-[28px] leading-none font-bold tracking-tight text-text tabular-nums">
                   {selected.size}
                   <span className="text-[15px] font-medium text-text-faint"> / {maxSelectable}</span>
                 </p>

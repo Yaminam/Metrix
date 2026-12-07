@@ -2,13 +2,14 @@ import { jsonLdString } from "@/lib/jsonld";
 import Link from "next/link";
 import { LandingHeader } from "@/components/landing/landing-header";
 import { LandingFooter } from "@/components/landing/landing-footer";
-import { Container, Section } from "@/components/landing/landing-ui";
+import { ArrowUpRight } from "lucide-react";
+import { Container, PageHero } from "@/components/landing/landing-ui";
 import { compareEntries } from "@/lib/compare-content";
 import { SITE_URL } from "@/lib/site";
 import { breadcrumbNode, graph, metaDescription, organizationNode, webPageNode, websiteNode } from "@/lib/seo";
 
 const DESCRIPTION = metaDescription(
-  "Guides for comparing AI visibility tools: what to check on engines, pricing, run control and evidence, and where MentionIndex fits for teams in India.",
+  "Guides for comparing AI visibility tools: what to check on engines, pricing, run control and evidence, and where Metrix fits for teams in India.",
 );
 
 export const metadata = {
@@ -18,7 +19,7 @@ export const metadata = {
   openGraph: {
     type: "website",
     url: `${SITE_URL}/compare`,
-    title: "Compare AI visibility tools | MentionIndex",
+    title: "Compare AI visibility tools | Metrix",
     description: DESCRIPTION,
     locale: "en_IN",
     images: [{ url: `${SITE_URL}/opengraph-image`, width: 1200, height: 630 }],
@@ -37,35 +38,37 @@ export default function CompareIndexPage() {
     ]),
   );
   return (
-    <div className="flex min-w-0 flex-1 flex-col bg-canvas">
+    <div className="mx-warm flex min-w-0 flex-1 flex-col">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }} />
       <LandingHeader />
       <main>
-        <Section full={false} className="pt-28">
+        <PageHero
+          eyebrow="Compare"
+          title="Compare AI visibility tools"
+          lede="Practical checklists for choosing a tool that tracks how AI assistants mention your brand. Each guide lists what to check on any vendor and where Metrix fits."
+          narrow
+        />
+        <section className="mx-hairline border-t bg-paper py-14 md:py-20">
           <Container className="max-w-3xl">
-            <p className="text-[11px] font-semibold tracking-[0.16em] text-text-faint uppercase">Compare</p>
-            <h1 className="mt-3 text-[30px] leading-[1.1] font-bold tracking-[-0.03em] text-text sm:text-[38px]">
-              Compare AI visibility tools
-            </h1>
-            <p className="mt-3 text-[14.5px] leading-relaxed text-text-muted">
-              Practical checklists for choosing a tool that tracks how AI assistants mention your brand. Each guide lists what to check
-              on any vendor and where MentionIndex fits.
-            </p>
-            <ul className="mt-8 grid gap-3">
-              {entries.map((e) => (
+            <ul className="grid gap-3">
+              {entries.map((e, i) => (
                 <li key={e.slug}>
                   <Link
                     href={`/compare/${e.slug}`}
-                    className="block surface-panel p-5 transition-colors hover:bg-canvas"
+                    className="mx-card group flex items-start gap-5 p-6 transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[var(--mx-lift-shadow)]"
                   >
-                    <p className="text-[15px] font-semibold text-text">{e.title}</p>
-                    <p className="mt-1 text-[13px] text-text-muted">{e.description}</p>
+                    <span className="pt-1 font-mono text-[12px] font-semibold text-signal-strong tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-display text-[18px] font-bold tracking-[-0.02em] text-text">{e.title}</span>
+                      <span className="mt-1.5 block text-[14px] leading-relaxed text-text-muted">{e.description}</span>
+                    </span>
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-text-faint transition-colors group-hover:text-signal-strong" />
                   </Link>
                 </li>
               ))}
             </ul>
           </Container>
-        </Section>
+        </section>
       </main>
       <LandingFooter />
     </div>

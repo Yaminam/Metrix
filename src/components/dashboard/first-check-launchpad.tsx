@@ -8,7 +8,7 @@ import { EngineLogo } from "@/components/landing/engine-logo";
 
 type EngineRow = { id: EngineId; label: string; enabled: boolean; locked: boolean };
 
-const LIME = "#C6FF3D";
+const ORANGE = "#F05A36";
 
 /** Index that cycles every `ms` while `active`. */
 function useCycle(length: number, active: boolean, ms = 1300) {
@@ -31,18 +31,18 @@ function ChatPreview({ brandName, questions, engine, running }: { brandName: str
   return (
     <div className="relative">
       {/* Glow behind the card */}
-      <div aria-hidden className="absolute -inset-6 -z-10 rounded-[32px] opacity-60 blur-2xl" style={{ background: `radial-gradient(60% 60% at 60% 40%, rgba(198,255,61,0.18), transparent 70%)` }} />
+      <div aria-hidden className="absolute -inset-6 -z-10 rounded-[32px] opacity-60 blur-2xl" style={{ background: `radial-gradient(60% 60% at 60% 40%, rgba(240,90,54,0.18), transparent 70%)` }} />
       <div className="overflow-hidden rounded-[22px] border border-white/10 bg-white/[0.04] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.9)] backdrop-blur">
         {/* Window bar */}
         <div className="flex items-center justify-between gap-3 border-b border-white/[0.08] px-4 py-3">
           <span className="flex items-center gap-2.5">
             <span className="grid size-7 place-items-center rounded-lg bg-white">
-              {engine ? <EngineLogo id={engine.id} variant="brand" className="size-4 text-[#111111]" /> : <Sparkles className="size-4 text-[#111111]" />}
+              {engine ? <EngineLogo id={engine.id} variant="brand" className="size-4 text-[#171A1F]" /> : <Sparkles className="size-4 text-[#171A1F]" />}
             </span>
             <span className="text-[13px] font-semibold text-white">{engine?.label ?? "AI assistant"}</span>
           </span>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.06] px-2.5 py-1 text-[11px] font-medium text-white/60">
-            <span className={`size-1.5 rounded-full ${running ? "bg-[#C6FF3D] motion-safe:animate-pulse" : "bg-white/40"}`} />
+            <span className={`size-1.5 rounded-full ${running ? "bg-[#F05A36] motion-safe:animate-pulse" : "bg-white/40"}`} />
             {running ? "Answering live" : "Waiting for your go"}
           </span>
         </div>
@@ -53,7 +53,7 @@ function ChatPreview({ brandName, questions, engine, running }: { brandName: str
             <div
               key={text}
               className={`ml-auto w-fit max-w-[88%] rounded-2xl rounded-br-md px-3.5 py-2.5 text-[13px] leading-snug transition-all duration-500 ${
-                i === q ? "bg-white text-[#111111] shadow-[0_8px_20px_-12px_rgba(255,255,255,0.5)]" : "bg-white/[0.07] text-white/55"
+                i === q ? "bg-white text-[#171A1F] shadow-[0_8px_20px_-12px_rgba(255,255,255,0.5)]" : "bg-white/[0.07] text-white/55"
               }`}
             >
               {text}
@@ -63,7 +63,7 @@ function ChatPreview({ brandName, questions, engine, running }: { brandName: str
           {/* The answer being written */}
           <div className="flex gap-2.5 pt-1">
             <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-white/10">
-              <Sparkles className="size-3.5 text-[#C6FF3D]" />
+              <Sparkles className="size-3.5 text-[#F05A36]" />
             </span>
             <div className="min-w-0 flex-1 space-y-2 rounded-2xl rounded-tl-md bg-white/[0.05] px-3.5 py-3">
               <span className="block h-2 w-11/12 rounded-full bg-white/10" />
@@ -71,8 +71,8 @@ function ChatPreview({ brandName, questions, engine, running }: { brandName: str
               <span className="flex flex-wrap items-center gap-2">
                 <span className="block h-2 w-1/4 rounded-full bg-white/10" />
                 <span
-                  className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[12px] font-semibold text-[#111111] motion-safe:animate-pulse"
-                  style={{ backgroundColor: LIME }}
+                  className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[12px] font-semibold text-white motion-safe:animate-pulse"
+                  style={{ backgroundColor: ORANGE }}
                 >
                   {brandName}?
                 </span>
@@ -153,37 +153,41 @@ export function FirstCheckLaunchpad({
 
   return (
     <div className="space-y-5">
-      {/* Launch panel, framed by a thin lime-to-transparent border so it stands out in both themes */}
-      <section className="rounded-[28px] bg-[linear-gradient(135deg,rgba(198,255,61,0.55),rgba(198,255,61,0.05)_35%,rgba(255,255,255,0.06)_70%,rgba(198,255,61,0.25))] p-px shadow-[0_40px_80px_-40px_rgba(17,17,17,0.8)]">
-        <div className="relative isolate overflow-hidden rounded-[27px] bg-[#0d0d0d] text-white">
+      {/* Launch panel: the Ink "Your next customer is asking AI" panel of the identity sheet, framed by a thin orange border */}
+      <section className="rounded-[28px] bg-[linear-gradient(135deg,rgba(240,90,54,0.55),rgba(240,90,54,0.05)_35%,rgba(255,255,255,0.06)_70%,rgba(240,90,54,0.25))] p-px shadow-[0_40px_80px_-40px_rgba(23,26,31,0.8)]">
+        <div className="relative isolate overflow-hidden rounded-[27px] bg-[#171A1F] text-white">
           <div
             aria-hidden
             className="pointer-events-none absolute inset-0 -z-10"
             style={{
               backgroundImage:
-                "radial-gradient(50% 65% at 85% 20%, rgba(198,255,61,0.16), transparent 60%), radial-gradient(45% 60% at 5% 110%, rgba(198,255,61,0.08), transparent 60%)",
+                "radial-gradient(50% 65% at 85% 20%, rgba(240,90,54,0.16), transparent 60%), radial-gradient(45% 60% at 5% 110%, rgba(240,90,54,0.08), transparent 60%)",
             }}
           />
+          {/* The mark, rising out of the bottom corner */}
+          <svg aria-hidden viewBox="0 0 169 136" className="pointer-events-none absolute -right-16 -bottom-24 -z-10 hidden h-[340px] w-auto text-[#F05A36] opacity-[0.12] lg:block" fill="currentColor">
+            <path d="M0 47 48 0H110V47H70L0 117ZM169 20V88L122 136H56V88H101Z" />
+          </svg>
           <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 opacity-[0.07] [background-image:radial-gradient(rgba(255,255,255,0.9)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_75%_85%_at_70%_35%,black,transparent)]" />
 
           <div className="grid items-center gap-10 px-6 py-9 sm:px-11 sm:py-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(300px,0.95fr)]">
             <div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#C6FF3D]/25 bg-[#C6FF3D]/10 px-3 py-1 text-[11px] font-semibold tracking-[0.14em] text-[#C6FF3D] uppercase">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#F05A36]/25 bg-[#F05A36]/10 px-3 py-1 text-[11px] font-semibold tracking-[0.14em] text-[#F05A36] uppercase">
                 <span className="relative flex size-1.5">
-                  <span className="absolute inline-flex size-full rounded-full bg-[#C6FF3D] opacity-70 motion-safe:animate-ping" />
-                  <span className="relative inline-flex size-1.5 rounded-full bg-[#C6FF3D]" />
+                  <span className="absolute inline-flex size-full rounded-full bg-[#F05A36] opacity-70 motion-safe:animate-ping" />
+                  <span className="relative inline-flex size-1.5 rounded-full bg-[#F05A36]" />
                 </span>
                 {isRunning ? "Your first check is running" : ready ? "Ready for your first check" : "Finish setup"}
               </span>
 
-              <h2 className="mt-6 max-w-[15ch] text-[40px] leading-[1.02] font-semibold tracking-[-0.05em] text-balance sm:text-[56px]">
+              <h2 className="font-display mt-6 max-w-[15ch] text-[40px] leading-[1.06] font-extrabold tracking-[-0.045em] text-balance sm:text-[56px]">
                 {isRunning ? (
                   <>
-                    Asking AI about <span className="bg-[linear-gradient(90deg,#C6FF3D,#E8FF9F)] bg-clip-text text-transparent">{brandName}</span>…
+                    Asking AI about <span className="box-decoration-clone bg-[#F05A36] px-[0.14em] text-white">{brandName}</span>…
                   </>
                 ) : (
                   <>
-                    Does AI recommend <span className="bg-[linear-gradient(90deg,#C6FF3D,#E8FF9F)] bg-clip-text text-transparent">{brandName}</span>?
+                    Does AI recommend <span className="box-decoration-clone bg-[#F05A36] px-[0.14em] text-white">{brandName}</span>?
                   </>
                 )}
               </h2>
@@ -208,7 +212,7 @@ export function FirstCheckLaunchpad({
                     </span>
                   ) : (
                     <span key={i}>
-                      <span className={`block text-[40px] leading-none font-semibold tracking-tight tabular-nums ${x.accent ? "text-[#C6FF3D]" : "text-white"}`}>{x.v}</span>
+                      <span className={`block font-display text-[42px] leading-none font-extrabold tracking-[-0.04em] tabular-nums ${x.accent ? "text-[#F05A36]" : "text-white"}`}>{x.v}</span>
                       <span className="mt-1.5 block text-[12px] text-white/50">{x.l}</span>
                     </span>
                   ),
@@ -220,7 +224,7 @@ export function FirstCheckLaunchpad({
                   type="button"
                   onClick={onRun}
                   disabled={isRunning || !ready}
-                  className="group relative inline-flex h-[52px] items-center gap-2.5 overflow-hidden rounded-2xl bg-[#C6FF3D] px-7 text-[15px] font-semibold text-[#111111] shadow-[0_0_0_1px_rgba(198,255,61,0.4),0_16px_40px_-12px_rgba(198,255,61,0.55)] transition-[transform,box-shadow] hover:-translate-y-0.5 hover:shadow-[0_0_0_1px_rgba(198,255,61,0.6),0_22px_50px_-12px_rgba(198,255,61,0.7)] active:translate-y-0 disabled:cursor-not-allowed disabled:bg-white/15 disabled:text-white/60 disabled:shadow-none"
+                  className="group relative inline-flex h-[52px] items-center gap-2.5 overflow-hidden rounded-2xl bg-[#F05A36] px-7 text-[15px] font-semibold text-white shadow-[0_0_0_1px_rgba(240,90,54,0.4),0_16px_40px_-12px_rgba(240,90,54,0.55)] transition-[transform,box-shadow] hover:-translate-y-0.5 hover:shadow-[0_0_0_1px_rgba(240,90,54,0.6),0_22px_50px_-12px_rgba(240,90,54,0.7)] active:translate-y-0 disabled:cursor-not-allowed disabled:bg-white/15 disabled:text-white/60 disabled:shadow-none"
                 >
                   {/* Sheen */}
                   <span aria-hidden className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-white/40 opacity-0 transition-all duration-700 group-hover:left-[120%] group-hover:opacity-100" />
@@ -240,9 +244,9 @@ export function FirstCheckLaunchpad({
               <ChatPreview brandName={brandName} questions={questions} engine={asking} running={isRunning} />
               <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
                 {tracked.map((e) => (
-                  <span key={e.id} className="inline-flex items-center gap-1.5 rounded-full border border-[#C6FF3D]/30 bg-[#C6FF3D]/10 py-1 pr-2.5 pl-1 text-[12px] font-medium text-[#E4FFA0]">
+                  <span key={e.id} className="inline-flex items-center gap-1.5 rounded-full border border-[#F05A36]/30 bg-[#F05A36]/10 py-1 pr-2.5 pl-1 text-[12px] font-medium text-[#FFB59F]">
                     <span className="grid size-5 place-items-center rounded-full bg-white">
-                      <EngineLogo id={e.id} variant="brand" className="size-3 text-[#111111]" />
+                      <EngineLogo id={e.id} variant="brand" className="size-3 text-[#171A1F]" />
                     </span>
                     {e.label}
                     <Check className="size-3" />
@@ -255,8 +259,8 @@ export function FirstCheckLaunchpad({
                   >
                     <span className="flex -space-x-1.5">
                       {locked.map((e) => (
-                        <span key={e.id} className="grid size-5 place-items-center rounded-full border border-[#0d0d0d] bg-white/80 opacity-60 grayscale">
-                          <EngineLogo id={e.id} variant="brand" className="size-2.5 text-[#111111]" />
+                        <span key={e.id} className="grid size-5 place-items-center rounded-full border border-[#171A1F] bg-white/80 opacity-60 grayscale">
+                          <EngineLogo id={e.id} variant="brand" className="size-2.5 text-[#171A1F]" />
                         </span>
                       ))}
                     </span>
@@ -269,7 +273,7 @@ export function FirstCheckLaunchpad({
           </div>
           {isRunning && (
             <div role="progressbar" aria-label="First check in progress" className="h-1 overflow-hidden bg-white/10">
-              <span className="block h-full w-1/3 rounded-full bg-[#C6FF3D] motion-safe:animate-query-progress" />
+              <span className="block h-full w-1/3 rounded-full bg-[#F05A36] motion-safe:animate-query-progress" />
             </div>
           )}
         </div>
@@ -282,7 +286,7 @@ export function FirstCheckLaunchpad({
             <h3 className="text-[15px] font-semibold text-text">Your setup</h3>
             <p className="mt-0.5 text-[13px] text-text-muted">Everything the first check needs. Change it any time.</p>
           </div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#111111] px-3 py-1 text-[12px] font-semibold text-[#C6FF3D] dark:bg-signal-wash">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#171A1F] px-3 py-1 text-[12px] font-semibold text-[#F05A36] dark:bg-signal-wash">
             <Check className="size-3.5" />
             {essentialsDone} of 3 essentials ready
           </span>
@@ -291,7 +295,7 @@ export function FirstCheckLaunchpad({
           <span aria-hidden className="absolute top-5 right-[12.5%] left-[12.5%] hidden h-0.5 rounded-full bg-line lg:block" />
           <span
             aria-hidden
-            className="absolute top-5 left-[12.5%] hidden h-0.5 rounded-full bg-[#C6FF3D] lg:block"
+            className="absolute top-5 left-[12.5%] hidden h-0.5 rounded-full bg-[#F05A36] lg:block"
             style={{ width: `${(Math.max(0, doneCount - 1) / (steps.length - 1)) * 75}%` }}
           />
           <ol className="relative grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -300,7 +304,7 @@ export function FirstCheckLaunchpad({
                 <Link href={s.href} className="group flex flex-col items-center rounded-2xl px-2 py-1 text-center transition-colors">
                   <span
                     className={`relative z-10 grid size-10 place-items-center rounded-full ring-[5px] ring-paper transition-transform group-hover:scale-110 ${
-                      s.done ? "bg-[#111111] text-[#C6FF3D] dark:bg-[#C6FF3D] dark:text-[#111111]" : "border-2 border-dashed border-line bg-paper text-text-faint"
+                      s.done ? "bg-[#171A1F] text-[#F05A36] dark:bg-[#F05A36] dark:text-white" : "border-2 border-dashed border-line bg-paper text-text-faint"
                     }`}
                   >
                     {s.done ? <Check className="size-4" strokeWidth={3} /> : <s.icon className="size-4" />}

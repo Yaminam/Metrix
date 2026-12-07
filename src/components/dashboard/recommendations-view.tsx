@@ -66,7 +66,7 @@ function SummaryStat({
         </span>
         {label}
       </p>
-      <div className="mt-3 text-2xl sm:text-3xl leading-none font-bold tracking-tight text-text tabular-nums">{value}</div>
+      <div className="font-display mt-3 text-2xl sm:text-3xl leading-none font-bold tracking-tight text-text tabular-nums">{value}</div>
       <p className="mt-2 text-xs text-text-muted">{caption}</p>
     </div>
   );
@@ -105,7 +105,7 @@ export function RecommendationsView({
         <div className="flex min-w-0 items-center gap-4">
           <BrandLogo name={brandName} domain={host} size="md" />
           <div className="min-w-0">
-            <h1 className="text-2xl sm:text-3xl leading-tight font-bold tracking-tight text-text">Recommendations</h1>
+            <h1 className="font-display text-2xl sm:text-3xl leading-tight font-bold tracking-tight text-text">Recommendations</h1>
             <p className="mt-1 text-sm text-text-muted">
               Practical, engine-specific ways to improve how often {brandName} shows up in AI answers.
             </p>
@@ -299,7 +299,7 @@ export function RecommendationsView({
                   <div className="mt-4 flex items-center gap-3">
                     <BrandLogo name={brandName} domain={host} size="sm" />
                     <div className="h-2 flex-1 overflow-hidden rounded-full bg-canvas">
-                      <div className="h-full rounded-full bg-text" style={{ width: `${Math.min(100, metrics.ownDomainPct)}%` }} />
+                      <div className="h-full rounded-full bg-signal" style={{ width: `${Math.min(100, metrics.ownDomainPct)}%` }} />
                     </div>
                     <span className="text-sm font-semibold text-text tabular-nums">{metrics.ownDomainPct}%</span>
                   </div>

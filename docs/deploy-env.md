@@ -12,7 +12,7 @@ Set these on your host. Never commit real values. Names only are listed here.
 | `GOOGLE_AI_MODE_API_URL`, `GOOGLE_AI_MODE_API_KEY`, `GOOGLE_AI_MODE_COST_USD` | Server only. Our search-data API for the Google AI Mode engine (off until set and the engine is activated) |
 | `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`, `GSC_TOKEN_KEY` | Server only. Search Console login (read-only). Redirect URI `{SITE_URL}/api/gsc/callback`. `GSC_TOKEN_KEY` = 32 random bytes, base64; rotating it disconnects every brand (stored tokens can no longer be decrypted) |
 | `RESEND_API_KEY` | Server only |
-| `EMAIL_FROM` | `MentionIndex <hello@visibilityos.ai>` |
+| `EMAIL_FROM` | `Metrix <hello@visibilityos.ai>` |
 | `STAFF_EMAILS` | `abrar.navalur@garageaistack.com,saurabh@garagecollective.agency,anjali@garagecollective.agency`. Main-app perks only (e.g. the run rate-limit exemption); does not open the control panel |
 | `ADMIN_PATH` | Control panel URL prefix, e.g. `hq-abc123`. The panel is served only at `/<value>` and its sign-in at `/<value>/login`; `/staff` returns 404. Server-only runtime value, never shipped to browsers. Defence in depth only: the control panel's own sign-in (accounts in the `staff_accounts` table, sessions signed with `ADMIN_SESSION_SECRET`) is the real protection and is enforced on every staff page and action. `NEXT_PUBLIC_ADMIN_PATH` still works as a deprecated fallback, but it is baked into browser JS: rename it and rebuild |
 | `ADMIN_SESSION_SECRET` | 32+ random characters; signs the control panel session cookie. Unset = control panel sign-in disabled. Rotating it signs everyone out of the panel |
@@ -28,7 +28,7 @@ Set these on your host. Never commit real values. Names only are listed here.
 | `SENTRY_AUTH_TOKEN` | Build-time only (not runtime). Uploads source maps so error traces show real code. Create at Sentry > Settings > Auth Tokens with project:releases and org:read |
 | `SENTRY_ORG`, `SENTRY_PROJECT` | Build-time only. Override the Sentry org/project used for the source-map upload (defaults: `garage-productions-no` / `visibility-os-web`). Ignored when `SENTRY_AUTH_TOKEN` is unset |
 | `INDEXNOW_KEY` | Search-engine pings on blog publish. Any 8 to 128 character hex string. Served at `/indexnow-key.txt` for verification |
-| `BLOG_AUTHOR_NAME`, `BLOG_AUTHOR_TITLE`, `BLOG_AUTHOR_URL` | Blog byline and BlogPosting `author`. Unset means the byline reads "MentionIndex editorial team" (an Organization) |
+| `BLOG_AUTHOR_NAME`, `BLOG_AUTHOR_TITLE`, `BLOG_AUTHOR_URL` | Blog byline and BlogPosting `author`. Unset means the byline reads "Metrix editorial team" (an Organization) |
 | `BLOG_REVIEWER_NAME` | Optional. Shows "Reviewed by" on posts and adds `reviewedBy` to the JSON-LD |
 | `NEXT_PUBLIC_LEGAL_ENTITY`, `NEXT_PUBLIC_LEGAL_ADDRESS`, `NEXT_PUBLIC_GRIEVANCE_OFFICER`, `NEXT_PUBLIC_LEGAL_JURISDICTION` | Shown on legal pages and email footers |
 | `NEXT_PUBLIC_LEGAL_EMAIL`, `NEXT_PUBLIC_SUPPORT_EMAIL`, `NEXT_PUBLIC_BILLING_EMAIL`, `NEXT_PUBLIC_SECURITY_EMAIL` | Default to legal@/support@/billing@/security@visibilityos.ai |

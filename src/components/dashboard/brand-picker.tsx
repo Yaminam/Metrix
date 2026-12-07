@@ -85,7 +85,7 @@ function BrandMark({ brand, size = "lg" }: { brand: Brand; size?: "md" | "lg" })
   const box = size === "lg" ? "h-12 w-12 rounded-[14px]" : "h-10 w-10 rounded-xl";
   if (!brand.domain || failed) return <EntityAvatar name={brand.brand_name} size={size === "lg" ? "xl" : "md"} />;
   return (
-    <span className={`grid shrink-0 place-items-center border border-line bg-paper shadow-[0_6px_16px_-10px_rgba(29,29,31,0.5)] ${box}`}>
+    <span className={`grid shrink-0 place-items-center border border-line bg-paper shadow-[0_6px_16px_-10px_rgba(23,26,31,0.5)] ${box}`}>
       {/* eslint-disable-next-line @next/next/no-img-element -- remote favicon, not worth next/image's overhead */}
       <img
         src={`https://www.google.com/s2/favicons?sz=64&domain=${brand.domain}`}
@@ -297,7 +297,7 @@ export function BrandPicker({
             <EntityAvatar name={orgName} size="xl" />
             <div className="min-w-0">
               <p className="text-[11px] font-semibold tracking-[0.16em] text-text-faint uppercase">Workspace · {planLabel}</p>
-              <h1 className="mt-1 flex min-w-0 items-baseline gap-x-[0.25em] text-[32px] leading-[1.05] font-bold tracking-[-0.04em] text-text sm:text-[40px]">
+              <h1 className="font-display mt-1 flex min-w-0 items-baseline gap-x-[0.25em] text-[32px] leading-[1.05] font-bold tracking-[-0.04em] text-text sm:text-[40px]">
                 {/* pb/-mb keep descenders from being clipped by truncate's overflow. */}
                 <span className="-mb-[0.1em] min-w-0 truncate pb-[0.1em]">{orgName}</span>{" "}
                 <span className="shrink-0 bg-clip-text text-transparent" style={{ backgroundImage: BRAND_GRADIENT }}>
@@ -321,7 +321,7 @@ export function BrandPicker({
                 </button>
                 <Link
                   href={billingHref}
-                  className="group inline-flex h-11 items-center gap-1.5 rounded-full bg-text px-5 text-sm font-semibold text-paper shadow-[0_14px_30px_-14px_rgba(29,29,31,0.75)] transition-transform active:scale-[0.98]"
+                  className="group inline-flex h-11 items-center gap-1.5 rounded-full bg-text px-5 text-sm font-semibold text-paper shadow-[0_14px_30px_-14px_rgba(23,26,31,0.75)] transition-transform active:scale-[0.98]"
                 >
                   Upgrade
                   <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -330,7 +330,7 @@ export function BrandPicker({
             ) : (
               <Link
                 href={newBrandHref}
-                className="group inline-flex h-11 items-center gap-2 rounded-full bg-text px-5 text-sm font-semibold text-paper shadow-[0_14px_30px_-14px_rgba(29,29,31,0.75)] transition-transform active:scale-[0.98]"
+                className="group inline-flex h-11 items-center gap-2 rounded-full bg-text px-5 text-sm font-semibold text-paper shadow-[0_14px_30px_-14px_rgba(23,26,31,0.75)] transition-transform active:scale-[0.98]"
               >
                 <Plus className="h-4 w-4 transition-transform group-hover:rotate-90" />
                 New brand
@@ -343,21 +343,21 @@ export function BrandPicker({
         {/* Usage */}
         <section className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
           <UsageTile label="Brands" delay={60}>
-            <p className="mt-2 text-[26px] leading-none font-bold tracking-tight text-text tabular-nums">
+            <p className="font-display mt-2 text-[26px] leading-none font-bold tracking-tight text-text tabular-nums">
               {usage.brandsUsed}
               <span className="text-[15px] font-medium text-text-faint"> / {usage.brandsMax}</span>
             </p>
             <Meter value={usage.brandsMax ? usage.brandsUsed / usage.brandsMax : 0} color={atLimit ? "var(--color-chart-neutral)" : "var(--color-engine-gemini)"} />
           </UsageTile>
           <UsageTile label="Prompts left" delay={120}>
-            <p className="mt-2 text-[26px] leading-none font-bold tracking-tight text-text tabular-nums">
+            <p className="font-display mt-2 text-[26px] leading-none font-bold tracking-tight text-text tabular-nums">
               {promptsLeft}
               <span className="text-[15px] font-medium text-text-faint"> / {usage.promptsMax}</span>
             </p>
             <Meter value={promptShare} color={promptColor} />
           </UsageTile>
           <UsageTile label="Engines per brand" delay={180}>
-            <p className="mt-2 text-[26px] leading-none font-bold tracking-tight text-text tabular-nums">
+            <p className="font-display mt-2 text-[26px] leading-none font-bold tracking-tight text-text tabular-nums">
               {Math.min(usage.engineLimit, MARKETED_ENGINES.length)}
               <span className="text-[15px] font-medium text-text-faint"> of {MARKETED_ENGINES.length}</span>
             </p>
@@ -374,7 +374,7 @@ export function BrandPicker({
             </div>
           </UsageTile>
           <UsageTile label="Plan" delay={240}>
-            <p className="mt-2 text-[26px] leading-none font-bold tracking-tight text-text">{planLabel}</p>
+            <p className="font-display mt-2 text-[26px] leading-none font-bold tracking-tight text-text">{planLabel}</p>
             <Link href={billingHref} className="mt-3 inline-flex items-center gap-1.5 text-[13px] font-medium text-text-muted transition-colors hover:text-text">
               <CreditCard className="h-3.5 w-3.5" />
               Manage billing
@@ -384,7 +384,7 @@ export function BrandPicker({
         </section>
 
         {brands.length === 0 ? (
-          <section className="relative isolate mt-10 overflow-hidden rounded-[28px] border border-line bg-paper px-6 py-14 text-center shadow-[0_40px_80px_-56px_rgba(29,29,31,0.45)]">
+          <section className="relative isolate mt-10 overflow-hidden rounded-[28px] border border-line bg-paper px-6 py-14 text-center shadow-[0_40px_80px_-56px_rgba(23,26,31,0.45)]">
             <div
               aria-hidden
               className="pointer-events-none absolute inset-0 -z-10 opacity-[0.14] blur-[60px]"
@@ -392,18 +392,18 @@ export function BrandPicker({
             />
             <span className="mx-auto flex w-fit items-center -space-x-2">
               {MARKETED_ENGINES.map((id) => (
-                <span key={id} className="grid h-9 w-9 place-items-center rounded-full border border-line bg-paper shadow-[0_6px_14px_-8px_rgba(29,29,31,0.4)]">
+                <span key={id} className="grid h-9 w-9 place-items-center rounded-full border border-line bg-paper shadow-[0_6px_14px_-8px_rgba(23,26,31,0.4)]">
                   <EngineLogo id={id} variant="brand" className="h-4 w-4 text-text" />
                 </span>
               ))}
             </span>
-            <h2 className="mt-6 text-[26px] font-bold tracking-[-0.03em] text-text">Track your first brand</h2>
+            <h2 className="font-display mt-6 text-[26px] font-bold tracking-[-0.03em] text-text">Track your first brand</h2>
             <p className="mx-auto mt-2 max-w-md text-[15px] leading-relaxed text-text-muted">
               Add a website and we&apos;ll draft the brand profile, find competitors and ask the AI assistants what they say about it.
             </p>
             <Link
               href={newBrandHref}
-              className="group mt-7 inline-flex h-12 items-center gap-2 rounded-full bg-text px-6 text-[15px] font-semibold text-paper shadow-[0_14px_30px_-14px_rgba(29,29,31,0.75)] transition-transform active:scale-[0.98]"
+              className="group mt-7 inline-flex h-12 items-center gap-2 rounded-full bg-text px-6 text-[15px] font-semibold text-paper shadow-[0_14px_30px_-14px_rgba(23,26,31,0.75)] transition-transform active:scale-[0.98]"
             >
               <Plus className="h-4 w-4" />
               Add a brand
@@ -458,7 +458,7 @@ export function BrandPicker({
                     <article
                       key={b.id}
                       onMouseMove={trackSpotlight}
-                      className="animate-rise-in group relative flex flex-col overflow-hidden surface-panel transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-text-faint/50 hover:shadow-[0_30px_60px_-34px_rgba(29,29,31,0.45)]"
+                      className="animate-rise-in group relative flex flex-col overflow-hidden surface-panel transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-text-faint/50 hover:shadow-[0_30px_60px_-34px_rgba(23,26,31,0.45)]"
                       style={{ animationDelay: `${120 + i * 60}ms` }}
                     >
                       <div
@@ -520,7 +520,7 @@ export function BrandPicker({
                             <span className="text-[12.5px] text-text-faint">View visibility, prompts and reports</span>
                             <Link
                               href={brandHref(b)}
-                              className="group/open inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-text px-4 text-[13px] font-semibold text-paper shadow-[0_10px_24px_-12px_rgba(29,29,31,0.7)] transition-transform active:scale-[0.98]"
+                              className="group/open inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-text px-4 text-[13px] font-semibold text-paper shadow-[0_10px_24px_-12px_rgba(23,26,31,0.7)] transition-transform active:scale-[0.98]"
                             >
                               Open
                               <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover/open:translate-x-0.5 group-hover/open:-translate-y-0.5" />
@@ -556,7 +556,7 @@ export function BrandPicker({
                       className="animate-rise-in group flex min-h-[280px] flex-col items-center justify-center gap-4 rounded-2xl border-2 border-dashed border-line p-6 text-center transition-colors hover:border-text-faint hover:bg-paper/70"
                       style={{ animationDelay: `${120 + filtered.length * 60}ms` }}
                     >
-                      <span className="grid h-12 w-12 place-items-center rounded-full bg-text text-paper shadow-[0_14px_30px_-14px_rgba(29,29,31,0.75)] transition-transform group-hover:rotate-90">
+                      <span className="grid h-12 w-12 place-items-center rounded-full bg-text text-paper shadow-[0_14px_30px_-14px_rgba(23,26,31,0.75)] transition-transform group-hover:rotate-90">
                         <Plus className="h-5 w-5" />
                       </span>
                       <div>

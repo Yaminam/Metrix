@@ -38,7 +38,7 @@ export default async function BrandReportPage(props: { searchParams: Promise<{ d
       <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.16] mix-blend-overlay" style={{ backgroundImage: GRAIN }} />
 
       <header className="relative flex justify-center pt-8 pb-6 sm:pt-10">
-        <Link href="/" className="inline-flex items-center gap-2.5" aria-label="MentionIndex home">
+        <Link href="/" className="inline-flex items-center gap-2.5" aria-label="Metrix home">
           <AppIcon className="size-9" />
           <Wordmark className="text-[22px] text-text" />
         </Link>
@@ -53,7 +53,7 @@ export default async function BrandReportPage(props: { searchParams: Promise<{ d
         <LogoMarquee />
       </div>
 
-      <footer className="relative py-8 text-center text-[13px] text-text-muted">© {new Date().getFullYear()} MentionIndex. All rights reserved.</footer>
+      <footer className="relative py-8 text-center text-[13px] text-text-muted">© {new Date().getFullYear()} Metrix. All rights reserved.</footer>
     </div>
   );
 }

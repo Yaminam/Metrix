@@ -168,7 +168,7 @@ function ReportPreview() {
         >
           <div className="grid h-full w-full place-items-center rounded-full bg-ink">
             <div className="text-center">
-              <p className="text-[26px] leading-none font-bold tracking-[-0.04em] text-white tabular-nums">{score}</p>
+              <p className="font-display text-[26px] leading-none font-bold tracking-[-0.04em] text-white tabular-nums">{score}</p>
               <p className="mt-1 text-[10px] tracking-[0.08em] text-white/40 uppercase">of 100</p>
             </div>
           </div>
@@ -367,7 +367,7 @@ function PlanPanel({ account, now }: { account: AccountSummary; now: number | nu
   const promptPct = account.promptsMax ? Math.min(100, Math.round((account.promptsUsed / account.promptsMax) * 100)) : null;
 
   return (
-    <div className="animate-rise-in w-full rounded-2xl border border-line bg-paper/90 p-5 shadow-[0_20px_40px_-30px_rgba(29,29,31,0.45)] backdrop-blur lg:w-[320px]">
+    <div className="animate-rise-in w-full rounded-2xl border border-line bg-paper/90 p-5 shadow-[0_20px_40px_-30px_rgba(23,26,31,0.45)] backdrop-blur lg:w-[320px]">
       <div className="flex items-center justify-between gap-3">
         <span className="text-[11px] font-semibold tracking-[0.08em] text-text-faint uppercase">Your plan</span>
         <span className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11.5px] font-medium ring-1 ring-inset ${TONE_CLASS[standing.tone]}`}>
@@ -375,7 +375,7 @@ function PlanPanel({ account, now }: { account: AccountSummary; now: number | nu
           {standing.badge}
         </span>
       </div>
-      <p className="mt-2 text-[26px] leading-none font-bold tracking-[-0.03em] text-text">{planName(account.plan)}</p>
+      <p className="font-display mt-2 text-[26px] leading-none font-bold tracking-[-0.03em] text-text">{planName(account.plan)}</p>
       <p className={`mt-1.5 text-[12.5px] ${standing.tone === "danger" ? "text-red" : "text-text-muted"}`}>{standing.detail}</p>
 
       <div className="mt-4 space-y-3.5 border-t border-line pt-4">
@@ -444,7 +444,7 @@ function WorkspacesHero({
   ];
 
   return (
-    <section className="relative isolate overflow-hidden rounded-[28px] border border-line bg-paper px-6 py-8 shadow-[0_40px_80px_-56px_rgba(29,29,31,0.45)] sm:px-10 sm:py-10">
+    <section className="relative isolate overflow-hidden rounded-[28px] border border-line bg-paper px-6 py-8 shadow-[0_40px_80px_-56px_rgba(23,26,31,0.45)] sm:px-10 sm:py-10">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-20 opacity-[0.14] blur-[70px]"
@@ -477,7 +477,7 @@ function WorkspacesHero({
             </span>
           </div>
 
-          <h1 className="mt-5 max-w-[20ch] text-[34px] leading-[1.04] font-bold tracking-[-0.04em] text-balance text-text sm:text-[44px]">
+          <h1 className="font-display mt-5 max-w-[20ch] text-[34px] leading-[1.04] font-bold tracking-[-0.04em] text-balance text-text sm:text-[44px]">
             {greetingFor(now)}, {firstName(userName ?? userEmail)}.{" "}
             <span
               className="bg-clip-text text-transparent"
@@ -495,7 +495,7 @@ function WorkspacesHero({
               onClick={onCreate}
               disabled={createDisabled}
               title={createDisabled ? "Your plan's workspaces are all in use" : undefined}
-              className="group inline-flex h-12 items-center gap-2 rounded-full bg-text px-6 text-[15px] font-semibold text-paper shadow-[0_14px_30px_-14px_rgba(29,29,31,0.75)] transition-[transform,box-shadow] hover:shadow-[0_18px_38px_-14px_rgba(29,29,31,0.6)] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none"
+              className="group inline-flex h-12 items-center gap-2 rounded-full bg-text px-6 text-[15px] font-semibold text-paper shadow-[0_14px_30px_-14px_rgba(23,26,31,0.75)] transition-[transform,box-shadow] hover:shadow-[0_18px_38px_-14px_rgba(23,26,31,0.6)] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none"
             >
               <Plus className="h-4 w-4 transition-transform group-hover:rotate-90" />
               New workspace
@@ -517,7 +517,7 @@ function WorkspacesHero({
       <dl className="mt-8 grid grid-cols-2 gap-y-5 border-t border-line pt-6 sm:flex sm:divide-x sm:divide-line">
         {stats.map((s, i) => (
           <div key={s.label} className="animate-rise-in sm:flex-1 sm:px-6 sm:first:pl-0" style={{ animationDelay: `${80 + i * 60}ms` }}>
-            <dt className="text-[24px] leading-none font-bold tracking-tight text-text tabular-nums">{s.value}</dt>
+            <dt className="font-display text-[24px] leading-none font-bold tracking-tight text-text tabular-nums">{s.value}</dt>
             <dd className="mt-1.5 text-[12px] text-text-muted">{s.label}</dd>
           </div>
         ))}
@@ -549,7 +549,7 @@ function WorkspaceCard({
 
   return (
     <article
-      className="animate-rise-in group relative flex flex-col overflow-hidden surface-panel transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-0.5 hover:border-text-faint/50 hover:shadow-[0_30px_60px_-36px_rgba(29,29,31,0.4)]"
+      className="animate-rise-in group relative flex flex-col overflow-hidden surface-panel transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-0.5 hover:border-text-faint/50 hover:shadow-[0_30px_60px_-36px_rgba(23,26,31,0.4)]"
       style={{ animationDelay: `${120 + index * 60}ms` }}
     >
       <div className="flex items-start justify-between gap-3 p-5 pb-4">
@@ -677,7 +677,7 @@ function NewWorkspaceCard({ onCreate, disabled, index }: { onCreate: () => void;
       className="animate-rise-in group flex min-h-[260px] flex-col items-center justify-center gap-4 rounded-2xl border-2 border-dashed border-line p-6 text-center transition-colors hover:border-text-faint hover:bg-paper/60 disabled:cursor-not-allowed disabled:hover:border-line disabled:hover:bg-transparent"
       style={{ animationDelay: `${120 + index * 60}ms` }}
     >
-      <span className="grid h-12 w-12 place-items-center rounded-full bg-text text-paper shadow-[0_14px_30px_-14px_rgba(29,29,31,0.75)] transition-transform group-hover:rotate-90 group-disabled:rotate-0 group-disabled:opacity-40">
+      <span className="grid h-12 w-12 place-items-center rounded-full bg-text text-paper shadow-[0_14px_30px_-14px_rgba(23,26,31,0.75)] transition-transform group-hover:rotate-90 group-disabled:rotate-0 group-disabled:opacity-40">
         <Plus className="h-5 w-5" />
       </span>
       <div>
@@ -808,13 +808,13 @@ export function WorkspaceIntro({
             Your AI visibility, decoded
           </span>
           <ModalTitle>
-            <h2 className="mt-4 max-w-[17ch] text-[32px] leading-[1.02] font-bold tracking-[-0.045em] text-balance text-text sm:text-[42px]">
+            <h2 className="font-display mt-4 max-w-[17ch] text-[32px] leading-[1.02] font-bold tracking-[-0.045em] text-balance text-text sm:text-[42px]">
               Know what AI says before your customers do.
             </h2>
           </ModalTitle>
           <ModalDescription>
             <p className="mt-4 max-w-lg text-sm leading-relaxed text-text-muted sm:text-[15px]">
-              MentionIndex tracks how your brand is mentioned, cited and recommended across the AI engines shaping buying decisions.
+              Metrix tracks how your brand is mentioned, cited and recommended across the AI engines shaping buying decisions.
             </p>
           </ModalDescription>
           <BuyerQuestionStream />

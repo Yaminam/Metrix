@@ -34,15 +34,15 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
     openGraph: {
       type: "website",
       url,
-      title: `${content.eyebrow} | MentionIndex`,
+      title: `${content.eyebrow} | Metrix`,
       description: content.subhead,
-      siteName: "MentionIndex",
+      siteName: "Metrix",
       images: [{ url: `${SITE_URL}/opengraph-image`, width: 1200, height: 630 }],
       locale: "en_IN",
     },
     twitter: {
       card: "summary_large_image",
-      title: `${content.eyebrow} | MentionIndex`,
+      title: `${content.eyebrow} | Metrix`,
       description: content.subhead,
     },
   };
@@ -62,7 +62,7 @@ export default async function PlatformSlugPage(props: { params: Promise<{ slug: 
     softwareApplicationNode(),
     webPageNode({
       url,
-      name: `${content.eyebrow} | MentionIndex`,
+      name: `${content.eyebrow} | Metrix`,
       description: content.subhead,
       summary: seo?.answer,
       primaryTopic: content.eyebrow,
@@ -77,7 +77,7 @@ export default async function PlatformSlugPage(props: { params: Promise<{ slug: 
   );
 
   return (
-    <div className="flex min-w-0 flex-1 flex-col bg-canvas">
+    <div className="mx-warm flex min-w-0 flex-1 flex-col">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }} />
       <LandingHeader />
       <MarketingPage content={content} seo={seo} />

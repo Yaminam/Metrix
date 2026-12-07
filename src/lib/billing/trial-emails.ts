@@ -40,7 +40,7 @@ export async function sendTrialEmails() {
     const daysLeft = Math.max(1, Math.ceil((ends - now) / DAY));
     const res = await sendBranded({
       to,
-      subject: isExpired ? "Your MentionIndex trial has ended" : `Your trial ends in ${daysLeft} day${daysLeft === 1 ? "" : "s"}`,
+      subject: isExpired ? "Your Metrix trial has ended" : `Your trial ends in ${daysLeft} day${daysLeft === 1 ? "" : "s"}`,
       heading: isExpired ? "Your free trial has ended" : `Your trial ends in ${daysLeft} day${daysLeft === 1 ? "" : "s"}`,
       paragraphs: isExpired
         ? ["Your free trial has ended. Your data is kept, and you can keep using your workspace within free limits. Pick a plan to get more brands, prompts and engines across all your workspaces."]

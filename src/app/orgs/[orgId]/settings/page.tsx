@@ -92,7 +92,7 @@ export default async function SettingsPage(props: {
     >
       <div className="mx-auto max-w-6xl pb-16">
         {/* Hero */}
-        <section className="relative isolate overflow-hidden rounded-[28px] border border-line bg-paper px-6 py-7 shadow-[0_40px_80px_-56px_rgba(29,29,31,0.45)] sm:px-9 sm:py-8">
+        <section className="relative isolate overflow-hidden rounded-[28px] border border-line bg-paper px-6 py-7 shadow-[0_40px_80px_-56px_rgba(23,26,31,0.45)] sm:px-9 sm:py-8">
           <div
             aria-hidden
             className="pointer-events-none absolute inset-0 -z-20 opacity-[0.13] blur-[70px]"
@@ -106,10 +106,10 @@ export default async function SettingsPage(props: {
           />
           <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex min-w-0 items-center gap-4">
-              <EntityAvatar name={org.name} size="xl" className="!h-14 !w-14 !text-[20px] shadow-[0_12px_30px_-12px_rgba(29,29,31,0.5)]" />
+              <EntityAvatar name={org.name} size="xl" className="!h-14 !w-14 !text-[20px] shadow-[0_12px_30px_-12px_rgba(23,26,31,0.5)]" />
               <div className="min-w-0">
                 <p className="text-[11px] font-semibold tracking-[0.16em] text-text-faint uppercase">Workspace settings</p>
-                <h1 className="truncate text-[26px] leading-tight font-bold tracking-[-0.04em] text-text sm:text-[30px]">{org.name}</h1>
+                <h1 className="font-display truncate text-[26px] leading-tight font-bold tracking-[-0.04em] text-text sm:text-[30px]">{org.name}</h1>
                 <div className="mt-2 flex flex-wrap gap-2">
                   <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11.5px] font-semibold ring-1 ring-inset ${isTrial ? "bg-amber-wash text-amber ring-amber/25" : "bg-text text-paper ring-text"}`}>
                     <Sparkles className="h-3 w-3" />{planName}
@@ -164,12 +164,12 @@ export default async function SettingsPage(props: {
             </SettingsSection>
 
             <SettingsSection id="plan" title="Plan" description="This workspace uses its owner's plan and shared credit balance.">
-              <div className="relative overflow-hidden rounded-2xl bg-[#0c0d11] p-6 text-white ring-1 ring-white/10">
+              <div className="relative overflow-hidden rounded-2xl bg-[#171A1F] p-6 text-white ring-1 ring-white/10">
                 <div aria-hidden className="pointer-events-none absolute -top-24 -right-16 h-64 w-64 rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--color-engine-gemini)_45%,transparent),transparent_65%)] opacity-60 blur-2xl" />
                 <div className="relative flex flex-wrap items-start justify-between gap-5">
                   <div>
                     <p className="text-[11px] font-semibold tracking-[0.16em] text-white/50 uppercase">{paysYourself ? "Your plan" : "Shared plan"}</p>
-                    <p className="mt-1.5 text-[26px] leading-none font-bold tracking-[-0.03em]">{planName}</p>
+                    <p className="font-display mt-1.5 text-[26px] leading-none font-bold tracking-[-0.03em]">{planName}</p>
                     <p className="mt-2 text-[12.5px] text-white/60">
                       {paysYourself ? "Paid by you" : `Paid by ${payerEmail ?? "the workspace owner"}`}
                       {!isTrial && account?.paid_through ? ` · covered through ${formatDate(account.paid_through as string)}` : ""}
@@ -181,7 +181,7 @@ export default async function SettingsPage(props: {
                       <Link href="/billing#plans" className="inline-flex h-10 items-center rounded-xl border border-white/20 px-4 text-[13px] font-medium text-white transition-colors hover:bg-white/10">
                         {isTrial ? "See plans" : "Change plan"}
                       </Link>
-                      <Link href="/billing" className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-white px-4 text-[13px] font-semibold text-[#0c0d11] transition-opacity hover:opacity-90">
+                      <Link href="/billing" className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-white px-4 text-[13px] font-semibold text-[#171A1F] transition-opacity hover:opacity-90">
                         Billing<ArrowUpRight className="h-3.5 w-3.5" />
                       </Link>
                     </div>

@@ -11,7 +11,7 @@ import { EASE } from "../motion-primitives";
 import { DEMO_BRAND, DEMO_ENGINES, DEMO_TREND } from "../demo-data";
 
 /**
- * Platforms section: the five engines orbit the MentionIndex mark. The active engine cycles on its
+ * Platforms section: the five engines orbit the Metrix mark. The active engine cycles on its
  * own until the visitor hovers or clicks one; the card shows how a check reaches that engine
  * (real API and models, passed in from marketing-content) and demo numbers for the fictional brand.
  */
@@ -89,7 +89,7 @@ export function EngineExplorer({ facts }: { facts: EngineFacts }) {
         </svg>
 
         {/* Centre: the brand being checked */}
-        <div className="absolute top-1/2 left-1/2 grid h-24 w-24 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-[28px] bg-[#111] text-white shadow-[0_24px_50px_-20px_rgba(17,17,17,0.6)] ring-1 ring-white/10">
+        <div className="absolute top-1/2 left-1/2 grid h-24 w-24 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-[28px] bg-[#171A1F] text-white shadow-[0_24px_50px_-20px_rgba(17,17,17,0.6)] ring-1 ring-white/10">
           <LogoMark className="h-7 w-auto" />
           {!reduce && <span className="absolute inset-0 animate-ping rounded-[28px] ring-1 ring-text/20 [animation-duration:2.6s]" />}
         </div>

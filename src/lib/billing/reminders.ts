@@ -61,7 +61,7 @@ export async function sendPendingReminders(limit = 100) {
   for (const r of (reminders ?? []) as Reminder[]) {
     if (!accountInfo.has(r.account_id)) {
       const { data: account } = await supabase.from("billing_accounts").select("paid_plan, grace_days").eq("id", r.account_id).maybeSingle();
-      accountInfo.set(r.account_id, { name: "your MentionIndex account", plan: account?.paid_plan ?? "paid", grace: account?.grace_days ?? 7 });
+      accountInfo.set(r.account_id, { name: "your Metrix account", plan: account?.paid_plan ?? "paid", grace: account?.grace_days ?? 7 });
       recipients.set(r.account_id, await accountOwnerEmails(r.account_id));
     }
     const to = recipients.get(r.account_id) ?? [];

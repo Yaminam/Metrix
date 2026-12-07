@@ -27,7 +27,7 @@ export default async function ControlPanelLoginPage(props: { searchParams: Promi
   return (
     <AuthShell>
       <NoAnalytics />
-      <h1 className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-text">
+      <h1 className="mx-title text-[32px] text-text">
         Control panel
       </h1>
       <p className="mt-2 text-[15px] text-text-muted">Sign in with your control-panel ID and password.</p>

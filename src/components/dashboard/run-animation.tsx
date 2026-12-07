@@ -18,7 +18,7 @@ export function RunAnimation({ engines }: { engines: string[] }) {
       ))}
       <span className="absolute inset-[22px] rounded-full border border-dashed border-line" />
 
-      <span className="animate-run-core absolute top-1/2 left-1/2 grid h-11 w-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-[#111111] text-[#C6FF3D] shadow-[0_0_28px_rgba(198,255,61,0.45)]">
+      <span className="animate-run-core absolute top-1/2 left-1/2 grid h-11 w-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-[#171A1F] text-[#F05A36] shadow-[0_0_28px_rgba(240,90,54,0.45)]">
         <Sparkles className="h-5 w-5" />
       </span>
 

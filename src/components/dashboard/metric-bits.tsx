@@ -11,7 +11,7 @@ import { EntityAvatar } from "@/components/ui/entity-avatar";
 import { faviconUrl, logoHost } from "@/lib/metrics/insight-filters";
 
 export const panelClass = "surface-panel";
-export const menuContentClass = "dropdown-content z-50 min-w-44 rounded-xl border border-line bg-paper p-1.5 shadow-lg";
+export const menuContentClass = "dropdown-content z-50 min-w-44 rounded-xl border border-line bg-paper p-1.5 shadow-[0_18px_40px_-16px_rgba(23,26,31,0.28)]";
 export const menuItemClass =
   "flex cursor-pointer items-center gap-2 rounded-lg px-2.5 py-2 text-sm text-text outline-none hover:bg-canvas data-[highlighted]:bg-canvas";
 export const ghostButtonClass =
@@ -48,11 +48,12 @@ export function DeltaChip({
   }
   const good = value === 0 || (lowerIsBetter ? value < 0 : value > 0);
   const Icon = value < 0 ? ArrowDown : ArrowUp;
-  const tone = good ? "text-chart-positive" : "text-chart-negative";
+  // Gains wear the brand orange (as on the identity sheet's "+12 pp" pill); losses are rose.
+  const tone = good ? "text-signal-strong" : "text-chart-negative";
   return (
     <span
-      className={`inline-flex items-center gap-1 text-xs font-semibold tabular-nums ${tone} ${
-        variant === "chip" ? `h-6 rounded-md px-1.5 ${good ? "bg-chart-positive/10" : "bg-chart-negative/10"}` : ""
+      className={`inline-flex shrink-0 items-center gap-1 text-xs font-semibold whitespace-nowrap tabular-nums ${tone} ${
+        variant === "chip" ? `h-6 rounded-full px-2 ${good ? "bg-signal-wash" : "bg-chart-negative/10"}` : ""
       }`}
     >
       <Icon className="h-3 w-3" strokeWidth={2.5} />
@@ -65,7 +66,7 @@ export function DeltaChip({
 export function Sparkline({
   values,
   invert = false,
-  stroke = "var(--color-text-muted)",
+  stroke = "var(--color-signal)",
   fill = true,
   strokeWidth = 1.5,
   className = "h-12 w-28 sm:w-32",
@@ -96,8 +97,8 @@ export function Sparkline({
         <>
           <defs>
             <linearGradient id={gradientId} x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0%" style={{ stopColor: "var(--color-text)", stopOpacity: 0.14 }} />
-              <stop offset="100%" style={{ stopColor: "var(--color-text)", stopOpacity: 0 }} />
+              <stop offset="0%" style={{ stopColor: stroke, stopOpacity: 0.2 }} />
+              <stop offset="100%" style={{ stopColor: stroke, stopOpacity: 0 }} />
             </linearGradient>
           </defs>
           <path d={`${line} L100 40 L0 40 Z`} fill={`url(#${gradientId})`} />
@@ -162,7 +163,7 @@ export function BrandLogo({ name, domain, size = "md" }: { name: string; domain:
   return (
     <span
       className={`grid shrink-0 place-items-center border border-line bg-paper ${LOGO_BOX[size]} ${
-        size === "lg" ? "shadow-[0_10px_24px_-16px_rgba(29,29,31,0.4)]" : ""
+        size === "lg" ? "shadow-[0_10px_24px_-16px_rgba(23,26,31,0.4)]" : ""
       }`}
     >
       {/* eslint-disable-next-line @next/next/no-img-element -- remote favicon, not worth next/image's overhead */}

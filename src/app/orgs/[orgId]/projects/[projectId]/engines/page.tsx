@@ -67,7 +67,7 @@ export default async function EnginesPage(props: {
           <LogoMark accent={false} className="pointer-events-none absolute right-24 -bottom-20 hidden h-64 w-auto text-text/[0.04] sm:block" />
           <div className="relative flex flex-wrap items-center justify-between gap-4 sm:gap-6 px-4 sm:px-6 py-6 sm:px-8 sm:py-7">
             <div className="min-w-0 max-w-3xl">
-              <h1 className="text-2xl sm:text-3xl leading-tight font-bold tracking-tight text-text">LLMs</h1>
+              <h1 className="font-display text-2xl sm:text-3xl leading-tight font-bold tracking-tight text-text">LLMs</h1>
               <p className="mt-1 text-sm text-text-muted">
                 Official APIs for every engine, except Google AI Mode, which has none and is read through a licensed search-data provider. Pick which engines to check <span className="font-medium text-text">{project.brand_name}</span> against
                 and test whether a model is responding right now. Your plan sets which model each engine runs.

@@ -1,4 +1,4 @@
-# MentionIndex — Product Brief & Landing Page Plan
+# Metrix — Product Brief & Landing Page Plan
 
 > Planning document for the new marketing landing page. Nothing here is built yet.
 > Everything about the product below is taken from the current codebase and database, so the page can make claims we can actually back up.
@@ -29,7 +29,7 @@
 
 | | |
 |---|---|
-| **Name** | MentionIndex |
+| **Name** | Metrix |
 | **Category** | AI search visibility / GEO (Generative Engine Optimization) analytics |
 | **One-liner** | See how often AI assistants mention your brand — and what to do about it. |
 | **Brand line** | *Be seen. Be considered.* |
@@ -38,7 +38,7 @@
 
 **The problem it solves.** People increasingly ask ChatGPT, Gemini, Claude, Perplexity and Grok "what's the best X?" instead of searching Google. Traditional SEO tools don't show whether a brand is named in those answers, where it ranks, what the tone is, which sources the AI trusted, or which competitor it recommended instead.
 
-**What MentionIndex does.** It runs the real questions a brand's customers ask against the **official APIs** of 5 AI engines, then measures:
+**What Metrix does.** It runs the real questions a brand's customers ask against the **official APIs** of 5 AI engines, then measures:
 
 - whether the brand was mentioned (visibility / detection rate),
 - its position in the answer (ranking),
@@ -68,7 +68,7 @@
 This is the real flow in the app today — ideal for a "How it works" section.
 
 1. **Create a workspace** — e.g. an agency or company workspace (owner/admin roles).
-2. **Add a brand by its domain** — MentionIndex reads the website and **AI-drafts a brand profile** (company name, category, aliases, market) and **auto-discovers competitors** with their domains and descriptions.
+2. **Add a brand by its domain** — Metrix reads the website and **AI-drafts a brand profile** (company name, category, aliases, market) and **auto-discovers competitors** with their domains and descriptions.
 3. **Pick prompts** — choose from AI-suggested, market-localized questions (e.g. "best sportswear brands in the United States") grouped by intent: Recommendation, Comparison, Alternatives, Best-of lists, Buying guide, Pricing, Use case, Reputation.
 4. **Choose AI engines** — ChatGPT, Gemini, Claude, Perplexity, Grok (plan-dependent).
 5. **First check runs** — live per-engine progress, then results.
@@ -189,7 +189,7 @@ Things the landing page must **not** claim yet, because the product doesn't do t
 | "Start your 14-day free trial" (any number of days) | `trial_ends_at` is **never set** by the app — trial length is undefined | "Start free" until the trial length is decided |
 | Online checkout / annual discount | Billing is **not connected** ("Billing coming soon"); no yearly prices exist | "Contact us" / "Get started" CTAs; monthly prices only |
 | Alerts / notifications | No notification system | Omit, or list under "Coming soon" |
-| White-label reports | Reports are **MentionIndex–branded** | "Branded, print-ready reports" |
+| White-label reports | Reports are **Metrix–branded** | "Branded, print-ready reports" |
 | Customer logos, testimonials, "10,000 brands tracked" | None exist | Use product proof (real UI, real responses) instead of social proof |
 | Using **Nike / adidas / Puma** in public screenshots | Dev dummy data uses real trademarks | Re-seed marketing screenshots with a **fictional brand** (e.g. "Northwind Running") |
 
@@ -197,7 +197,7 @@ Things the landing page must **not** claim yet, because the product doesn't do t
 
 ## 8. Brand identity
 
-**Name:** MentionIndex (never "AI Visibility Tracker" — that was the old name).
+**Name:** Metrix (never "AI Visibility Tracker" — that was the old name).
 
 **Mark:** a "V" drawn as **two separate rounded strokes** meeting near the bottom with a small gap (`src/components/brand/logo.tsx`, `LogoMark`).
 - Light: graphite strokes on Mist tile · Dark: white strokes on graphite tile.
@@ -327,7 +327,7 @@ Radius: `0.75rem` (12px) base; cards `16px`; hero panels `24px`. Shadows: soft, 
 - **Visual:** slim graphite bar, white text, dismissible.
 
 ### 1. Header / navigation
-- **Content:** Logo (V mark + "MentionIndex") · Product (mega menu: Visibility, Share of Voice, Citations, Opportunities, Recommendations, Query Fan-Out, Reports) · Platforms (ChatGPT, Gemini, Claude, Perplexity, Grok → `/platforms/[slug]`) · Pricing · Blog · **Log in** · **Start free** (graphite pill).
+- **Content:** Logo (V mark + "Metrix") · Product (mega menu: Visibility, Share of Voice, Citations, Opportunities, Recommendations, Query Fan-Out, Reports) · Platforms (ChatGPT, Gemini, Claude, Perplexity, Grok → `/platforms/[slug]`) · Pricing · Blog · **Log in** · **Start free** (graphite pill).
 - **Visual:** sticky, transparent over hero → blurred white with hairline border on scroll. Theme toggle.
 - **Notes:** `landing-header.tsx` + `mega-menu.tsx` exist; restyle, keep routes.
 
@@ -336,7 +336,7 @@ Radius: `0.75rem` (12px) base; cards `16px`; hero panels `24px`. Shadows: soft, 
 - **Content:**
   - Eyebrow chip: "AI search visibility for brands & agencies"
   - H1: **See where you stand.**
-  - Sub: "MentionIndex checks what ChatGPT, Gemini, Claude, Perplexity and Grok say about your brand — mentions, ranking, sentiment, sources and competitors — straight from their official APIs."
+  - Sub: "Metrix checks what ChatGPT, Gemini, Claude, Perplexity and Grok say about your brand — mentions, ranking, sentiment, sources and competitors — straight from their official APIs."
   - CTAs: `Start free` · `See a live example`
   - Micro-proof line: "5 AI engines · Real APIs, no scraping · Setup in minutes"
 - **Visual:** large, crisp **product hero panel** (Overview dashboard) in a soft Mist frame with depth shadow; engine lines draw in on load; 2–3 floating detail cards (e.g. "Visibility 62% ▲12 pts", "Mentioned #1 on Perplexity", sentiment chip). Very subtle grid backdrop fading out.
@@ -402,9 +402,9 @@ Radius: `0.75rem` (12px) base; cards `16px`; hero panels `24px`. Shadows: soft, 
 - **Content:** Workspaces per client · multiple brands · brand switcher · roles · branded reports · CSV exports · ⌘K navigation · usage & AI-spend transparency.
 - **Visual:** split layout — copy left, stacked UI (workspace switcher + report cover + CSV list) right.
 
-### 12. Why MentionIndex (comparison)
+### 12. Why Metrix (comparison)
 - **Purpose:** handle "why not X?".
-- **Content:** comparison table — *MentionIndex* vs *scraping-based tools* vs *manual spot-checking*: official APIs · stored raw responses · per-engine model choice · citation tracking · competitor share of voice · cost transparency · localized markets.
+- **Content:** comparison table — *Metrix* vs *scraping-based tools* vs *manual spot-checking*: official APIs · stored raw responses · per-engine model choice · citation tracking · competitor share of voice · cost transparency · localized markets.
 - **Visual:** clean table, graphite check marks, muted crosses. No competitor names.
 - **Notes:** `why-us.tsx` exists.
 

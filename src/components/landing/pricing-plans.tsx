@@ -4,7 +4,7 @@ import { useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import { Reveal } from "./motion-primitives";
 import { TrackedLink } from "./tracked-link";
-import { PAPER_GRAIN, PAPER_SHADOW, PAPER_SHADOW_LIFTED } from "./paper";
+import { PAPER_GRAIN } from "./paper";
 import { ENGINE_META, MARKETED_ENGINES } from "@/lib/engines";
 import { displayModelName, type ModelTier } from "@/lib/engines/model-tiers";
 import {
@@ -54,17 +54,17 @@ export function PricingPlans({ plans }: { plans: PlanRow[] }) {
   return (
     <>
       <div className="mt-6 flex justify-center short:mt-5">
-        <div role="group" aria-label="Billing period" className="inline-flex items-center rounded-full border border-line bg-paper p-1 text-[13px] font-semibold">
+        <div role="group" aria-label="Billing period" className="mx-hairline inline-flex items-center rounded-full border bg-paper p-1 text-[13px] font-semibold shadow-[0_1px_2px_rgba(23,26,31,0.05)]">
           {(["monthly", "annual"] as const).map((c) => (
             <button
               key={c}
               type="button"
               aria-pressed={cycle === c}
               onClick={() => setCycle(c)}
-              className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 transition-colors ${cycle === c ? "bg-text text-paper" : "text-text-muted hover:text-text"}`}
+              className={`inline-flex items-center gap-2 rounded-full px-4 py-2 transition-colors ${cycle === c ? "bg-[#171A1F] text-white dark:bg-white dark:text-[#171A1F]" : "text-text-muted hover:text-text"}`}
             >
               {c === "monthly" ? "Monthly" : "Annual"}
-              {c === "annual" && <span className="rounded-full bg-signal px-1.5 py-px text-[10px] font-bold text-ink">2 months free</span>}
+              {c === "annual" && <span className="rounded-full bg-signal px-1.5 py-px text-[10px] font-bold text-white">2 months free</span>}
             </button>
           ))}
         </div>
@@ -78,7 +78,7 @@ export function PricingPlans({ plans }: { plans: PlanRow[] }) {
         cta={{ href: "/signup", label: "Start free", plan: "trial" }}
       />
 
-      <div role="tablist" aria-label="Plan" className="mx-auto mt-5 grid max-w-sm grid-cols-3 gap-1 rounded-2xl border border-line bg-paper p-1 lg:hidden">
+      <div role="tablist" aria-label="Plan" className="mx-hairline mx-auto mt-5 grid max-w-sm grid-cols-3 gap-1 rounded-2xl border bg-paper p-1 lg:hidden">
         {PAID_PLAN_ORDER.map((id) => (
           <button
             key={id}
@@ -86,7 +86,7 @@ export function PricingPlans({ plans }: { plans: PlanRow[] }) {
             role="tab"
             aria-selected={pick === id}
             onClick={() => setPick(id)}
-            className={`rounded-xl py-2 text-[13.5px] font-semibold transition-colors ${pick === id ? "bg-text text-paper" : "text-text-muted hover:text-text"}`}
+            className={`rounded-xl py-2 text-[13.5px] font-semibold transition-colors ${pick === id ? "bg-[#171A1F] text-white dark:bg-white dark:text-[#171A1F]" : "text-text-muted hover:text-text"}`}
           >
             {PLAN_DEFS[id].name}
           </button>
@@ -117,35 +117,39 @@ export function PricingPlans({ plans }: { plans: PlanRow[] }) {
           return (
             <Reveal key={id} delay={i * 0.07} className={`h-full ${pick === id ? "max-lg:animate-in max-lg:fade-in max-lg:slide-in-from-bottom-2 max-lg:duration-300" : "max-lg:hidden"}`}>
               <div
-                className={`relative flex h-full flex-col rounded-[24px] border bg-paper p-6 transition-transform duration-300 hover:-translate-y-1 short:p-5 ${
-                  featured ? `border-text ${PAPER_SHADOW_LIFTED}` : `border-line ${PAPER_SHADOW}`
+                className={`relative flex h-full flex-col rounded-[24px] p-6 transition-transform duration-300 hover:-translate-y-1 short:p-5 ${
+                  featured ? "mx-ink shadow-[0_40px_80px_-40px_rgba(23,26,31,0.8)] ring-1 ring-white/5" : "mx-card"
                 }`}
-                style={{ backgroundImage: PAPER_GRAIN }}
+                style={featured ? undefined : { backgroundImage: PAPER_GRAIN }}
               >
                 {featured && (
-                  <span className="absolute -top-3 left-6 rounded-full bg-signal px-3 py-1 text-[11px] font-bold tracking-[0.06em] text-ink uppercase shadow-[0_4px_10px_-4px_rgba(0,0,0,0.3)]">
+                  <span className="absolute -top-3 left-6 rounded-full bg-[#F05A36] px-3 py-1 text-[11px] font-bold tracking-[0.08em] text-white uppercase shadow-[0_6px_16px_-6px_rgba(240,90,54,0.9)]">
                     Most popular
                   </span>
                 )}
 
-                <p className="text-[17px] font-semibold text-text">{def.name}</p>
-                <p className="mt-1 text-[13.5px] text-text-muted short:hidden">{def.blurb}</p>
+                <p className={`font-display text-[19px] font-extrabold tracking-[-0.02em] ${featured ? "text-white" : "text-text"}`}>{def.name}</p>
+                <p className={`mt-1 text-[13.5px] short:hidden ${featured ? "text-white/60" : "text-text-muted"}`}>{def.blurb}</p>
 
                 <p className="mt-5 flex items-baseline gap-1.5 short:mt-3">
-                  <span className="text-[42px] leading-none font-semibold tracking-[-0.04em] text-text tabular-nums short:text-[34px]">{formatUsd(usd)}</span>
-                  <span className="text-[13px] text-text-muted">{annual ? "/year" : "/month"}</span>
+                  <span className={`mx-display text-[48px] tabular-nums short:text-[38px] ${featured ? "text-white" : "text-text"}`}>{formatUsd(usd)}</span>
+                  <span className={`text-[13px] ${featured ? "text-white/60" : "text-text-muted"}`}>{annual ? "/year" : "/month"}</span>
                 </p>
-                <p className={`mt-1.5 text-[12.5px] tabular-nums ${annual ? "font-semibold text-chart-positive" : "text-text-faint"}`}>
+                <p
+                  className={`mt-1.5 text-[12.5px] tabular-nums ${
+                    annual ? `font-semibold ${featured ? "text-[#FF8A6B]" : "text-signal-strong"}` : featured ? "text-white/45" : "text-text-faint"
+                  }`}
+                >
                   {annual ? `Save ${formatUsd(annualSavingUsd(def))} a year` : `or ${formatUsd(def.usdAnnual)} a year`}
                 </p>
 
-                <ul className="mt-6 space-y-3 border-t border-line pt-5 short:mt-4 short:space-y-2 short:pt-4">
+                <ul className={`mt-6 space-y-3 border-t pt-5 short:mt-4 short:space-y-2 short:pt-4 ${featured ? "border-white/10" : "mx-hairline"}`}>
                   {features.map((f) => (
-                    <li key={f.main} className="flex items-start gap-2.5 text-[13.5px] leading-snug text-text">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-chart-positive" strokeWidth={2.75} />
+                    <li key={f.main} className={`flex items-start gap-2.5 text-[13.5px] leading-snug ${featured ? "text-white" : "text-text"}`}>
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#F05A36]" strokeWidth={2.75} />
                       <span>
                         {f.main}
-                        {f.sub && <span className="block text-[12px] text-text-faint">{f.sub}</span>}
+                        {f.sub && <span className={`block text-[12px] ${featured ? "text-white/45" : "text-text-faint"}`}>{f.sub}</span>}
                       </span>
                     </li>
                   ))}
@@ -156,14 +160,14 @@ export function PricingPlans({ plans }: { plans: PlanRow[] }) {
                     href="/signup"
                     eventName="cta_click"
                     eventParams={{ label: "pricing_start_free", plan: id }}
-                    className={`group/btn inline-flex h-11 w-full items-center justify-center gap-2 rounded-[14px] text-[14px] font-semibold transition-[transform,box-shadow] duration-100 active:translate-y-[3px] ${
+                    className={`group/btn inline-flex h-11 w-full items-center justify-center gap-2 rounded-full text-[14px] font-semibold transition-[transform,box-shadow,background-color] duration-150 active:scale-[0.98] ${
                       featured
-                        ? "bg-text text-paper shadow-[0_3px_0_0_#000] active:shadow-none"
-                        : "border border-line bg-paper text-text shadow-[0_3px_0_0_var(--color-line)] active:shadow-none"
+                        ? "bg-[#F05A36] text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.3),0_14px_30px_-14px_rgba(240,90,54,0.9)] hover:bg-[#E14E2B]"
+                        : "mx-hairline border bg-paper text-text hover:border-text/30"
                     }`}
                   >
                     Start free
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover/btn:translate-x-0.5" />
+                    <ArrowRight className={`h-4 w-4 transition-transform group-hover/btn:translate-x-0.5 ${featured ? "" : "text-signal"}`} />
                   </TrackedLink>
                 </div>
               </div>
@@ -188,7 +192,7 @@ export function PricingPlans({ plans }: { plans: PlanRow[] }) {
             ["upgraded", "Pro"],
             ["latest", "Advanced & Agency"],
           ] as const).map(([tier, who]) => (
-            <div key={tier} className="rounded-2xl border border-line bg-paper/70 px-4 py-3">
+            <div key={tier} className="mx-hairline rounded-2xl border bg-paper/70 px-4 py-3">
               <dt className="font-semibold text-text">
                 {TIER_NAME[tier]} models <span className="font-normal text-text-faint">· {who}</span>
               </dt>
@@ -205,16 +209,19 @@ export function PricingPlans({ plans }: { plans: PlanRow[] }) {
 function Strip({ label, text, cta, className = "" }: { label: string; text: string; cta: { href: string; label: string; plan: string }; className?: string }) {
   return (
     <Reveal className={`mx-auto max-w-4xl ${className}`}>
-      <div className="flex flex-col gap-3 rounded-2xl border border-line bg-paper px-5 py-4 sm:flex-row sm:items-center sm:justify-between" style={{ backgroundImage: PAPER_GRAIN }}>
+      <div className="mx-card flex flex-col gap-3 !rounded-2xl px-5 py-4 sm:flex-row sm:items-center sm:justify-between" style={{ backgroundImage: PAPER_GRAIN }}>
         <p className="text-[13.5px] leading-snug text-text-muted">
-          <span className="mr-2 font-semibold text-text">{label}</span>
+          <span className="mr-2 inline-flex items-center gap-2 font-bold text-text">
+            <span aria-hidden className="h-2 w-2 rounded-[2px] bg-signal" />
+            {label}
+          </span>
           {text}
         </p>
         <TrackedLink
           href={cta.href}
           eventName="cta_click"
           eventParams={{ label: cta.plan === "agency" ? "pricing_talk_to_us" : "pricing_start_free", plan: cta.plan }}
-          className="group/btn inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-full border border-line bg-paper px-4 text-[13px] font-semibold text-text transition-colors hover:bg-canvas"
+          className="group/btn inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-full bg-[#171A1F] px-4 text-[13px] font-semibold text-white transition-colors hover:bg-[#2b3038] dark:bg-white dark:text-[#171A1F]"
         >
           {cta.label}
           <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover/btn:translate-x-0.5" />

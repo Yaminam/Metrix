@@ -60,11 +60,11 @@ export function SnapshotsPanel({ orgId, projectId, snapshots, canDelete, now }: 
     <section className="surface-panel p-5">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="flex items-start gap-3">
-          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-canvas text-text-muted ring-1 ring-line">
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-signal-wash text-signal-strong">
             <CalendarRange className="h-4 w-4" />
           </span>
           <div>
-            <h2 className="text-base font-semibold text-text">Monthly snapshots</h2>
+            <h2 className="font-display text-base font-bold tracking-[-0.01em] text-text">Monthly snapshots</h2>
             <p className="mt-0.5 max-w-xl text-sm text-text-muted">
               A frozen report for one month: visibility and its change from the month before, share of voice, sources gained and lost, and the
               actions you shipped with their measured before/after. The numbers never change, so it is safe to send to a client.

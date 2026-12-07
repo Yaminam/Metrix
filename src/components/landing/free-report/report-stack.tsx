@@ -16,8 +16,8 @@ import { EASE } from "../motion-primitives";
  */
 
 
-const BLUE = "var(--color-engine-gemini)";
-const blueTint = (pct: number) => `color-mix(in srgb, var(--color-engine-gemini) ${pct}%, transparent)`;
+const BLUE = "var(--color-signal-strong)";
+const blueTint = (pct: number) => `color-mix(in srgb, var(--color-signal) ${pct}%, transparent)`;
 const CLAY = "var(--color-engine-claude)";
 const clayTint = (pct: number) => `color-mix(in srgb, var(--color-engine-claude) ${pct}%, transparent)`;
 const YOU = DEMO_BRAND.name;

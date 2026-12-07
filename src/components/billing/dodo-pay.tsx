@@ -63,7 +63,7 @@ export function SubscribeButton({ accountId, plan, cycle, label, inverted = fals
         const def = (PLAN_DEFS as Record<string, { usdMonthly: number; usdAnnual: number }>)[plan];
         trackBeginCheckout({ id: plan, name: `${plan} (${cycle})`, value: def ? (cycle === "annual" ? def.usdAnnual : def.usdMonthly) : 0 }, { plan, billing_cycle: cycle });
         go(() => startPlanCheckout(accountId, plan, cycle));
-      }} className={`${btn} ${inverted ? "bg-white text-[#0c0d11] hover:bg-white/90" : "bg-text text-paper hover:opacity-90"}`}>
+      }} className={`${btn} ${inverted ? "bg-white text-[#171A1F] hover:bg-white/90" : "bg-text text-paper hover:opacity-90"}`}>
         {busy ? <><LoaderCircle className="h-4 w-4 motion-safe:animate-spin" />Opening checkout…</> : <>{label}<ArrowRight className="h-4 w-4" /></>}
       </button>
       {deferredUntil && <p className={`mt-2 text-center text-[11px] ${inverted ? "text-white/55" : "text-text-muted"}`}>First charge on {deferredUntil}, when your current term ends.</p>}
@@ -85,7 +85,7 @@ export function ChangePlanButton({ accountId, plan, kind, label, inverted = fals
           trackEvent("plan_change_click", { plan, change: kind });
           run(() => changePlan(accountId, plan));
         }}
-        className={`${btn} ${kind === "upgrade" ? (inverted ? "bg-white text-[#0c0d11] hover:bg-white/90" : "bg-text text-paper hover:opacity-90") : inverted ? "border border-white/20 text-white hover:bg-white/10" : "border border-line bg-paper text-text hover:bg-canvas"}`}
+        className={`${btn} ${kind === "upgrade" ? (inverted ? "bg-white text-[#171A1F] hover:bg-white/90" : "bg-text text-paper hover:opacity-90") : inverted ? "border border-white/20 text-white hover:bg-white/10" : "border border-line bg-paper text-text hover:bg-canvas"}`}
       >
         {busy ? <><LoaderCircle className="h-4 w-4 motion-safe:animate-spin" />{kind === "upgrade" ? "Upgrading…" : "Scheduling…"}</> : <>{label}<Icon className="h-4 w-4" /></>}
       </button>

@@ -33,7 +33,7 @@ const FAQ = [
   },
   {
     q: "Does a high score mean AI assistants will recommend my brand?",
-    a: "No. The score measures technical readiness only: whether assistants can reach and read your site. Whether they actually name your brand depends on the answers they generate, which is what MentionIndex measures across ChatGPT, Gemini, Claude, Perplexity and Grok.",
+    a: "No. The score measures technical readiness only: whether assistants can reach and read your site. Whether they actually name your brand depends on the answers they generate, which is what Metrix measures across ChatGPT, Gemini, Claude, Perplexity and Grok.",
   },
   {
     q: "Should I block GPTBot or ClaudeBot?",
@@ -74,7 +74,7 @@ export default function ReadinessCheckerPage() {
   );
 
   return (
-    <div className="flex min-w-0 flex-1 flex-col bg-canvas">
+    <div className="mx-warm flex min-w-0 flex-1 flex-col">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }} />
       <LandingHeader />
       <Section full={false} className="pt-28">

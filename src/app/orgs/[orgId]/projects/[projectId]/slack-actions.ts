@@ -44,7 +44,7 @@ export async function saveSlackDestination(
   } else {
     if (!isSlackWebhook(url)) return { ok: false, error: "That isn't a Slack Incoming Webhook URL. It starts with https://hooks.slack.com/services/." };
     const { data: project } = await db.from("projects").select("brand_name").eq("id", projectId).maybeSingle();
-    const test = await postToSlack(url, buildSlackMessage({ title: `MentionIndex connected for ${(project?.brand_name as string) ?? "your brand"}`, lines: ["Change alerts and the weekly summary for this brand will be posted here."] }));
+    const test = await postToSlack(url, buildSlackMessage({ title: `Metrix connected for ${(project?.brand_name as string) ?? "your brand"}`, lines: ["Change alerts and the weekly summary for this brand will be posted here."] }));
     if (!test.ok) return { ok: false, error: `Slack didn't accept a test message: ${test.error}` };
     const { error } = await db
       .from("slack_destinations")
@@ -62,7 +62,7 @@ export async function testSlackDestination(orgId: string, projectId: string): Pr
   const db = createServiceClient();
   const { data: dest } = await db.from("slack_destinations").select("webhook_url").eq("project_id", projectId).maybeSingle();
   if (!dest) return { ok: false, error: "Slack isn't connected for this brand." };
-  const res = await postToSlack(dest.webhook_url as string, buildSlackMessage({ title: "MentionIndex test message", lines: ["Slack alerts for this brand are working."] }));
+  const res = await postToSlack(dest.webhook_url as string, buildSlackMessage({ title: "Metrix test message", lines: ["Slack alerts for this brand are working."] }));
   await db.from("slack_destinations").update(res.ok ? { last_sent_at: new Date().toISOString(), last_error: null } : { last_error: res.error }).eq("project_id", projectId);
   revalidatePath(path(orgId, projectId));
   return res;

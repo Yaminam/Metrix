@@ -38,7 +38,7 @@ describe("llms-full.txt", () => {
   });
   it("uses the renamed pricing comparison, not the old product name", async () => {
     const text = await (await GET()).text();
-    expect(text).toContain("/compare/mentionindex-pricing-india");
+    expect(text).toContain("/compare/metrix-pricing-india");
     expect(text).not.toContain("visibility-os-pricing-india");
   });
 });

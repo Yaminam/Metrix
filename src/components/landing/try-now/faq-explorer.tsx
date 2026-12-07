@@ -33,7 +33,7 @@ function Highlight({ text, term }: { text: string; term: string }) {
     <>
       {parts.map((p, k) =>
         p.toLowerCase() === term.toLowerCase() ? (
-          <mark key={k} className="rounded bg-[#C6FF3D] px-0.5 text-[#111]">
+          <mark key={k} className="rounded bg-[#F05A36]/20 px-0.5 text-text">
             {p}
           </mark>
         ) : (
@@ -109,14 +109,14 @@ export function FaqExplorer({ items }: { items: Item[] }) {
               })}
             </div>
 
-            <div className="mt-6 hidden rounded-3xl bg-[#111] p-5 text-white lg:block">
+            <div className="mt-6 hidden rounded-3xl bg-[#171A1F] p-5 text-white lg:block">
               <span className="grid h-9 w-9 place-items-center rounded-xl bg-white/10">
                 <LogoMark className="h-3.5 w-auto" />
               </span>
               <p className="mt-4 text-[15px] font-semibold">Still deciding?</p>
               <p className="mt-1 text-[13px] leading-relaxed text-white/60">Add one domain and see your real numbers before you pay anything.</p>
               <div className="mt-4 flex gap-2">
-                <Link href="/signup" className="inline-flex h-9 items-center gap-1.5 rounded-full bg-white px-4 text-[13px] font-semibold text-[#111]">
+                <Link href="/signup" className="inline-flex h-9 items-center gap-1.5 rounded-full bg-white px-4 text-[13px] font-semibold text-[#171A1F]">
                   Try it free <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
                 <Link href="/contact" className="inline-flex h-9 items-center rounded-full border border-white/20 px-4 text-[13px] font-medium text-white/85 hover:bg-white/10">
@@ -139,7 +139,7 @@ export function FaqExplorer({ items }: { items: Item[] }) {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, scale: 0.98 }}
                       transition={{ duration: 0.25, ease: EASE }}
-                      className={`overflow-hidden rounded-2xl border transition-colors ${isOpen ? "border-text/25 bg-paper shadow-[0_20px_40px_-32px_rgba(29,29,31,0.5)]" : "border-line bg-paper/60 hover:bg-paper"}`}
+                      className={`overflow-hidden rounded-2xl border transition-colors ${isOpen ? "border-text/25 bg-paper shadow-[0_20px_40px_-32px_rgba(23,26,31,0.5)]" : "border-line bg-paper/60 hover:bg-paper"}`}
                     >
                       <button
                         type="button"

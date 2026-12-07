@@ -3,7 +3,7 @@
 // Everything here is written as one connected schema.org graph: a single
 // Organization, WebSite and SoftwareApplication node that every page points
 // back at by @id, plus per-page WebPage / FAQPage / BreadcrumbList nodes.
-// Assistants and crawlers that read JSON-LD then see one entity (MentionIndex)
+// Assistants and crawlers that read JSON-LD then see one entity (Metrix)
 // described consistently across the site instead of eleven unrelated pages.
 //
 // Rule for this file: only claims we can stand behind. No ratings, no review

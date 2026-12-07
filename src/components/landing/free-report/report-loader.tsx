@@ -17,8 +17,8 @@ import { PendingDomain } from "../pending-domain";
  * Nothing is fetched or analysed here; the copy says "setting up", not "running", so it stays true.
  */
 
-const BLUE = "var(--color-engine-gemini)";
-const blueTint = (pct: number) => `color-mix(in srgb, var(--color-engine-gemini) ${pct}%, transparent)`;
+const BLUE = "var(--color-signal-strong)";
+const blueTint = (pct: number) => `color-mix(in srgb, var(--color-signal) ${pct}%, transparent)`;
 const STEP_MS = 850;
 
 export function ReportLoader({ domain, name }: { domain: string; name: string }) {
@@ -48,7 +48,7 @@ export function ReportLoader({ domain, name }: { domain: string; name: string })
       <PendingDomain domain={domain} />
 
       <div className="mx-auto w-full max-w-xl">
-        <div className="rounded-[28px] border border-line bg-paper p-6 shadow-[0_40px_80px_-50px_rgba(29,29,31,0.45)] sm:p-9">
+        <div className="rounded-[28px] border border-line bg-paper p-6 shadow-[0_40px_80px_-50px_rgba(23,26,31,0.45)] sm:p-9">
           <div className="flex items-center gap-4">
             <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full border border-line bg-canvas text-[24px] font-bold text-text">{name[0]}</span>
             <div className="min-w-0">
@@ -124,7 +124,7 @@ function AlmostReady({ domain, name }: { domain: string; name: string }) {
 
   return (
     <motion.div className="fixed inset-0 z-50 grid place-items-center p-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.25 }}>
-      <div aria-hidden className="absolute inset-0 bg-[#111]/35 backdrop-blur-[2px]" />
+      <div aria-hidden className="absolute inset-0 bg-[#171A1F]/35 backdrop-blur-[2px]" />
       <motion.div
         role="dialog"
         aria-modal="true"

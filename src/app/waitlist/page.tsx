@@ -11,7 +11,7 @@ import { joinWaitlist } from "./actions";
 export const metadata = {
   title: "Join the waitlist",
   robots: { index: false, follow: true },
-  description: "MentionIndex is launching in India first. Join the waitlist and we will email you the moment AI search visibility tracking opens in your region.",
+  description: "Metrix is launching in India first. Join the waitlist and we will email you the moment AI search visibility tracking opens in your region.",
   alternates: { canonical: `${SITE_URL}/waitlist` },
 };
 
@@ -27,7 +27,7 @@ export default async function WaitlistPage(props: { searchParams: Promise<{ join
     ]),
   );
   return (
-    <div className="flex min-w-0 flex-1 flex-col bg-canvas">
+    <div className="mx-warm flex min-w-0 flex-1 flex-col">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }} />
       <LandingHeader />
       <Section full={false} className="pt-28">
@@ -37,12 +37,12 @@ export default async function WaitlistPage(props: { searchParams: Promise<{ join
             Coming soon to your area
           </h1>
           <p className="mt-3 text-[14.5px] leading-relaxed text-text-muted">
-            MentionIndex is launching in India first. Leave your email and we&apos;ll tell you the moment it opens in your region.
+            Metrix is launching in India first. Leave your email and we&apos;ll tell you the moment it opens in your region.
           </p>
 
           {joined && (
             <div className="mt-6">
-              <SuccessBanner message="You're on the list. We'll email you when MentionIndex is available." />
+              <SuccessBanner message="You're on the list. We'll email you when Metrix is available." />
             </div>
           )}
           {error && (

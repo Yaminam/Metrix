@@ -78,7 +78,7 @@ export function RankingView({
             <div className={`${panelClass} flex flex-wrap items-center justify-between gap-4 p-4 sm:p-6`}>
               <div className="min-w-0">
                 <Eyebrow>{brandName} ranks</Eyebrow>
-                <p className="mt-2 text-4xl leading-none font-bold tracking-tight text-text tabular-nums">
+                <p className="font-display mt-2 text-4xl leading-none font-bold tracking-tight text-text tabular-nums">
                   #{own.rank}
                   <span className="ml-2 text-base font-medium text-text-muted">of {rows.length} brands</span>
                 </p>

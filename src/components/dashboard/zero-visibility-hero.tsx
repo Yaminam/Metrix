@@ -40,7 +40,7 @@ export function ZeroVisibilityHero({
             <span className="h-1.5 w-1.5 rounded-full bg-amber" />
             Not mentioned yet
           </p>
-          <h2 className="mt-4 max-w-[22ch] text-[28px] leading-[1.1] font-bold tracking-[-0.03em] text-balance text-text sm:text-[34px]">
+          <h2 className="font-display mt-4 max-w-[22ch] text-[28px] leading-[1.1] font-bold tracking-[-0.03em] text-balance text-text sm:text-[34px]">
             AI doesn&apos;t name {brandName} yet.
           </h2>
           <p className="mt-2.5 max-w-[52ch] text-[14px] leading-relaxed text-text-muted">

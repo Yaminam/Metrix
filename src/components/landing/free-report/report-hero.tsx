@@ -19,8 +19,8 @@ import { EASE } from "../motion-primitives";
 const ENGINES: MarketedEngineId[] = ["chatgpt", "gemini", "claude", "perplexity", "grok"];
 const YOU = DEMO_BRAND.name;
 const ROTATE_MS = 6500;
-const BLUE = "var(--color-engine-gemini)";
-const youTint = (pct: number) => `color-mix(in srgb, var(--color-engine-gemini) ${pct}%, transparent)`;
+const BLUE = "var(--color-signal-strong)";
+const youTint = (pct: number) => `color-mix(in srgb, var(--color-signal) ${pct}%, transparent)`;
 
 type Answer = { brands: string[]; says: string };
 type Question = {
@@ -176,7 +176,7 @@ function AnswerBoard() {
 
   return (
     <div ref={boardRef} className="relative mx-auto mt-16 max-w-6xl px-5 sm:mt-20 sm:px-6 lg:px-8" onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}>
-      <div className="overflow-hidden rounded-[22px] border border-line bg-paper shadow-[0_30px_70px_-45px_rgba(29,29,31,0.45)]">
+      <div className="overflow-hidden rounded-[22px] border border-line bg-paper shadow-[0_30px_70px_-45px_rgba(23,26,31,0.45)]">
         {/* Questions */}
         <div className="flex items-center gap-3 border-b border-line px-4 py-3 sm:px-5">
           <span className="hidden shrink-0 font-mono text-[11px] text-text-faint uppercase sm:inline">Buyer asks</span>

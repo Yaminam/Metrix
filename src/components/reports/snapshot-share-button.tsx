@@ -13,7 +13,7 @@ export function SnapshotShareButton({ orgId, projectId, snapshotId }: { orgId: s
   const [pending, startTransition] = useTransition();
 
   return (
-    <div className="no-print mx-auto flex max-w-[820px] flex-wrap items-center gap-2 px-10 pt-4 text-sm print:hidden">
+    <div className="no-print mx-auto flex max-w-[900px] flex-wrap items-center gap-2 px-5 pt-5 text-sm print:hidden">
       {url ? (
         <>
           <input readOnly value={url} className="h-9 min-w-0 flex-1 rounded-lg border border-line bg-paper px-2.5 text-xs text-text" onFocus={(e) => e.currentTarget.select()} />
@@ -41,7 +41,7 @@ export function SnapshotShareButton({ orgId, projectId, snapshotId }: { orgId: s
               else setError(res.error);
             })
           }
-          className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-line bg-paper px-3 font-medium text-text disabled:opacity-60"
+          className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-signal px-3.5 font-semibold text-white shadow-[0_6px_16px_-10px_rgba(240,90,54,0.9)] transition-colors hover:bg-signal-strong disabled:opacity-60"
         >
           {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Link2 className="h-4 w-4" />}
           Share with client

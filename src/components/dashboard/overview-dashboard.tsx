@@ -125,7 +125,8 @@ function DeltaPill({ value, suffix = " pts", invert = false, size = "sm" }: { va
   const flat = Math.abs(value) < 0.05;
   const good = invert ? value < 0 : value > 0;
   const Icon = flat ? Minus : value > 0 ? ArrowUpRight : ArrowDownRight;
-  const tone = flat ? "bg-canvas text-text-muted" : good ? "bg-chart-positive/12 text-chart-positive" : "bg-chart-negative/12 text-chart-negative";
+  // Gains wear the brand orange (the identity sheet's "+12 pp" pill); losses are rose.
+  const tone = flat ? "bg-canvas text-text-muted" : good ? "bg-signal-wash text-signal-strong" : "bg-chart-negative/10 text-chart-negative";
   return (
     <span className={`inline-flex items-center gap-0.5 rounded-full font-semibold tabular-nums ${tone} ${size === "md" ? "px-2.5 py-1 text-[13px]" : "px-2 py-0.5 text-[11.5px]"}`}>
       <Icon className={size === "md" ? "h-3.5 w-3.5" : "h-3 w-3"} />
@@ -211,7 +212,7 @@ function KpiTile({
         </p>
         {extra}
       </div>
-      <p className="mt-3 flex items-baseline gap-1 text-[30px] leading-none font-bold tracking-tight text-text tabular-nums">
+      <p className="mt-3 flex items-baseline gap-1 font-display text-[32px] leading-none font-extrabold tracking-[-0.04em] text-text tabular-nums">
         {value}
         {unit && <span className="text-[15px] font-semibold text-text-muted">{unit}</span>}
       </p>
@@ -220,7 +221,7 @@ function KpiTile({
   );
   const cls = `${panel} group flex min-h-[148px] flex-col p-4 transition-[transform,box-shadow] duration-200 sm:p-5`;
   return href ? (
-    <Link href={href} className={`${cls} hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-28px_rgba(24,36,59,0.45)]`}>
+    <Link href={href} className={`${cls} hover:-translate-y-0.5 hover:border-signal/30 hover:shadow-[0_18px_40px_-28px_rgba(240,90,54,0.45)]`}>
       {body}
     </Link>
   ) : (
@@ -352,11 +353,11 @@ export function OverviewDashboard({
     <div className="space-y-5">
       {/* Brand header */}
       <header className="page-heading-panel relative overflow-hidden">
-        <LogoMark accent={false} className="pointer-events-none absolute -right-10 -bottom-20 hidden h-72 w-auto text-signal/[0.06] sm:block" />
+        <LogoMark className="pointer-events-none absolute -right-8 -bottom-24 hidden h-64 w-auto text-signal/[0.07] sm:block" />
         <div className="relative flex flex-wrap items-center justify-between gap-4 px-4 py-5 sm:px-7 sm:py-6">
           <div className="flex min-w-0 items-center gap-4">
             {domain ? (
-              <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl border border-line bg-paper shadow-[0_10px_24px_-16px_rgba(24,36,59,0.45)]">
+              <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl border border-line bg-paper shadow-[0_10px_24px_-16px_rgba(23,26,31,0.45)]">
                 {/* eslint-disable-next-line @next/next/no-img-element -- remote favicon, not worth next/image's overhead */}
                 <img
                   src={`https://www.google.com/s2/favicons?sz=128&domain=${domain}`}
@@ -373,7 +374,7 @@ export function OverviewDashboard({
               <EntityAvatar name={brandName} size="xl" />
             )}
             <div className="min-w-0">
-              <h1 className="truncate text-[26px] leading-tight font-bold tracking-tight text-text sm:text-[28px]">{brandName}</h1>
+              <h1 className="font-display truncate text-[26px] leading-tight font-extrabold tracking-[-0.035em] text-text sm:text-[30px]">{brandName}</h1>
               <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[12.5px] text-text-muted">
                 {domain && <span className="rounded-full border border-line bg-paper/70 px-2.5 py-0.5 text-text">{domain}</span>}
                 <span className="rounded-full border border-line bg-paper/70 px-2.5 py-0.5">{country}</span>
@@ -453,9 +454,9 @@ export function OverviewDashboard({
                     </span>
                     AI visibility
                   </p>
-                  <p className="mt-4 flex items-baseline gap-1 text-[64px] leading-none font-bold tracking-[-0.04em] text-text tabular-nums sm:text-[72px]">
+                  <p className="mt-4 flex items-baseline gap-1 font-display text-[68px] leading-none font-extrabold tracking-[-0.055em] text-text tabular-nums sm:text-[80px]">
                     {visibility !== null ? Math.round(visibility) : "–"}
-                    {visibility !== null && <span className="text-[28px] font-semibold tracking-tight text-text-muted">%</span>}
+                    {visibility !== null && <span className="font-display text-[28px] font-semibold tracking-tight text-text-muted">%</span>}
                   </p>
                   <p className="mt-2 max-w-[26ch] text-[13.5px] leading-snug text-text-muted">
                     of AI answers mention <span className="font-semibold text-text">{brandName}</span>
@@ -475,7 +476,7 @@ export function OverviewDashboard({
                     <span className="absolute inset-0 grid place-items-center text-center">
                       <span>
                         <span className="block text-[11px] font-medium text-text-faint">Rank</span>
-                        <span className="block text-xl font-bold text-text tabular-nums">{rank !== null ? `#${rank}` : "–"}</span>
+                        <span className="block font-display text-2xl font-extrabold tracking-[-0.03em] text-text tabular-nums">{rank !== null ? `#${rank}` : "–"}</span>
                       </span>
                     </span>
                   </div>
@@ -535,7 +536,7 @@ export function OverviewDashboard({
                   <span className="font-semibold text-text tabular-nums">{extras.top3Rate !== null ? `${extras.top3Rate}%` : "–"}</span>
                 </div>
                 <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-canvas">
-                  <div className="h-full rounded-full bg-[linear-gradient(90deg,var(--color-signal),var(--color-engine-chatgpt))] transition-[width] duration-700" style={{ width: `${extras.top3Rate ?? 0}%` }} />
+                  <div className="h-full rounded-full bg-signal transition-[width] duration-700" style={{ width: `${extras.top3Rate ?? 0}%` }} />
                 </div>
               </KpiTile>
 
@@ -604,11 +605,11 @@ export function OverviewDashboard({
                     const Icon = tone === "up" ? ArrowUpRight : tone === "down" ? ArrowDownRight : Minus;
                     const cls =
                       tone === "up"
-                        ? "border-chart-positive/25 bg-chart-positive/8 text-text"
+                        ? "border-signal/25 bg-signal-wash/70 text-text"
                         : tone === "down"
                           ? "border-chart-negative/25 bg-chart-negative/8 text-text"
                           : "border-line bg-canvas text-text";
-                    const iconCls = tone === "up" ? "text-chart-positive" : tone === "down" ? "text-chart-negative" : "text-text-faint";
+                    const iconCls = tone === "up" ? "text-signal-strong" : tone === "down" ? "text-chart-negative" : "text-text-faint";
                     return (
                       <li key={line} className={`inline-flex max-w-full items-start gap-1.5 rounded-xl border px-3 py-1.5 text-[13px] leading-snug ${cls}`}>
                         <Icon className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${iconCls}`} />
@@ -885,7 +886,7 @@ export function OverviewDashboard({
               </div>
               <Link
                 href={`${base}/prompts/new`}
-                className="inline-flex h-9 items-center rounded-xl bg-signal px-4 text-[13px] font-medium text-white transition-opacity hover:opacity-90 dark:text-canvas"
+                className="inline-flex h-9 items-center rounded-xl bg-signal px-4 text-[13px] font-semibold text-white shadow-[0_6px_16px_-8px_rgba(240,90,54,0.8)] transition-colors hover:bg-signal-strong"
               >
                 Add prompt
               </Link>

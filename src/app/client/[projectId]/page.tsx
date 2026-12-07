@@ -52,12 +52,12 @@ export default async function ClientBrandPage(props: { params: Promise<{ project
       backLabel="All reports"
     >
       {(snapshots ?? []).length > 0 && (
-        <section className="rounded-2xl border border-line bg-paper p-5">
-          <p className="text-[13px] font-semibold tracking-wide text-text-muted uppercase">Monthly reports</p>
-          <ul className="mt-2 flex flex-wrap gap-2">
+        <section className="break-inside-avoid">
+          <p className="flex items-center gap-2.5 font-display text-[17px] font-bold tracking-[-0.02em] text-text before:size-2 before:shrink-0 before:bg-signal before:content-['']">Monthly reports</p>
+          <ul className="mt-4 flex flex-wrap gap-2">
             {(snapshots ?? []).map((s) => (
               <li key={s.id as string}>
-                <Link href={`/client/${brand.projectId}/snapshots/${s.id}`} className="inline-flex rounded-lg border border-line px-3 py-1.5 text-sm text-text hover:bg-canvas">
+                <Link href={`/client/${brand.projectId}/snapshots/${s.id}`} className="inline-flex rounded-full border border-line bg-paper px-3.5 py-1.5 text-sm font-medium text-text transition-colors hover:border-signal/40 hover:bg-signal-wash hover:text-signal-strong">
                   {(s.data as { period?: { label?: string } })?.period?.label ?? (s.period_start as string)}
                 </Link>
               </li>
@@ -66,15 +66,15 @@ export default async function ClientBrandPage(props: { params: Promise<{ project
         </section>
       )}
       {(actions ?? []).length > 0 && (
-        <section className="rounded-2xl border border-line bg-paper p-5">
-          <p className="text-[13px] font-semibold tracking-wide text-text-muted uppercase">Work shipped and its measured effect</p>
-          <ul className="mt-2 divide-y divide-line">
+        <section className="break-inside-avoid">
+          <p className="flex items-center gap-2.5 font-display text-[17px] font-bold tracking-[-0.02em] text-text before:size-2 before:shrink-0 before:bg-signal before:content-['']">Work shipped and its measured effect</p>
+          <ul className="mt-3 divide-y divide-line border-y border-line">
             {(actions ?? []).map((a) => {
               const d = actionDelta(((ms ?? []).filter((m) => m.action_id === a.id) as unknown) as MeasurementLike[]);
               return (
-                <li key={a.id as string} className="flex flex-wrap justify-between gap-3 py-2 text-sm">
+                <li key={a.id as string} className="flex flex-wrap justify-between gap-3 py-2.5 text-sm">
                   <span className="text-text">{a.title as string}</span>
-                  <span className="text-text-muted">{d ? `${d.before}% → ${d.after}% after ${d.afterDays} days (${d.delta > 0 ? "+" : ""}${d.delta} pts)` : "Measuring"}</span>
+                  <span className="tabular-nums text-text-muted">{d ? `${d.before}% → ${d.after}% after ${d.afterDays} days (${d.delta > 0 ? "+" : ""}${d.delta} pts)` : "Measuring"}</span>
                 </li>
               );
             })}

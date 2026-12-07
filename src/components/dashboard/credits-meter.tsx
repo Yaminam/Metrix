@@ -33,7 +33,11 @@ export function CreditsMeter({ orgId }: { orgId: string }) {
   }, [orgId]);
 
   if (!data) return null;
+  return <CreditsMeterCard orgId={orgId} data={data} />;
+}
 
+/** The gauge itself, without loading. Also used by the design previews. */
+export function CreditsMeterCard({ orgId, data }: { orgId: string; data: CreditsMeterData }) {
   const left = Math.max(0, data.balance);
   const pct = data.allowance > 0 ? Math.min(100, Math.round((left / data.allowance) * 100)) : 0;
   const low = data.allowance > 0 && pct <= 15;

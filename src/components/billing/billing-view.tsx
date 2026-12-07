@@ -55,7 +55,7 @@ function Trend({ value, lowerIsBetter = false }: { value: number | null; lowerIs
   if (value === null) return null;
   const positive = lowerIsBetter ? value <= 0 : value >= 0;
   const Icon = value >= 0 ? ArrowUpRight : ArrowDownRight;
-  return <span className={`inline-flex items-center gap-0.5 rounded-md px-1.5 py-0.5 text-[11px] font-medium tabular-nums ${positive ? "bg-chart-positive/10 text-chart-positive" : "bg-amber-wash text-amber"}`}><Icon className="h-3 w-3" />{Math.abs(value)}%</span>;
+  return <span className={`inline-flex items-center gap-0.5 rounded-md px-1.5 py-0.5 text-[11px] font-medium tabular-nums ${positive ? "bg-signal-wash text-signal-strong" : "bg-amber-wash text-amber"}`}><Icon className="h-3 w-3" />{Math.abs(value)}%</span>;
 }
 
 export function BillingView({ accountId, scopeLabel, billedTo, currentPlan, trialDaysLeft, subscription: sub, cycle, credits, usage, plans, canPay, payments, history, addons, subscriptionLive, checkoutReturn }: BillingViewProps) {
@@ -78,7 +78,7 @@ export function BillingView({ accountId, scopeLabel, billedTo, currentPlan, tria
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-text-muted"><CreditCard className="h-3.5 w-3.5" />Account billing</p>
-          <h1 className="mt-2 text-[32px] font-semibold leading-tight tracking-[-0.045em] text-text sm:text-[38px]">Plans & billing</h1>
+          <h1 className="font-display mt-2 text-[32px] font-semibold leading-tight tracking-[-0.045em] text-text sm:text-[38px]">Plans & billing</h1>
           <p className="mt-2 text-[14px] text-text-muted">One plan and one credit balance for all your workspaces.</p>
         </div>
         <div className="flex gap-2">
@@ -97,7 +97,7 @@ export function BillingView({ accountId, scopeLabel, billedTo, currentPlan, tria
 
       <section aria-label="Current plan and credit balance" className="grid gap-4 lg:grid-cols-[1fr_1.15fr]">
         <div className="relative flex min-w-0 flex-col overflow-hidden rounded-[24px] border border-line bg-paper/80 p-6 text-text shadow-[0_12px_36px_-24px_rgba(0,0,0,0.45)] sm:p-7">
-          <div aria-hidden="true" className="pointer-events-none absolute -top-32 -right-28 h-96 w-96 rounded-full border border-brand/10 bg-[radial-gradient(ellipse_at_center,rgba(114,180,140,0.12),transparent_68%)]" />
+          <div aria-hidden="true" className="pointer-events-none absolute -top-32 -right-28 h-96 w-96 rounded-full border border-brand/10 bg-[radial-gradient(ellipse_at_center,rgba(240,90,54,0.12),transparent_68%)]" />
           <div aria-hidden="true" className="pointer-events-none absolute -top-20 -right-16 h-72 w-72 rounded-full border border-brand/10" />
           <div className="relative flex items-center justify-between gap-3">
             <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-text-muted">Your current plan</span>
@@ -105,7 +105,7 @@ export function BillingView({ accountId, scopeLabel, billedTo, currentPlan, tria
           </div>
           <div className="relative mt-6 flex items-center gap-3.5">
             <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl border border-line bg-brand-wash"><Sparkles className="h-5 w-5 text-chart-positive" /></span>
-            <div className="min-w-0"><h2 className="text-[29px] font-semibold tracking-tight capitalize">{isTrial ? "Free trial" : currentPlan}</h2><p className="mt-0.5 truncate text-[12px] text-text-muted">{scopeLabel}</p></div>
+            <div className="min-w-0"><h2 className="font-display text-[29px] font-semibold tracking-tight capitalize">{isTrial ? "Free trial" : currentPlan}</h2><p className="mt-0.5 truncate text-[12px] text-text-muted">{scopeLabel}</p></div>
           </div>
           <p className="relative mt-4 max-w-sm text-[13px] leading-6 text-text-muted">{isTrial ? "Get a feel for where your brand stands. When you’re ready, expand your coverage." : "A clearer view of your brand, across the AI answers that matter."}</p>
           <div className="relative mt-6 flex items-center gap-2">
@@ -124,7 +124,7 @@ export function BillingView({ accountId, scopeLabel, billedTo, currentPlan, tria
         <div className={`${panel} flex min-w-0 flex-col p-6 sm:p-7`}>
           <div className="flex flex-wrap items-center justify-between gap-2"><h2 className="flex items-center gap-2 text-[14px] font-semibold text-text"><Coins className="h-4 w-4 text-text-muted" />Credit balance</h2><span className="rounded-full bg-canvas px-2.5 py-1 text-[11px] text-text-muted">{isTrial ? "Trial allowance" : "This billing month"} · shared</span></div>
           <div className="mt-5 flex items-center justify-between gap-3">
-            <div><p className="text-[46px] font-semibold leading-none tracking-[-0.055em] text-text tabular-nums sm:text-[54px]">{Math.floor(Math.max(0, credits.remaining)).toLocaleString("en-US")}</p><p className="mt-2 text-[12px] text-text-muted">of {formatCredits(credits.allowance)} credits remaining</p></div>
+            <div><p className="font-display text-[46px] font-semibold leading-none tracking-[-0.055em] text-text tabular-nums sm:text-[54px]">{Math.floor(Math.max(0, credits.remaining)).toLocaleString("en-US")}</p><p className="mt-2 text-[12px] text-text-muted">of {formatCredits(credits.allowance)} credits remaining</p></div>
             <div className="relative h-[100px] w-[100px] shrink-0 sm:h-[116px] sm:w-[116px]" role="img" aria-label={`${remainingPercent}% of credits remaining`}>
               <svg aria-hidden="true" viewBox="0 0 120 120" className="h-full w-full -rotate-90"><circle cx="60" cy="60" r="51" fill="none" stroke="var(--color-line)" strokeWidth="7" /><circle cx="60" cy="60" r="51" fill="none" stroke={lowCredits ? "var(--color-amber)" : "var(--color-chart-positive)"} strokeWidth="7" strokeLinecap="round" strokeDasharray="320.44" strokeDashoffset={320.44 * usedPercent / 100} /></svg>
               <div className="absolute inset-0 flex flex-col items-center justify-center"><span className="text-[23px] font-semibold tracking-tight text-text tabular-nums">{remainingPercent}%</span><span className="text-[10px] text-text-muted">remaining</span></div>
@@ -148,7 +148,7 @@ export function BillingView({ accountId, scopeLabel, billedTo, currentPlan, tria
             { label: "Tracked brands", icon: Layers, value: usage.brands, limit: usage.brandLimit, caption: "1 brand per workspace" },
             { label: "Active prompts", icon: MessageSquare, value: usage.prompts, limit: usage.promptLimit, caption: "Questions you’re tracking" },
             { label: "AI checks run", icon: Zap, value: usage.checks, limit: null, caption: "Answers checked this month", delta: usage.checksDelta },
-          ].map((item) => <div key={item.label} className={`${panel} p-5`}><div className="flex items-center justify-between gap-2"><span className="flex items-center gap-2 text-[12px] text-text-muted"><item.icon className="h-3.5 w-3.5" />{item.label}</span><Trend value={item.delta ?? null} /></div><p className="mt-4 text-[29px] font-semibold leading-none tracking-tight text-text tabular-nums">{typeof item.value === "number" ? item.value.toLocaleString("en-US") : item.value}{item.limit !== null && <span className="ml-1 text-[14px] font-normal text-text-muted">/ {item.limit}</span>}</p><Meter value={Number(item.value)} limit={item.limit} label={`${item.label} usage`} /><p className="mt-3 text-[11px] text-text-muted">{item.caption}</p></div>)}
+          ].map((item) => <div key={item.label} className={`${panel} p-5`}><div className="flex items-center justify-between gap-2"><span className="flex items-center gap-2 text-[12px] text-text-muted"><item.icon className="h-3.5 w-3.5" />{item.label}</span><Trend value={item.delta ?? null} /></div><p className="font-display mt-4 text-[29px] font-semibold leading-none tracking-tight text-text tabular-nums">{typeof item.value === "number" ? item.value.toLocaleString("en-US") : item.value}{item.limit !== null && <span className="ml-1 text-[14px] font-normal text-text-muted">/ {item.limit}</span>}</p><Meter value={Number(item.value)} limit={item.limit} label={`${item.label} usage`} /><p className="mt-3 text-[11px] text-text-muted">{item.caption}</p></div>)}
         </div>
         {usage.checksDelta !== null && <p className="mt-2 text-right text-[10px] text-text-muted">Trends compare the same point last month.</p>}
       </section>

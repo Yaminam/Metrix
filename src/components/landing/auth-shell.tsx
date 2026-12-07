@@ -6,13 +6,14 @@ import { ChevronLeft } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { AuthLogoWall } from "./auth-logo-wall";
 import { EASE } from "./motion-primitives";
+import "./marketing.css";
 import { LogoMark, Wordmark } from "@/components/brand/logo";
 
 function BrandMark() {
   return (
     <span className="flex items-center gap-2.5">
-      <LogoMark className="h-3.5 w-auto shrink-0 text-text" />
-      <Wordmark className="font-[family-name:var(--font-display)] text-[17px] text-text" />
+      <LogoMark className="h-4 w-auto shrink-0 text-text" />
+      <Wordmark className="text-[20px] text-text" />
     </span>
   );
 }
@@ -22,35 +23,27 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
     <div className="app-atmosphere grid min-h-screen w-full text-text lg:grid-cols-2">
       {/* `isolate` + `[contain:paint]` keep the looping artwork on its own
           layer so it never affects the form side. */}
-      <aside className="relative isolate m-4 mr-0 hidden overflow-hidden rounded-[28px] border border-paper/70 bg-paper/35 p-10 dark:border-line [contain:paint] lg:flex lg:flex-col">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_55%_45%_at_50%_45%,var(--color-signal-wash),transparent)]"
-        />
+      <aside className="mx-ink relative isolate m-4 mr-0 hidden overflow-hidden rounded-[28px] p-10 [contain:paint] lg:flex lg:flex-col">
+        {/* Engine tiles drift behind the copy, dimmed so the panel stays Ink. */}
         <motion.div
           initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
+          animate={{ opacity: 0.22 }}
           transition={{ duration: 1.2, ease: EASE, delay: 0.1 }}
           className="absolute inset-0 -z-10"
         >
           <AuthLogoWall />
         </motion.div>
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-32 bg-gradient-to-b from-canvas to-transparent"
-        />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-80 bg-gradient-to-t from-canvas via-canvas/90 to-transparent"
-        />
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,#171A1F_0%,rgba(23,26,31,0.35)_35%,rgba(23,26,31,0.6)_60%,#171A1F_88%)]" />
+        {/* The identity sheet's Orange geometry, cropped by the panel edge. */}
+        <svg aria-hidden viewBox="0 0 400 400" className="pointer-events-none absolute -right-10 -bottom-10 -z-10 h-[46%] w-auto">
+          <path fill="#F05A36" d="M400 40V400H150Z" />
+          <path fill="#F05A36" d="M210 400H400V250Z" opacity="0.9" />
+        </svg>
 
-        <motion.div
-          initial={{ opacity: 0, y: -8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: EASE }}
-        >
-          <Link href="/" className="inline-flex">
-            <BrandMark />
+        <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: EASE }}>
+          <Link href="/" className="inline-flex items-center gap-2.5 text-white">
+            <LogoMark className="h-5 w-auto shrink-0 text-[#F05A36]" />
+            <Wordmark className="text-[22px] text-white" />
           </Link>
         </motion.div>
 
@@ -60,14 +53,14 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: EASE, delay: 0.2 }}
-          className="max-w-md"
+          className="max-w-lg"
         >
-          <blockquote className="font-[family-name:var(--font-display)] text-2xl leading-snug font-medium tracking-tight text-text xl:text-[28px]">
-            &ldquo;See exactly how AI answers talk about your brand, and what to fix so you show up more
-            often.&rdquo;
-          </blockquote>
-          <figcaption className="mt-3 font-mono text-xs text-text-muted">
-            ~ Tracking ChatGPT, Gemini, Claude, Perplexity &amp; Grok
+          <p className="mx-display text-[48px] text-white xl:text-[60px]">
+            Your next customer is{" "}
+            <span className="inline-block bg-[#F05A36] px-2 pb-1 leading-[1.02] box-decoration-clone">asking AI.</span>
+          </p>
+          <figcaption className="mt-6 max-w-sm text-[15px] leading-relaxed text-white/65">
+            See how ChatGPT, Gemini, Claude, Perplexity and Grok talk about your brand, and what to fix so you show up more often.
           </figcaption>
         </motion.figure>
       </aside>
@@ -99,7 +92,7 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease: EASE, delay: 0.05 }}
-            className="surface-panel w-full max-w-[440px] p-7 sm:p-9"
+            className="mx-card mx-card-lift w-full max-w-[440px] !rounded-[26px] p-7 sm:p-9"
           >
             {children}
           </motion.div>

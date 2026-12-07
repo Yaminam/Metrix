@@ -7,6 +7,12 @@ function pct(v: number | null): string {
   return v === null ? "-" : `${v}%`;
 }
 
+const SENTIMENT = [
+  { key: "positivePct", label: "Positive", color: "var(--color-chart-positive)" },
+  { key: "neutralPct", label: "Neutral", color: "var(--color-chart-neutral)" },
+  { key: "negativePct", label: "Negative", color: "var(--color-chart-negative)" },
+] as const;
+
 export function DashboardReportView({
   data,
   brandNames,
@@ -44,19 +50,23 @@ export function DashboardReportView({
       </ReportSection>
 
       <ReportSection title="Response sentiment" subtitle="Across every response where the brand was mentioned">
-        <div className="flex overflow-hidden rounded-lg border border-line">
-          {(["positivePct", "neutralPct", "negativePct"] as const).map((key) => {
-            const label = key === "positivePct" ? "Positive" : key === "neutralPct" ? "Neutral" : "Negative";
-            const color = key === "positivePct" ? "var(--color-chart-positive)" : key === "neutralPct" ? "var(--color-chart-neutral)" : "var(--color-chart-negative)";
-            return (
-              <div key={key} className="flex-1 border-r border-line p-3 text-center last:border-r-0">
-                <p className="font-mono text-lg font-semibold" style={{ color }}>
-                  {pct(data.sentiment[key])}
+        <div className="rounded-[14px] border border-line p-4">
+          <div aria-hidden className="flex h-2.5 gap-0.5 overflow-hidden rounded-full bg-canvas">
+            {SENTIMENT.map(({ key, color }) => (
+              <span key={key} className="h-full first:rounded-l-full last:rounded-r-full" style={{ width: `${data.sentiment[key] ?? 0}%`, backgroundColor: color }} />
+            ))}
+          </div>
+          <div className="mt-4 grid grid-cols-3 gap-3">
+            {SENTIMENT.map(({ key, label, color }) => (
+              <div key={key}>
+                <p className="flex items-center gap-1.5 text-[11.5px] font-medium text-text-faint">
+                  <span aria-hidden className="size-2 rounded-full" style={{ backgroundColor: color }} />
+                  {label}
                 </p>
-                <p className="mt-0.5 text-[11px] text-text-faint">{label}</p>
+                <p className="mt-1 font-display text-[22px] font-extrabold leading-none tracking-[-0.03em] tabular-nums text-text">{pct(data.sentiment[key])}</p>
               </div>
-            );
-          })}
+            ))}
+          </div>
         </div>
       </ReportSection>
 
@@ -75,7 +85,7 @@ export function DashboardReportView({
               { key: "label", label: "Platform" },
               { key: "sample", label: "Checks", align: "right" },
               { key: "mentions", label: "Mentions", align: "right" },
-              { key: "visibility", label: "Visibility", align: "right" },
+              { key: "visibility", label: "Visibility", align: "right", bar: true },
               { key: "avgPosition", label: "Avg. position", align: "right" },
               { key: "sentiment", label: "Sentiment", align: "right" },
             ]}
@@ -98,7 +108,7 @@ export function DashboardReportView({
           <ReportTable
             columns={[
               { key: "name", label: "Brand" },
-              { key: "pct", label: "Share", align: "right" },
+              { key: "pct", label: "Share", align: "right", bar: true },
             ]}
             rows={data.shareOfVoice.map((s) => ({ name: s.name, pct: `${s.pct}%` }))}
           />
@@ -128,15 +138,15 @@ export function DashboardReportView({
         breakBefore
       >
         {data.improvementPlan ? (
-          <div className="break-inside-avoid rounded-lg border border-line bg-canvas p-4">
-            <p className="text-sm text-text">{data.improvementPlan.summary}</p>
-            <ol className="mt-3 space-y-2">
+          <div className="break-inside-avoid overflow-hidden rounded-[14px] border border-line">
+            <p className="border-b border-line bg-canvas/70 px-4 py-3.5 text-[14.5px] leading-relaxed text-text">{data.improvementPlan.summary}</p>
+            <ol className="divide-y divide-line">
               {data.improvementPlan.actions.map((action, i) => (
-                <li key={i} className="flex items-start gap-2 text-sm text-text">
-                  <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-signal-wash font-mono text-[10px] font-semibold text-signal-strong">
-                    {i + 1}
+                <li key={i} className="flex items-start gap-3.5 px-4 py-3.5 text-sm leading-relaxed text-text">
+                  <span className="grid h-7 w-8 shrink-0 place-items-center rounded-lg bg-signal-wash font-display text-[12px] font-extrabold text-signal-strong">
+                    {String(i + 1).padStart(2, "0")}
                   </span>
-                  {action}
+                  <span className="pt-0.5">{action}</span>
                 </li>
               ))}
             </ol>
@@ -150,11 +160,11 @@ export function DashboardReportView({
         {data.opportunities.length > 0 ? (
           <div className="space-y-3">
             {data.opportunities.map((o, i) => (
-              <div key={i} className="break-inside-avoid rounded-lg border border-line p-4">
+              <div key={i} className="break-inside-avoid rounded-[14px] border border-line p-4">
                 <div className="flex flex-wrap items-start justify-between gap-3">
-                  <p className="text-sm font-medium text-text">{o.promptText}</p>
+                  <p className="font-display text-[15px] font-bold tracking-[-0.01em] text-text">“{o.promptText}”</p>
                   {o.gap !== null && (
-                    <span className="shrink-0 font-mono text-xs font-semibold text-red">−{o.gap}% gap</span>
+                    <span className="shrink-0 rounded-full bg-red-wash px-2.5 py-1 text-xs font-semibold tabular-nums text-red">−{o.gap}% gap</span>
                   )}
                 </div>
                 <div className="mt-2 flex flex-wrap gap-4 text-xs text-text-muted">
@@ -170,16 +180,12 @@ export function DashboardReportView({
                 </div>
                 {o.analysis ? (
                   <div className="mt-3 space-y-2 border-t border-line pt-3 text-sm">
-                    <div className="flex items-start gap-2 text-text-muted">
-                      <span className="mt-0.5 shrink-0 font-mono text-[10px] font-medium uppercase tracking-widest text-text-faint">
-                        Why
-                      </span>
+                    <div className="flex items-start gap-3 px-2.5 text-text-muted">
+                      <span className="mt-0.5 w-7 shrink-0 text-[10.5px] font-bold uppercase tracking-[0.12em] text-text-faint">Why</span>
                       <span>{o.analysis.likelyReason}</span>
                     </div>
-                    <div className="flex items-start gap-2 rounded-lg bg-canvas p-2.5 text-text-muted">
-                      <span className="mt-0.5 shrink-0 font-mono text-[10px] font-medium uppercase tracking-widest text-text-faint">
-                        Do
-                      </span>
+                    <div className="flex items-start gap-3 rounded-[10px] bg-signal-wash p-2.5 text-text">
+                      <span className="mt-0.5 w-7 shrink-0 text-[10.5px] font-bold uppercase tracking-[0.12em] text-signal-strong">Do</span>
                       <span>{o.analysis.recommendedAction}</span>
                     </div>
                   </div>
@@ -200,7 +206,7 @@ export function DashboardReportView({
             columns={[
               { key: "text", label: "Prompt" },
               { key: "hits", label: "Mentions", align: "right" },
-              { key: "visibility", label: "Visibility", align: "right" },
+              { key: "visibility", label: "Visibility", align: "right", bar: true },
             ]}
             rows={data.promptMetrics.map((p) => ({
               text: p.text,
@@ -225,7 +231,7 @@ export function DashboardReportView({
           <div className="space-y-8">
             {data.promptDetails.map((p) => (
               <div key={p.id} className="break-before-page space-y-4 border-t border-line pt-6 first:border-t-0 first:pt-0">
-                <h4 className="text-sm font-semibold text-text">&quot;{p.text}&quot;</h4>
+                <h4 className="font-serif text-[21px] leading-snug text-text">“{p.text}”</h4>
                 <PromptReportView metrics={p.metrics} brandNames={brandNames} competitorNames={competitorNames} />
               </div>
             ))}

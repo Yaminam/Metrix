@@ -19,8 +19,8 @@ import { EASE } from "../motion-primitives";
 type Tab = "all" | MarketedEngineId;
 const TABS: Tab[] = ["all", ...MARKETED_ENGINES];
 const AUTOPLAY_MS = 4200;
-const BLUE = "var(--color-engine-gemini)";
-const blueTint = (pct: number) => `color-mix(in srgb, var(--color-engine-gemini) ${pct}%, transparent)`;
+const BLUE = "var(--color-signal-strong)";
+const blueTint = (pct: number) => `color-mix(in srgb, var(--color-signal) ${pct}%, transparent)`;
 
 const YOU = DEMO_BRAND.name;
 type Brand = { name: string; you?: boolean; base: { vis: number; pos: number } };

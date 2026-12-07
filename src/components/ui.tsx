@@ -3,7 +3,7 @@ import { PlanLimitWatcher } from "@/components/upgrade-prompt";
 export function ErrorBanner({ message }: { message: string }) {
   return (
     <>
-      <p role="alert" className="rounded-lg bg-red-wash px-3.5 py-2.5 text-sm text-red">{message}</p>
+      <p role="alert" className="rounded-xl border border-red/15 bg-red-wash px-3.5 py-2.5 text-sm text-red">{message}</p>
       {/* A plan-limit error also opens the "Upgrade your account" popup. */}
       <PlanLimitWatcher message={message} />
     </>
@@ -12,7 +12,7 @@ export function ErrorBanner({ message }: { message: string }) {
 
 export function SuccessBanner({ message }: { message: string }) {
   return (
-    <p className="rounded-lg bg-signal-wash px-3.5 py-2.5 text-sm text-signal-strong">
+    <p className="rounded-xl border border-chart-positive/20 bg-chart-positive/8 px-3.5 py-2.5 text-sm text-chart-positive">
       {message}
     </p>
   );
@@ -28,8 +28,13 @@ export function EmptyState({
   children?: React.ReactNode;
 }) {
   return (
-    <div className="rounded-xl border border-dashed border-line px-6 py-10 text-center">
-      <p className="text-sm font-medium text-text">{title}</p>
+    <div className="rounded-2xl border border-dashed border-line bg-canvas/40 px-6 py-10 text-center">
+      <span aria-hidden className="mx-auto mb-3 grid h-9 w-9 place-items-center rounded-xl border border-line bg-paper shadow-[var(--surface-shadow)]">
+        <svg viewBox="0 0 169 136" className="h-3.5 w-auto text-signal" fill="currentColor">
+          <path d="M0 47 48 0H110V47H70L0 117ZM169 20V88L122 136H56V88H101Z" />
+        </svg>
+      </span>
+      <p className="font-display text-[15px] font-bold tracking-[-0.01em] text-text">{title}</p>
       <p className="mx-auto mt-1 max-w-sm text-sm text-text-muted">{description}</p>
       {children && <div className="mt-4">{children}</div>}
     </div>
@@ -64,7 +69,7 @@ export function DeltaBadge({ value, invert = false }: { value: number; invert?: 
   return (
     <span
       className={`inline-flex items-center gap-0.5 font-mono text-xs font-semibold ${
-        isGood ? "text-chart-positive" : "text-chart-negative"
+        isGood ? "text-signal-strong" : "text-chart-negative"
       }`}
     >
       {isUp ? "↑" : "↓"} {Math.abs(value)}%
@@ -102,7 +107,7 @@ export function StatCard({
         </div>
         {delta !== undefined && <DeltaBadge value={delta} invert={invertDelta} />}
       </div>
-      <p className="mt-3 text-3xl font-semibold tracking-tight text-text">{value}</p>
+      <p className="mt-3 font-display text-3xl font-bold tracking-[-0.03em] text-text tabular-nums">{value}</p>
       {deltaCaption && <p className="mt-0.5 text-xs text-text-faint">{deltaCaption}</p>}
       {children && <div className="mt-3">{children}</div>}
     </Card>

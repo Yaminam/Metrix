@@ -83,7 +83,7 @@ export const PRODUCT_PAGES: Record<string, MarketingPageContent> = {
     eyebrow: "AI Visibility Tracking",
     headline: "AI visibility tracking that runs when you click Run, not a guess",
     subhead:
-      "MentionIndex runs your prompt set against ChatGPT, Gemini, Claude, Perplexity and Grok, then turns every response into one visibility score per engine. So you always know how often your brand actually gets recommended, not just whether it did once.",
+      "Metrix runs your prompt set against ChatGPT, Gemini, Claude, Perplexity and Grok, then turns every response into one visibility score per engine. So you always know how often your brand actually gets recommended, not just whether it did once.",
     primaryCta: "Start tracking free",
     secondaryCta: "See pricing",
     microCopy: "Free 7-day trial. No card required.",
@@ -468,7 +468,7 @@ const PLATFORM_COPY: Record<MarketedEngineId, PlatformCopy> = {
     name: "ChatGPT",
     headline: "Check your brand visibility in ChatGPT whenever you need it",
     subhead:
-      "MentionIndex runs your target prompts through ChatGPT, measures how often your brand comes up in its recommendations, and compares you to the competitors you track, so you know whether you are winning or losing this discovery channel.",
+      "Metrix runs your target prompts through ChatGPT, measures how often your brand comes up in its recommendations, and compares you to the competitors you track, so you know whether you are winning or losing this discovery channel.",
     microCopy: "Free trial includes ChatGPT tracking. No credit card.",
     api: "OpenAI's official Chat Completions API",
     cheapModel: displayModelName("chatgpt", "cheap"),
@@ -493,7 +493,7 @@ const PLATFORM_COPY: Record<MarketedEngineId, PlatformCopy> = {
     name: "Gemini",
     headline: "Track your visibility in Google Gemini answers, engine by engine",
     subhead:
-      "MentionIndex sends your target prompts to Gemini through Google's own API, checks whether your brand gets mentioned and where, and compares that against the same prompts run on ChatGPT, Claude, Perplexity, and Grok.",
+      "Metrix sends your target prompts to Gemini through Google's own API, checks whether your brand gets mentioned and where, and compares that against the same prompts run on ChatGPT, Claude, Perplexity, and Grok.",
     microCopy: "Paid plans include Gemini tracking. Free trial runs on ChatGPT.",
     api: "Google's official Generative Language API",
     cheapModel: displayModelName("gemini", "cheap"),
@@ -517,7 +517,7 @@ const PLATFORM_COPY: Record<MarketedEngineId, PlatformCopy> = {
     name: "Claude",
     headline: "See how often Claude mentions your brand in its recommendations",
     subhead:
-      "MentionIndex runs your prompts through Claude's own API, checks whether your brand is mentioned, where, and in what tone, and tracks it against the same prompts run on ChatGPT, Gemini, Perplexity, and Grok.",
+      "Metrix runs your prompts through Claude's own API, checks whether your brand is mentioned, where, and in what tone, and tracks it against the same prompts run on ChatGPT, Gemini, Perplexity, and Grok.",
     microCopy: "Claude tracking included on paid plans. Start with a free ChatGPT trial.",
     api: "Anthropic's official Messages API",
     cheapModel: displayModelName("claude", "cheap"),
@@ -541,7 +541,7 @@ const PLATFORM_COPY: Record<MarketedEngineId, PlatformCopy> = {
     name: "Perplexity",
     headline: "Track brand mentions and citation sources in Perplexity answers",
     subhead:
-      "MentionIndex runs your prompts through Perplexity's own API, records whether your brand is mentioned, and keeps every source URL Perplexity actually cites, so you can see exactly which pages are earning you visibility.",
+      "Metrix runs your prompts through Perplexity's own API, records whether your brand is mentioned, and keeps every source URL Perplexity actually cites, so you can see exactly which pages are earning you visibility.",
     microCopy: "Perplexity tracking included on paid plans. Start with a free ChatGPT trial.",
     api: "Perplexity's official Agent API",
     cheapModel: displayModelName("perplexity", "cheap"),
@@ -565,7 +565,7 @@ const PLATFORM_COPY: Record<MarketedEngineId, PlatformCopy> = {
     name: "Grok",
     headline: "Track how often Grok mentions your brand on X",
     subhead:
-      "MentionIndex runs your prompts through Grok's own API, checks whether your brand comes up in its answers, and tracks that alongside the same prompts run on ChatGPT, Gemini, Claude, and Perplexity.",
+      "Metrix runs your prompts through Grok's own API, checks whether your brand comes up in its answers, and tracks that alongside the same prompts run on ChatGPT, Gemini, Claude, and Perplexity.",
     microCopy: "Grok tracking included on paid plans. Start with a free ChatGPT trial.",
     api: "xAI's official Chat Completions API",
     cheapModel: displayModelName("grok", "cheap"),

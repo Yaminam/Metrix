@@ -47,7 +47,7 @@ export function PromptReportView({
         {metrics.trend.length > 0 ? (
           <PrintLineChart
             dates={metrics.trend.map((t) => t.date)}
-            series={[{ id: "visibility", label: "Visibility", color: "var(--color-signal-strong)", values: metrics.trend.map((t) => t.value), emphasize: true }]}
+            series={[{ id: "visibility", label: "Visibility", color: "var(--color-signal)", values: metrics.trend.map((t) => t.value), emphasize: true }]}
             height={180}
           />
         ) : (
@@ -61,7 +61,7 @@ export function PromptReportView({
             columns={[
               { key: "label", label: "Platform" },
               { key: "sample", label: "Checks", align: "right" },
-              { key: "visibility", label: "Visibility", align: "right" },
+              { key: "visibility", label: "Visibility", align: "right", bar: true },
             ]}
             rows={metrics.perEngine.map((e) => ({ label: e.label, sample: e.sampleSize, visibility: `${e.visibility}%` }))}
           />
@@ -70,7 +70,7 @@ export function PromptReportView({
         )}
       </ReportSection>
 
-      <div className="grid grid-cols-2 gap-6">
+      <div className="grid gap-8 sm:grid-cols-2 print:grid-cols-2">
         <ReportSection title="Competitors on this prompt">
           {metrics.competitors.length > 0 ? (
             <ReportTable
@@ -110,17 +110,23 @@ export function PromptReportView({
             {sampleRuns.map((run) => {
               const meta = run.engineId in ENGINE_META ? ENGINE_META[run.engineId as EngineId] : null;
               return (
-                <div key={run.id} className="break-inside-avoid rounded-lg border border-line p-4">
-                  <div className="flex items-center justify-between gap-3 text-xs text-text-faint">
-                    <span className="flex items-center gap-1.5">
-                      <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: meta?.colorVar }} />
+                <div key={run.id} className="break-inside-avoid overflow-hidden rounded-[14px] border border-line">
+                  <div className="flex items-center justify-between gap-3 border-b border-line bg-canvas/70 px-4 py-2.5 text-xs text-text-muted">
+                    <span className="flex items-center gap-2 font-medium">
+                      <span className="size-2 rounded-full" style={{ backgroundColor: meta?.colorVar }} />
                       {meta?.label ?? run.engineId} · {new Date(run.runAt).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
                     </span>
-                    <span className={run.mentioned ? "font-medium text-signal-strong" : "text-text-faint"}>
+                    <span
+                      className={
+                        run.mentioned
+                          ? "rounded-full bg-signal-wash px-2 py-0.5 font-semibold text-signal-strong"
+                          : "rounded-full bg-paper px-2 py-0.5 text-text-faint ring-1 ring-line"
+                      }
+                    >
                       {run.mentioned ? `Mentioned${run.position ? ` · #${run.position}` : ""}` : "Not mentioned"}
                     </span>
                   </div>
-                  <div className="mt-3">
+                  <div className="p-4">
                     <FormattedResponse text={run.rawText} brandNames={brandNames} competitorNames={competitorNames} />
                   </div>
                 </div>

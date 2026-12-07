@@ -26,6 +26,6 @@ export function methodologyNotes(niche: { name: string; market: string }, answer
     "A brand's score is the share of those answers that name it, counted once per answer wherever it appears. Our team reviews every name the assistants mention: products that aren't brands in this industry are left out, and other names for the same brand are merged.",
     "The questions never name a brand. Change is in score points against the previous month, shown only when both months used the same questions.",
     `Answers vary a little from run to run, so a change under ${STEADY_BELOW_POINTS} point shows as steady.`,
-    "Nobody can pay for a better rank, and being a MentionIndex customer doesn't affect it. Plans unlock more detail and tools to improve, never a position.",
+    "Nobody can pay for a better rank, and being a Metrix customer doesn't affect it. Plans unlock more detail and tools to improve, never a position.",
   ];
 }

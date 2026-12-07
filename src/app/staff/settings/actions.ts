@@ -99,7 +99,7 @@ const TESTS: Record<string, () => Promise<TestResult>> = {
     if (!process.env.NEXT_PUBLIC_SENTRY_DSN) return { ok: false, message: "NEXT_PUBLIC_SENTRY_DSN is not set." };
     if (process.env.NODE_ENV !== "production") return { ok: false, message: "Sentry only reports from production builds." };
     const t = Date.now();
-    Sentry.captureMessage("Admin connectivity test from MentionIndex (safe to ignore)", "info");
+    Sentry.captureMessage("Admin connectivity test from Metrix (safe to ignore)", "info");
     const flushed = await Sentry.flush(5000);
     return flushed ? { ok: true, message: "Test event delivered. It appears in Sentry Issues shortly.", ms: Date.now() - t } : { ok: false, message: "Sentry did not confirm delivery in time.", ms: Date.now() - t };
   },

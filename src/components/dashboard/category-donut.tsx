@@ -40,7 +40,7 @@ export function CategoryDonut({
         </svg>
         <div className="absolute inset-0 grid place-items-center">
           <div className="text-center">
-            <p className="text-2xl leading-none font-bold tracking-tight text-text tabular-nums">{total}</p>
+            <p className="font-display text-2xl leading-none font-bold tracking-tight text-text tabular-nums">{total}</p>
             <p className="mt-1 text-[11px] text-text-muted">prompt{total === 1 ? "" : "s"}</p>
           </div>
         </div>

@@ -1,0 +1,200 @@
+/* Metrix marketing surfaces (public pages and auth). Plain CSS, imported once from landing-ui.tsx.
+   The landing page's material: warm off-white paper, Ink bands, hairline cards, one Orange accent. */
+
+:root {
+  --mx-warm: #f7f6f2;
+  --mx-sand: #f1e8df;
+  --mx-hair: #e6e2da;
+  --mx-card-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 1px 2px rgba(23, 26, 31, 0.04), 0 18px 40px -30px rgba(23, 26, 31, 0.35);
+  --mx-lift-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 2px 4px rgba(23, 26, 31, 0.04), 0 30px 60px -32px rgba(23, 26, 31, 0.38);
+}
+
+.dark {
+  --mx-warm: #121418;
+  --mx-sand: #1b1917;
+  --mx-hair: rgba(255, 255, 255, 0.09);
+  --mx-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 18px 40px -30px rgba(0, 0, 0, 0.8);
+  --mx-lift-shadow: 0 2px 4px rgba(0, 0, 0, 0.35), 0 30px 60px -32px rgba(0, 0, 0, 0.85);
+}
+
+.mx-warm {
+  background-color: var(--mx-warm);
+}
+.mx-sand {
+  background-color: var(--mx-sand);
+}
+.mx-hairline {
+  border-color: var(--mx-hair);
+}
+
+/* Hairline card: white paper, warm hairline, soft long shadow. */
+.mx-card {
+  border: 1px solid var(--mx-hair);
+  border-radius: 20px;
+  background-color: var(--color-paper);
+  box-shadow: var(--mx-card-shadow);
+}
+.mx-card-lift {
+  box-shadow: var(--mx-lift-shadow);
+}
+
+/* Headline type: Manrope, heavy and tight, as on the identity sheet. */
+.mx-display {
+  font-family: var(--font-manrope), var(--font-inter), system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+.mx-title {
+  font-family: var(--font-manrope), var(--font-inter), system-ui, sans-serif;
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+/* Editorial serif for quoted buyer questions. */
+.mx-quote {
+  font-family: var(--font-baskervville), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* Orange highlighter on a brand name inside an answer. */
+.mx-mark {
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--color-signal) 16%, transparent);
+  padding: 0 0.12em;
+  color: inherit;
+  font-weight: 700;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Faint grain over Ink bands so they read as printed, not flat. */
+.mx-ink {
+  position: relative;
+  isolation: isolate;
+  background-color: #171a1f;
+  color: #ffffff;
+}
+.mx-ink::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Long-form copy: legal documents, about, blog posts. */
+.mx-prose {
+  color: var(--color-text-muted);
+  font-size: 15.5px;
+  line-height: 1.75;
+}
+.mx-prose h2 {
+  margin-top: 2.6rem;
+  color: var(--color-text);
+  font-family: var(--font-manrope), var(--font-inter), system-ui, sans-serif;
+  font-size: 21px;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+.mx-prose h3 {
+  margin-top: 1.8rem;
+  color: var(--color-text);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+.mx-prose > :first-child,
+.mx-prose section:first-child > h2:first-child {
+  margin-top: 0;
+}
+.mx-prose p {
+  margin-top: 0.75rem;
+}
+.mx-prose ul {
+  margin-top: 0.75rem;
+  padding-left: 1.2rem;
+  list-style: none;
+}
+.mx-prose ul > li {
+  position: relative;
+  margin-top: 0.45rem;
+}
+.mx-prose ul > li::before {
+  content: "";
+  position: absolute;
+  left: -1.05rem;
+  top: 0.72em;
+  width: 7px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--color-signal);
+}
+.mx-prose a {
+  color: var(--color-text);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--color-signal) 55%, transparent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 160ms ease;
+}
+.mx-prose a:hover {
+  text-decoration-color: var(--color-signal);
+}
+.mx-prose strong {
+  color: var(--color-text);
+  font-weight: 650;
+}
+
+/* Disclosure rows with a plus that turns into a minus (the landing FAQ). */
+.mx-plus {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: var(--color-signal-strong);
+}
+.mx-plus::before,
+.mx-plus::after {
+  content: "";
+  position: absolute;
+  inset: 6px 0 auto;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+}
+.mx-plus::after {
+  transform: rotate(90deg);
+}
+[data-open="true"] .mx-plus::after,
+details[open] > summary .mx-plus::after {
+  transform: rotate(0);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mx-plus::after {
+    transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+}
+
+/* Hairline grid that fades out, for Ink and hero backdrops. */
+.mx-grid-fade {
+  background-image:
+    linear-gradient(to right, var(--mx-grid-line, rgba(23, 26, 31, 0.06)) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--mx-grid-line, rgba(23, 26, 31, 0.06)) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000, transparent 75%);
+}
+.dark .mx-grid-fade,
+.mx-ink .mx-grid-fade {
+  --mx-grid-line: rgba(255, 255, 255, 0.05);
+}

@@ -26,7 +26,7 @@ export default async function StaffSetupPage(props: { searchParams: Promise<{ to
     return (
       <AuthShell>
         <NoAnalytics />
-        <h1 className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-text">Link not valid</h1>
+        <h1 className="mx-title text-[32px] text-text">Link not valid</h1>
         <p className="mt-2 text-[15px] text-text-muted">
           This setup link has expired or was already used. Ask a super admin for a new one.
         </p>
@@ -38,7 +38,7 @@ export default async function StaffSetupPage(props: { searchParams: Promise<{ to
   return (
     <AuthShell>
       <NoAnalytics />
-      <h1 className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-text">Choose your password</h1>
+      <h1 className="mx-title text-[32px] text-text">Choose your password</h1>
       <p className="mt-2 text-[15px] text-text-muted">
         You&apos;ll sign in to the control panel as <span className="font-medium text-text">{account.login_id}</span>.
       </p>

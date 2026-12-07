@@ -3,7 +3,7 @@ import { ArrowDownRight, ArrowRight, ArrowUpRight, CheckCircle2, Circle, Clock, 
 import { INDEX_AIS, ANSWERS_PER_MONTH, QUESTIONS_PER_NICHE, STEADY_BELOW_POINTS, type IndexRow, type NicheView } from "@/lib/brand-index/model";
 import { INDEX_UPGRADE_MESSAGE, type IndexAccess } from "@/lib/brand-index/access";
 
-const CARD = "rounded-[20px] border border-line bg-paper shadow-[0_14px_34px_-26px_rgba(29,29,31,0.45)]";
+const CARD = "rounded-[20px] border border-line bg-paper shadow-[0_14px_34px_-26px_rgba(23,26,31,0.45)]";
 const BLUR = "pointer-events-none select-none blur-[5px]";
 
 function Change({ value }: { value: number | null }) {
@@ -28,7 +28,7 @@ function Change({ value }: { value: number | null }) {
 function Bar({ value, mine }: { value: number; mine?: boolean }) {
   return (
     <div className="h-2 w-full overflow-hidden rounded-full bg-canvas">
-      <div className={`h-full rounded-full ${mine ? "bg-text" : "bg-text/35"}`} style={{ width: `${Math.max(2, value)}%` }} />
+      <div className={`h-full rounded-full ${mine ? "bg-signal" : "bg-text/30"}`} style={{ width: `${Math.max(2, value)}%` }} />
     </div>
   );
 }
@@ -126,7 +126,7 @@ function Pending({ brandName, niche }: { brandName: string; niche: PendingNiche 
           <Trophy className="h-3.5 w-3.5" />
           Brand Index
         </p>
-        <h1 className="mt-3 text-[26px] leading-tight font-bold tracking-tight text-balance text-text sm:text-[30px]">Your industry isn&apos;t matched yet</h1>
+        <h1 className="font-display mt-3 text-[26px] leading-tight font-bold tracking-tight text-balance text-text sm:text-[30px]">Your industry isn&apos;t matched yet</h1>
         <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-text-muted">
           The Brand Index ranks every brand AI assistants recommend in an industry. Our team will match {brandName} to its industry; there&apos;s nothing you
           need to do.
@@ -147,7 +147,7 @@ function Pending({ brandName, niche }: { brandName: string; niche: PendingNiche 
         <Trophy className="h-3.5 w-3.5" />
         Brand Index
       </p>
-      <h1 className="mt-3 text-[26px] leading-tight font-bold tracking-tight text-balance text-text sm:text-[30px]">Your industry is being added</h1>
+      <h1 className="font-display mt-3 text-[26px] leading-tight font-bold tracking-tight text-balance text-text sm:text-[30px]">Your industry is being added</h1>
       <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-text-muted">
         {niche.name} · {niche.market} has no published ranking yet. It appears here as soon as our team publishes the first month.
       </p>
@@ -197,11 +197,11 @@ function RankingTable({ rows, me, locked, orgId }: { rows: IndexRow[]; me: strin
             {rows.map((r, i) => {
               const mine = r.brand === me;
               return (
-                <tr key={r.brand} className={mine ? "bg-[rgba(198,255,61,0.18)]" : ""}>
+                <tr key={r.brand} className={mine ? "bg-[rgba(240,90,54,0.18)]" : ""}>
                   <td className="px-5 py-2.5 font-semibold text-text tabular-nums">{i + 1}</td>
                   <td className="px-3 py-2.5 font-medium text-text">
                     {r.brand}
-                    {mine && <span className="ml-2 rounded-full bg-text px-2 py-0.5 text-[10.5px] font-semibold text-paper">You</span>}
+                    {mine && <span className="ml-2 rounded-full bg-signal px-2 py-0.5 text-[10.5px] font-semibold text-white">You</span>}
                   </td>
                   <td className="px-3 py-2.5">
                     <Bar value={r.score} mine={mine} />
@@ -269,14 +269,14 @@ export function BrandIndexView({
     <div className="space-y-6">
       {/* Hero */}
       <header className={`${CARD} relative overflow-hidden`}>
-        <div aria-hidden className="pointer-events-none absolute -top-28 -right-20 h-80 w-80 rounded-full bg-[radial-gradient(closest-side,rgba(198,255,61,0.32),transparent)] blur-2xl" />
+        <div aria-hidden className="pointer-events-none absolute -top-28 -right-20 h-80 w-80 rounded-full bg-[radial-gradient(closest-side,rgba(240,90,54,0.32),transparent)] blur-2xl" />
         <div className="relative grid gap-6 px-5 py-6 sm:px-7 sm:py-7 lg:grid-cols-[1fr_auto] lg:items-center">
           <div className="min-w-0">
             <p className="inline-flex items-center gap-2 rounded-full border border-line bg-paper/80 px-3 py-1 text-[11px] font-semibold tracking-[0.14em] text-text-muted uppercase">
               <Trophy className="h-3.5 w-3.5" />
               Brand Index · {niche.name} · {niche.market}
             </p>
-            <h1 className="mt-3 text-[26px] leading-tight font-bold tracking-tight text-balance text-text sm:text-[32px]">
+            <h1 className="font-display mt-3 text-[26px] leading-tight font-bold tracking-tight text-balance text-text sm:text-[32px]">
               {locked
                 ? `${brandName} is ranked among ${rows.length} brands`
                 : me
@@ -299,7 +299,7 @@ export function BrandIndexView({
           </div>
           <div className="flex min-w-[220px] flex-col gap-1 rounded-2xl border border-line bg-paper/80 px-5 py-4">
             <span className="text-[11px] font-semibold tracking-[0.12em] text-text-muted uppercase">Your score</span>
-            <span className={`text-[40px] leading-none font-bold tracking-tight text-text tabular-nums ${locked ? BLUR : ""}`}>{me ? `${me.score}%` : "0%"}</span>
+            <span className={`font-display text-[40px] leading-none font-bold tracking-tight text-text tabular-nums ${locked ? BLUR : ""}`}>{me ? `${me.score}%` : "0%"}</span>
             <span className="text-[12.5px] text-text-muted">of answers recommend you</span>
             {!locked && me && (
               <span className="mt-1 inline-flex items-center gap-1.5 text-[12.5px] text-text-muted">

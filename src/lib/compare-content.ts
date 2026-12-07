@@ -1,7 +1,7 @@
 // Comparison and alternative pages.
 //
 // Rules for this file:
-// - Every claim about MentionIndex is a fact the product does today (see commercials.ts).
+// - Every claim about Metrix is a fact the product does today (see commercials.ts).
 // - Competitors are described only as a category. No competitor prices, feature gaps or
 //   numbers appear here, because they change and we cannot verify them. Each page tells the
 //   reader what to check on the competitor's own site instead.
@@ -15,7 +15,7 @@ export type CompareRow = {
   criterion: string;
   /** Why it changes the decision. */
   why: string;
-  /** What MentionIndex does today. */
+  /** What Metrix does today. */
   vos: string;
 };
 
@@ -49,7 +49,7 @@ const PLAN_FACTS = PAID_PLAN_ORDER.map((id) => {
   return `${p.name}: ${p.brands} brand per workspace, Competitor Strength ${p.competitorStrength}, ${p.prompts} prompts, ${p.credits.toLocaleString("en-US")} credits a month`;
 });
 
-/** Facts about MentionIndex reused across pages, so they stay consistent. */
+/** Facts about Metrix reused across pages, so they stay consistent. */
 const VOS = {
   engines: "ChatGPT, Gemini, Claude, Perplexity and Grok, all five on every paid plan",
   runs: "Manual runs only. Nothing calls an AI provider until you click Run",
@@ -113,7 +113,7 @@ export const COMPARE_ENTRIES: CompareEntry[] = [
     kicker: "Compare",
     description:
       "Looking for a Peec AI alternative in India? See what to check when choosing an AI visibility tool: engines, pricing, run control and data protection.",
-    answer: `MentionIndex is an AI search visibility tool for Indian brands and agencies. It tracks ${VOS.engines}. Runs are manual, so you decide when credits are spent. Plans start at ${usd(PLAN_DEFS.starter.usdMonthly)} a month. Peec AI is another product in the same category, so the fair way to compare is on the criteria below, using each vendor's current pricing page.`,
+    answer: `Metrix is an AI search visibility tool for Indian brands and agencies. It tracks ${VOS.engines}. Runs are manual, so you decide when credits are spent. Plans start at ${usd(PLAN_DEFS.starter.usdMonthly)} a month. Peec AI is another product in the same category, so the fair way to compare is on the criteria below, using each vendor's current pricing page.`,
     rows: COMMON_ROWS,
     sections: [
       {
@@ -129,7 +129,7 @@ export const COMPARE_ENTRIES: CompareEntry[] = [
         ],
       },
       {
-        heading: "What MentionIndex includes",
+        heading: "What Metrix includes",
         paragraphs: [
           `The paid plans are ${PLAN_FACTS.join("; ")}. Priority prompts, add-on credits and extra prompt packs are available on top. Every plan includes all five engines.`,
           `To try it first, the free trial gives you ${VOS.trial.charAt(0).toLowerCase()}${VOS.trial.slice(1)}. No card is required.`,
@@ -144,19 +144,19 @@ export const COMPARE_ENTRIES: CompareEntry[] = [
     ],
     faq: [
       {
-        q: "Is MentionIndex a Peec AI alternative?",
-        a: "Yes. Both are AI search visibility tools. MentionIndex has simple USD pricing, GST shown on invoices and manual runs. Compare on the criteria above using each vendor's current pricing page.",
+        q: "Is Metrix a Peec AI alternative?",
+        a: "Yes. Both are AI search visibility tools. Metrix has simple USD pricing, GST shown on invoices and manual runs. Compare on the criteria above using each vendor's current pricing page.",
       },
       {
-        q: "How much does MentionIndex cost in India?",
+        q: "How much does Metrix cost in India?",
         a: `${PRICING_LINE}. Any GST or VAT is calculated at checkout. Annual billing is 10 months for 12. There is also a ${TRIAL_DEF.days}-day free trial.`,
       },
       {
-        q: "Which AI engines does MentionIndex track?",
+        q: "Which AI engines does Metrix track?",
         a: "ChatGPT, Gemini, Claude, Perplexity and Grok. All five are included on every paid plan. The free trial covers ChatGPT only.",
       },
       {
-        q: "Does MentionIndex run checks automatically?",
+        q: "Does Metrix run checks automatically?",
         a: "No. Checks run only when you click Run, so credits are spent only when you choose.",
       },
     ],
@@ -167,8 +167,8 @@ export const COMPARE_ENTRIES: CompareEntry[] = [
     title: "How to choose an AI visibility tool in India",
     kicker: "Guide",
     description:
-      "How to choose an AI visibility tool in India: the three types of tool, the criteria that matter and where MentionIndex fits, with pricing and a checklist.",
-    answer: `The best AI visibility tool for an Indian team is the one that covers the assistants your buyers use, has clear pricing with GST on the invoice, shows the real answer behind every score and lets you control spend. Tools fall into three groups: dedicated AI visibility trackers, SEO suites that add AI modules, and do-it-yourself scripts. MentionIndex is in the first group and starts at ${usd(PLAN_DEFS.starter.usdMonthly)} a month.`,
+      "How to choose an AI visibility tool in India: the three types of tool, the criteria that matter and where Metrix fits, with pricing and a checklist.",
+    answer: `The best AI visibility tool for an Indian team is the one that covers the assistants your buyers use, has clear pricing with GST on the invoice, shows the real answer behind every score and lets you control spend. Tools fall into three groups: dedicated AI visibility trackers, SEO suites that add AI modules, and do-it-yourself scripts. Metrix is in the first group and starts at ${usd(PLAN_DEFS.starter.usdMonthly)} a month.`,
     rows: COMMON_ROWS,
     sections: [
       {
@@ -177,7 +177,7 @@ export const COMPARE_ENTRIES: CompareEntry[] = [
           "Most options fall into one of three groups. None is always best. The right one depends on how many brands you track and how much you want to build yourself.",
         ],
         bullets: [
-          "Dedicated AI visibility trackers measure mentions, position, sentiment and sources across assistants. MentionIndex and Peec AI are in this group.",
+          "Dedicated AI visibility trackers measure mentions, position, sentiment and sources across assistants. Metrix and Peec AI are in this group.",
           "SEO suites that add AI modules suit teams already paying for the suite and wanting a light view of AI answers alongside rankings.",
           "Do-it-yourself scripts call provider APIs directly. They are flexible but you own the prompt sets, the parsing, the storage and the reporting.",
         ],
@@ -189,9 +189,9 @@ export const COMPARE_ENTRIES: CompareEntry[] = [
         ],
       },
       {
-        heading: "Where MentionIndex fits",
+        heading: "Where Metrix fits",
         paragraphs: [
-          `MentionIndex suits Indian brands and agencies that want all five major assistants tracked and predictable spend. ${PLAN_FACTS.join("; ")}.`,
+          `Metrix suits Indian brands and agencies that want all five major assistants tracked and predictable spend. ${PLAN_FACTS.join("; ")}.`,
           "It is not the right pick if you need a tool you cannot run manually or one bundled inside an existing SEO suite. Competitor details change, so check each vendor's own site.",
         ],
       },
@@ -199,7 +199,7 @@ export const COMPARE_ENTRIES: CompareEntry[] = [
     faq: [
       {
         q: "What is the best AI visibility tool in India?",
-        a: "It depends on your needs. Check engine coverage, pricing, evidence behind each score and control over spend. MentionIndex covers five engines on every paid plan.",
+        a: "It depends on your needs. Check engine coverage, pricing, evidence behind each score and control over spend. Metrix covers five engines on every paid plan.",
       },
       {
         q: "What does an AI visibility tool measure?",
@@ -210,7 +210,7 @@ export const COMPARE_ENTRIES: CompareEntry[] = [
         a: "An SEO suite is enough for a light view. A dedicated tool is better when you need per-engine scores, stored answers and source analysis.",
       },
       {
-        q: "Is there a free way to try MentionIndex?",
+        q: "Is there a free way to try Metrix?",
         a: `Yes. The free trial lasts ${TRIAL_DEF.days} days and includes ${TRIAL_DEF.engineName}, ${TRIAL_DEF.prompts} prompts and ${TRIAL_DEF.credits} credits. No card is required.`,
       },
     ],
@@ -221,8 +221,8 @@ export const COMPARE_ENTRIES: CompareEntry[] = [
     title: "A Profound alternative for growing teams and agencies",
     kicker: "Compare",
     description:
-      "Comparing Profound with other AI visibility tools? Use this checklist on engines, pricing, run control and evidence, and see where MentionIndex fits for teams in India.",
-    answer: `MentionIndex is an AI search visibility tool for brands and agencies that want ChatGPT, Gemini, Claude, Perplexity and Grok tracked from ${usd(PLAN_DEFS.starter.usdMonthly)} a month, with manual runs and stored answers behind every number. Profound is another product in this category. Compare the two on the criteria below, and confirm Profound's current details on its own site.`,
+      "Comparing Profound with other AI visibility tools? Use this checklist on engines, pricing, run control and evidence, and see where Metrix fits for teams in India.",
+    answer: `Metrix is an AI search visibility tool for brands and agencies that want ChatGPT, Gemini, Claude, Perplexity and Grok tracked from ${usd(PLAN_DEFS.starter.usdMonthly)} a month, with manual runs and stored answers behind every number. Profound is another product in this category. Compare the two on the criteria below, and confirm Profound's current details on its own site.`,
     rows: COMMON_ROWS,
     sections: [
       {
@@ -238,7 +238,7 @@ export const COMPARE_ENTRIES: CompareEntry[] = [
         ],
       },
       {
-        heading: "What MentionIndex offers",
+        heading: "What Metrix offers",
         paragraphs: [
           `${PLAN_FACTS.join("; ")}. All plans include all five engines. Runs are manual and use credits, so spend stays predictable.`,
           `You can start with the free trial: ${VOS.trial.charAt(0).toLowerCase()}${VOS.trial.slice(1)}.`,
@@ -253,19 +253,19 @@ export const COMPARE_ENTRIES: CompareEntry[] = [
     ],
     faq: [
       {
-        q: "Is MentionIndex an alternative to Profound?",
-        a: "Yes, both measure how AI assistants mention a brand. MentionIndex has USD pricing, GST shown on invoices, manual runs and all five engines on every paid plan.",
+        q: "Is Metrix an alternative to Profound?",
+        a: "Yes, both measure how AI assistants mention a brand. Metrix has USD pricing, GST shown on invoices, manual runs and all five engines on every paid plan.",
       },
       {
-        q: "What does MentionIndex cost compared with enterprise tools?",
+        q: "What does Metrix cost compared with enterprise tools?",
         a: `${PRICING_LINE}. Any GST or VAT is calculated at checkout. Check any other vendor's current pricing page for a like-for-like comparison.`,
       },
       {
-        q: "Can I export my data from MentionIndex?",
+        q: "Can I export my data from Metrix?",
         a: "Yes. Data can be exported from the dashboard, and every check keeps its full prompt and answer.",
       },
       {
-        q: "Does MentionIndex work for agencies?",
+        q: "Does Metrix work for agencies?",
         a: `Yes. Each workspace tracks one brand, and Competitor Strength adds workspaces: ${PLAN_DEFS.pro.competitorStrength} on Pro and ${PLAN_DEFS.advanced.competitorStrength} on Advanced. Agency covers up to 25 brands.`,
       },
     ],
@@ -276,8 +276,8 @@ export const COMPARE_ENTRIES: CompareEntry[] = [
     title: "An Otterly.AI alternative for teams in India",
     kicker: "Compare",
     description:
-      "Comparing Otterly.AI with other AI search monitoring tools? Use this checklist on engines, pricing, run control and evidence, and see where MentionIndex fits.",
-    answer: `MentionIndex is an AI search visibility tool that tracks ${VOS.engines}, with manual runs and prices starting at ${usd(PLAN_DEFS.starter.usdMonthly)} a month. Otterly.AI is another product that monitors brand mentions in AI search. The fair way to choose is to compare both on the criteria below, using each vendor's current pricing and feature pages.`,
+      "Comparing Otterly.AI with other AI search monitoring tools? Use this checklist on engines, pricing, run control and evidence, and see where Metrix fits.",
+    answer: `Metrix is an AI search visibility tool that tracks ${VOS.engines}, with manual runs and prices starting at ${usd(PLAN_DEFS.starter.usdMonthly)} a month. Otterly.AI is another product that monitors brand mentions in AI search. The fair way to choose is to compare both on the criteria below, using each vendor's current pricing and feature pages.`,
     rows: COMMON_ROWS,
     sections: [
       {
@@ -293,7 +293,7 @@ export const COMPARE_ENTRIES: CompareEntry[] = [
         ],
       },
       {
-        heading: "What MentionIndex offers",
+        heading: "What Metrix offers",
         paragraphs: [
           `${PLAN_FACTS.join("; ")}. Every paid plan includes all five engines, and runs use credits that you spend by clicking Run.`,
           `The free trial gives you ${VOS.trial.charAt(0).toLowerCase()}${VOS.trial.slice(1)}. No card is required.`,
@@ -308,15 +308,15 @@ export const COMPARE_ENTRIES: CompareEntry[] = [
     ],
     faq: [
       {
-        q: "Is MentionIndex an alternative to Otterly.AI?",
-        a: "Yes, both are tools for monitoring how AI assistants mention a brand. MentionIndex has USD pricing, GST shown on invoices, manual runs and all five engines on every paid plan.",
+        q: "Is Metrix an alternative to Otterly.AI?",
+        a: "Yes, both are tools for monitoring how AI assistants mention a brand. Metrix has USD pricing, GST shown on invoices, manual runs and all five engines on every paid plan.",
       },
       {
-        q: "What does MentionIndex cost in India?",
+        q: "What does Metrix cost in India?",
         a: `${PRICING_LINE}. Any GST or VAT is calculated at checkout. Annual billing is 10 months for 12. A ${TRIAL_DEF.days}-day free trial is available.`,
       },
       {
-        q: "Which engines does MentionIndex cover?",
+        q: "Which engines does Metrix cover?",
         a: "ChatGPT, Gemini, Claude, Perplexity and Grok, all five on every paid plan. The free trial covers ChatGPT only.",
       },
       {
@@ -332,7 +332,7 @@ export const COMPARE_ENTRIES: CompareEntry[] = [
     kicker: "Guide",
     description:
       "Classic SEO suites track page rankings on search results. AI visibility tools track brand mentions inside AI answers. Here is when you need each, or both.",
-    answer: `A classic SEO tool measures where your pages rank on a search results page. An AI visibility tool measures whether assistants such as ChatGPT, Gemini, Claude, Perplexity and Grok name your brand inside a generated answer, where you rank among the brands named and which sources they cite. They answer different questions, so many teams use both. MentionIndex is an AI visibility tool starting at ${usd(PLAN_DEFS.starter.usdMonthly)} a month.`,
+    answer: `A classic SEO tool measures where your pages rank on a search results page. An AI visibility tool measures whether assistants such as ChatGPT, Gemini, Claude, Perplexity and Grok name your brand inside a generated answer, where you rank among the brands named and which sources they cite. They answer different questions, so many teams use both. Metrix is an AI visibility tool starting at ${usd(PLAN_DEFS.starter.usdMonthly)} a month.`,
     rows: [
       {
         criterion: "What is being measured",
@@ -387,7 +387,7 @@ export const COMPARE_ENTRIES: CompareEntry[] = [
         heading: "How the two work together",
         paragraphs: [
           "Assistants that use web search draw on pages that are indexed and well described, so good SEO groundwork helps. Tracking AI answers then tells you whether that work shows up in what assistants say. Neither tool guarantees the other's results.",
-          `MentionIndex covers the AI side. ${PLAN_FACTS.join("; ")}.`,
+          `Metrix covers the AI side. ${PLAN_FACTS.join("; ")}.`,
         ],
       },
     ],
@@ -401,7 +401,7 @@ export const COMPARE_ENTRIES: CompareEntry[] = [
         a: "Yes. Assistants that use web search often draw on pages that search engines index, so SEO groundwork still supports visibility. The two work together.",
       },
       {
-        q: "What does MentionIndex cost?",
+        q: "What does Metrix cost?",
         a: `${PRICING_LINE}, with a ${TRIAL_DEF.days}-day free trial.`,
       },
       {
@@ -411,13 +411,13 @@ export const COMPARE_ENTRIES: CompareEntry[] = [
     ],
   },
   {
-    slug: "mentionindex-pricing-india",
-    label: "MentionIndex pricing in India",
-    title: "MentionIndex pricing in India: plans, credits and GST",
+    slug: "metrix-pricing-india",
+    label: "Metrix pricing in India",
+    title: "Metrix pricing in India: plans, credits and GST",
     kicker: "Pricing",
     description:
-      "MentionIndex plans in USD: what each plan includes, how credits work, what a run costs, how GST is handled, and how the free trial and annual billing work.",
-    answer: `MentionIndex has three paid plans priced in USD: ${PRICING_LINE}, plus an Agency plan priced per deal. Every paid plan includes all five AI engines and a monthly credit allowance. Credits are spent only when you click Run, so nothing is charged against your allowance until you choose. Annual billing is 10 months for 12, and a ${TRIAL_DEF.days}-day free trial needs no card.`,
+      "Metrix plans in USD: what each plan includes, how credits work, what a run costs, how GST is handled, and how the free trial and annual billing work.",
+    answer: `Metrix has three paid plans priced in USD: ${PRICING_LINE}, plus an Agency plan priced per deal. Every paid plan includes all five AI engines and a monthly credit allowance. Credits are spent only when you click Run, so nothing is charged against your allowance until you choose. Annual billing is 10 months for 12, and a ${TRIAL_DEF.days}-day free trial needs no card.`,
     rows: PAID_PLAN_ORDER.map((id) => {
       const p = PLAN_DEFS[id];
       return {
@@ -457,7 +457,7 @@ export const COMPARE_ENTRIES: CompareEntry[] = [
     ],
     faq: [
       {
-        q: "How much does MentionIndex cost in India?",
+        q: "How much does Metrix cost in India?",
         a: `${PRICING_LINE}, billed in USD. Annual billing is 10 months for 12.`,
       },
       {

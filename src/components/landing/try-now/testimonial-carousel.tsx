@@ -225,7 +225,7 @@ export function TestimonialCarousel() {
             <p className="relative text-[11px] font-semibold tracking-[0.16em] text-white/45 uppercase">Result</p>
             <AnimatePresence mode="wait">
               <motion.div key={s.company} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.35, ease: EASE }} className="relative">
-                <span className="inline-block h-1.5 w-8 rounded-full bg-[#C6FF3D]" />
+                <span className="inline-block h-1.5 w-8 rounded-full bg-[#F05A36]" />
                 <p className="mt-4 text-[16.5px] leading-relaxed text-white/90">&ldquo;{s.result}&rdquo;</p>
               </motion.div>
             </AnimatePresence>

@@ -258,7 +258,7 @@ export function CommandPalette({
                 <kbd className="rounded border border-line bg-paper px-1">↵</kbd>
                 open
               </span>
-              <span className="ml-auto">MentionIndex</span>
+              <span className="ml-auto">Metrix</span>
             </div>
           </div>
         </div>,

@@ -76,7 +76,7 @@ export function ReportEngineStrip() {
             return (
               <li
                 key={id}
-                className={`group relative overflow-hidden rounded-2xl border bg-paper p-4 transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-24px_rgba(29,29,31,0.5)] ${
+                className={`group relative overflow-hidden rounded-2xl border bg-paper p-4 transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-24px_rgba(23,26,31,0.5)] ${
                   free ? "border-[color-mix(in_srgb,var(--color-engine-gemini)_35%,transparent)]" : "border-line hover:border-text/20"
                 }`}
               >

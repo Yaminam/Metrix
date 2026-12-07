@@ -37,8 +37,8 @@ function userClient() {
   return { auth: { getUser: async () => ({ data: { user: state.user } }) }, from: table };
 }
 
-vi.mock("@/lib/supabase/server", () => ({ createClient: async () => userClient() }));
-vi.mock("@/lib/supabase/service", () => ({
+vi.mock("@/server/supabase/server", () => ({ createClient: async () => userClient() }));
+vi.mock("@/server/supabase/service", () => ({
   createServiceClient: () => ({
     rpc: state.rpc,
     from: () => {
@@ -52,9 +52,9 @@ vi.mock("@/lib/supabase/service", () => ({
     },
   }),
 }));
-vi.mock("@/lib/rate-limit", () => ({ withinRateLimit: async () => state.rateOk }));
-vi.mock("@/lib/admin-audit", () => ({ logAdminAction: async () => {} }));
-vi.mock("@/lib/emails", () => ({ sendTeamInviteEmail: (to: string, o: Record<string, unknown>) => state.mail(to, o) }));
+vi.mock("@/server/security/rate-limit", () => ({ withinRateLimit: async () => state.rateOk }));
+vi.mock("@/server/staff/admin-audit", () => ({ logAdminAction: async () => {} }));
+vi.mock("@/server/email/messages", () => ({ sendTeamInviteEmail: (to: string, o: Record<string, unknown>) => state.mail(to, o) }));
 
 import {
   canChangeRole,
@@ -67,7 +67,7 @@ import {
   newInviteToken,
   normalizeInviteEmail,
 } from "@/lib/team/invites";
-import { acceptInviteById, acceptInviteByToken, changeMemberRole, inviteMember, removeMember, revokeInvite } from "@/app/orgs/[orgId]/settings/team-actions";
+import { acceptInviteById, acceptInviteByToken, changeMemberRole, inviteMember, removeMember, revokeInvite } from "@/app/(workspace)/orgs/[orgId]/settings/team-actions";
 
 const ORG = "bbbbbbbb-0000-0000-0000-000000000001";
 const OTHER = "aaaaaaaa-0000-0000-0000-000000000003";

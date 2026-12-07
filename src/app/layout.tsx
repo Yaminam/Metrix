@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { Baskervville, Geist_Mono, Inter, Manrope } from "next/font/google";
 import Script from "next/script";
-import { ThemeProvider } from "@/components/theme-provider";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { ThemeProvider } from "@/components/theme/theme-provider";
+import { SITE_NAME, SITE_URL } from "@/config/site";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { GoogleAnalytics } from "@/components/google-analytics";
-import { SiteCounter } from "@/components/site-counter";
-import { UpgradePromptHost } from "@/components/upgrade-prompt";
+import { GoogleAnalytics } from "@/components/analytics/google-analytics";
+import { SiteCounter } from "@/components/analytics/site-counter";
+import { UpgradePromptHost } from "@/components/billing/upgrade-prompt";
 import "./globals.css";
 
 // Metrix type: Manrope for headlines and the wordmark, Inter for the interface, Baskervville for the

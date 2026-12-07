@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { createDodoCheckout, dodoApiBase, revertDodoPlan } from "@/lib/dodo/client";
+import { createDodoCheckout, dodoApiBase, revertDodoPlan } from "@/server/billing/dodo/client";
 
 afterEach(() => {
   vi.unstubAllEnvs();

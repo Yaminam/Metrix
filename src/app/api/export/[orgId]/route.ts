@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { createClient } from "@/lib/supabase/server";
-import { withinRateLimit } from "@/lib/rate-limit";
+import { createClient } from "@/server/supabase/server";
+import { withinRateLimit } from "@/server/security/rate-limit";
 
 // Header-safe slug: ASCII letters and digits only, never empty, never a runaway length.
 function exportSlug(name: string | null | undefined): string {

@@ -1,7 +1,7 @@
 import { gzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 import { Aggregator, MAX_PATHS_PER_UPLOAD, OTHER_PATH, statusClass, utcDay } from "@/lib/botlogs/aggregate";
-import { LogStreamError, processLogStream } from "@/lib/botlogs/stream";
+import { LogStreamError, processLogStream } from "@/server/botlogs/stream";
 
 // The fixtures are dated 10 Oct 2026, so the accepted-date window is pinned to just after it.
 const FIXED_NOW = () => Date.UTC(2026, 9, 12);

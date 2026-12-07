@@ -1,8 +1,8 @@
-import { verifyBearerSecret } from "@/lib/verify-bearer";
+import { verifyBearerSecret } from "@/server/security/verify-bearer";
 import { NextResponse } from "next/server";
-import { processRun } from "@/lib/runs/process";
-import { sweepStaleRuns } from "@/lib/runs/sweep";
-import { kickWorker } from "@/lib/runs/kick";
+import { processRun } from "@/server/runs/process";
+import { sweepStaleRuns } from "@/server/runs/sweep";
+import { kickWorker } from "@/server/runs/kick";
 
 export const dynamic = "force-dynamic";
 

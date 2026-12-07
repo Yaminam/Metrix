@@ -1,9 +1,9 @@
 import { describe, it, expect, afterEach, vi } from "vitest";
-import { parseOpenAIResponse } from "@/lib/engines/openai";
-import { parseClaudeResponse } from "@/lib/engines/claude";
-import { parseGeminiResponse } from "@/lib/engines/gemini";
-import { parseGrokResponse } from "@/lib/engines/grok";
-import { normalizeCitations, searchEnabled } from "@/lib/engines/search-mode";
+import { parseOpenAIResponse } from "@/server/engines/openai";
+import { parseClaudeResponse } from "@/server/engines/claude";
+import { parseGeminiResponse } from "@/server/engines/gemini";
+import { parseGrokResponse } from "@/server/engines/grok";
+import { normalizeCitations, searchEnabled } from "@/server/engines/search-mode";
 import { tierForPlan, ENGINE_MODELS, searchModelForTier } from "@/lib/engines/model-tiers";
 
 const info = { model: "m", inputPerM: 1, outputPerM: 2 };

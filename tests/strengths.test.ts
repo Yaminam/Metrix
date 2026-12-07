@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { buildStrengths, strengthCounts, strengthScore, strengthsAllowed, type StrengthsInput } from "@/lib/strengths";
+import { buildStrengths, strengthCounts, strengthScore, strengthsAllowed, type StrengthsInput } from "@/lib/metrics/strengths";
 import type { RealMetrics } from "@/lib/metrics/real-metrics";
 import type { RankingRow } from "@/lib/metrics/ranking";
-import type { ReadinessReport } from "@/lib/readiness/check";
+import type { ReadinessReport } from "@/server/readiness/check";
 
 const metrics = (over: Partial<RealMetrics> = {}): RealMetrics => ({
   hasData: true,

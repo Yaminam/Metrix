@@ -1,4 +1,4 @@
-import { SITE_NAME } from "@/lib/site";
+import { SITE_NAME } from "@/config/site";
 
 // Metrix identity. The mark is two interlocking angled blocks (an abstract "M" read as a rising signal).
 // It uses currentColor: Ink on light surfaces, white on Ink, Ink on Orange. The wordmark is lowercase

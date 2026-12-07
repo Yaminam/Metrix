@@ -10,22 +10,22 @@ const state = {
   rate: [] as unknown[],
 };
 
-vi.mock("@/lib/supabase/server", () => ({
+vi.mock("@/server/supabase/server", () => ({
   createClient: async () => ({
     auth: { getUser: async () => ({ data: { user: state.user } }) },
     from: () => ({ select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: { plan: state.plan } }) }) }) }),
   }),
 }));
-vi.mock("@/lib/supabase/service", () => ({ createServiceClient: () => ({}) }));
-vi.mock("@/lib/action-guards", () => ({ requireProjectAccess: async () => state.access }));
-vi.mock("@/lib/rate-limit", () => ({
+vi.mock("@/server/supabase/service", () => ({ createServiceClient: () => ({}) }));
+vi.mock("@/server/auth/action-guards", () => ({ requireProjectAccess: async () => state.access }));
+vi.mock("@/server/security/rate-limit", () => ({
   withinRateLimit: async (key: string, limit: number, seconds: number) => {
     state.rate.push([key, limit, seconds]);
     return state.allowed;
   },
 }));
 vi.mock("next/cache", () => ({ revalidatePath: () => {} }));
-vi.mock("@/lib/botlogs/store", () => ({
+vi.mock("@/server/botlogs/store", () => ({
   saveUpload: async (_c: unknown, ctx: unknown, result: unknown) => {
     state.saved.push({ ctx, result });
     return state.duplicate ? { status: "duplicate", uploadId: "upload-0" } : { status: "saved", uploadId: "upload-1" };

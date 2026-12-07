@@ -2,10 +2,10 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { makeWorld, type World } from "./runs-fake-db";
 
 let current: ReturnType<typeof makeWorld>;
-vi.mock("@/lib/supabase/service", () => ({ createServiceClient: () => current.db }));
-vi.mock("@/lib/rate-limit", () => ({ withinRateLimit: async () => true }));
+vi.mock("@/server/supabase/service", () => ({ createServiceClient: () => current.db }));
+vi.mock("@/server/security/rate-limit", () => ({ withinRateLimit: async () => true }));
 
-import { bearer, generateKey, hashKey, looksLikeKey, authenticateKey } from "@/lib/api/keys";
+import { bearer, generateKey, hashKey, looksLikeKey, authenticateKey } from "@/server/public-api/keys";
 import { GET as listBrandsRoute } from "@/app/api/v1/brands/route";
 import { GET as actionsRoute } from "@/app/api/v1/brands/[brandId]/actions/route";
 import { GET as runsRoute } from "@/app/api/v1/brands/[brandId]/runs/route";

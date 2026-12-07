@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 vi.mock("server-only", () => ({}));
-import { dueRuns, nextWork } from "@/lib/brand-index/schedule";
+import { dueRuns, nextWork } from "@/server/brand-index/schedule";
 
 const niche = (id: string, over: Partial<{ status: string; question_version: number }> = {}) => ({ id, name: id, market: "IN", status: "published", question_version: 1, ...over });
 const run = (niche_id: string, run_no: number, status: string, finished_at: string | null = null) => ({ id: `${niche_id}-${run_no}`, niche_id, run_no, status, finished_at });

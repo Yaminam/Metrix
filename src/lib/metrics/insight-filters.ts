@@ -1,4 +1,4 @@
-import { ENGINE_META, ENGINE_ORDER, MARKETED_ENGINES, type EngineId } from "@/lib/engines";
+import { ENGINE_META, ENGINE_ORDER, MARKETED_ENGINES, type EngineId } from "@/config/engines";
 
 // Shared filter handling for the Ranking, Sources and Chats pages. Filters live in
 // the URL (?days=30&engine=chatgpt) so every view is linkable and server-rendered.

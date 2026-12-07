@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { buildImprovements } from "@/lib/improvements/catalog";
 import type { RealMetrics } from "@/lib/metrics/real-metrics";
-import type { ReadinessReport } from "@/lib/readiness/check";
+import type { ReadinessReport } from "@/server/readiness/check";
 
 const metrics = {
   hasData: true, checksTotal: 10, resultsTotal: 10, mentionedTotal: 4, visibilityScore: 40, avgPosition: 4,

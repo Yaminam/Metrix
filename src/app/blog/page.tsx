@@ -1,12 +1,12 @@
 import { jsonLdString } from "@/lib/jsonld";
 import Link from "next/link";
 import { ArrowRight, BookOpen, Clock } from "lucide-react";
-import { LandingHeader } from "@/components/landing/landing-header";
-import { LandingFooter } from "@/components/landing/landing-footer";
+import { LandingHeader } from "@/features/marketing/components/landing-header";
+import { LandingFooter } from "@/features/marketing/components/landing-footer";
 import { LogoMark } from "@/components/brand/logo";
-import { Container, Eyebrow, PageHero } from "@/components/landing/landing-ui";
-import { getPublishedBlogPosts } from "@/lib/blog/service";
-import { SITE_URL } from "@/lib/site";
+import { Container, Eyebrow, PageHero } from "@/features/marketing/components/landing-ui";
+import { getPublishedBlogPosts } from "@/server/blog/service";
+import { SITE_URL } from "@/config/site";
 import { breadcrumbNode, graph, ORG_ID, organizationNode, websiteNode } from "@/lib/seo";
 
 export const metadata = {

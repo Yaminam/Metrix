@@ -6,9 +6,9 @@ vi.stubEnv("GSC_TOKEN_KEY", randomBytes(32).toString("base64"));
 vi.stubEnv("GOOGLE_OAUTH_CLIENT_ID", "cid");
 vi.stubEnv("GOOGLE_OAUTH_CLIENT_SECRET", "secret");
 
-import { open, seal, sign, verify } from "@/lib/secret-box";
-import { makeGscState, readGscState } from "@/lib/gsc-state";
-import { emailFromIdToken, exchangeCode, fetchTopQueries, gscAuthUrl, pickSite, syncGscConnection, syncWindow } from "@/lib/gsc-oauth";
+import { open, seal, sign, verify } from "@/server/security/secret-box";
+import { makeGscState, readGscState } from "@/server/gsc/state";
+import { emailFromIdToken, exchangeCode, fetchTopQueries, gscAuthUrl, pickSite, syncGscConnection, syncWindow } from "@/server/gsc/oauth";
 
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
 

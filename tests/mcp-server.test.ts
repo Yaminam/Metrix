@@ -2,11 +2,11 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { makeWorld } from "./runs-fake-db";
 
 let current: ReturnType<typeof makeWorld>;
-vi.mock("@/lib/supabase/service", () => ({ createServiceClient: () => current.db }));
-vi.mock("@/lib/rate-limit", () => ({ withinRateLimit: async () => true }));
+vi.mock("@/server/supabase/service", () => ({ createServiceClient: () => current.db }));
+vi.mock("@/server/security/rate-limit", () => ({ withinRateLimit: async () => true }));
 
-import { generateKey } from "@/lib/api/keys";
-import { negotiateVersion } from "@/lib/mcp/server";
+import { generateKey } from "@/server/public-api/keys";
+import { negotiateVersion } from "@/server/mcp/server";
 import { GET, POST } from "@/app/api/mcp/route";
 
 const OWN = "11111111-1111-4111-8111-111111111111";

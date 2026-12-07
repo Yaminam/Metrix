@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { makeWorld } from "./runs-fake-db";
-import { buildSnapshot, describeChanges, diffSnapshots, isSignificant, recordRunChanges, type RunSnapshot } from "@/lib/runs/changes";
+import { buildSnapshot, describeChanges, diffSnapshots, isSignificant, recordRunChanges, type RunSnapshot } from "@/server/runs/changes";
 
 
 describe("change detection", () => {

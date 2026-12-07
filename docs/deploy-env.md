@@ -88,7 +88,7 @@ still applies the payment.
 
 **Dodo dashboard setup**
 1. Create six subscription products (Starter, Pro, Advanced x monthly, annual) priced in USD to match
-   `PLAN_DEFS` in `src/lib/commercials.ts` ($49/$129/$299 a month, $490/$1,290/$2,990 a year), and two one-time
+   `PLAN_DEFS` in `src/lib/billing/commercials.ts` ($49/$129/$299 a month, $490/$1,290/$2,990 a year), and two one-time
    products for +500 and +1,500 credits ($39, $99). Copy each product id into the env vars above.
 2. Webhooks: add `${SITE_URL}/api/dodo/webhook` and copy its secret. Subscribe to `payment.succeeded`,
    `refund.succeeded`, every `dispute.*` event and every `subscription.*` event.
@@ -204,9 +204,9 @@ Customers can delete any upload (and its counts) at any time from the same page.
 Apply **`0062_billing_cycles.sql` first, then `0063_audit_fixes.sql`**, both before the build. (Then **`0064_botlog_uploads_hash.sql`**, which comes from the readiness and bot-log fixes; it does not depend on `0063`, so the order between those two is free.) Nothing here is applied to the live database yet.
 - **Trial credits are deny-by-default (F2).** `orgs.trial_credits_blocked` now defaults to `true`, so a workspace inserted
   any other way than the app's `createOrg` (for example straight through the REST API) starts with zero credits. Only the
-  trial guard (`src/lib/trial-guard.ts`, service role) turns the flag off when it allows a grant, and `credits_ensure_grant`
+  trial guard (`src/server/billing/trial-guard.ts`, service role) turns the flag off when it allows a grant, and `credits_ensure_grant`
   restores the allowance if the org was checked while still blocked. Existing rows keep their current value, so nobody loses
-  credits. Staff-created trial workspaces (`src/app/staff/billing/actions.ts`) set the flag to `false` explicitly.
+  credits. Staff-created trial workspaces (`src/app/(staff)/staff/billing/actions.ts`) set the flag to `false` explicitly.
   If the database is unreachable when the guard runs, the workspace stays blocked and staff can use "Restore trial credits".
 - **Only owners delete a workspace (F3).** The delete policy is owner-only and the UI hides the button for admins. Before a
   workspace is deleted, its Razorpay orders, payments, terms and a credit summary are copied to

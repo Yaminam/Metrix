@@ -13,7 +13,7 @@ For these to send from your own domain (and not Supabase's rate-limited default)
 Authentication > SMTP Settings to your Resend SMTP details (host smtp.resend.com, port 465,
 user `resend`, password = your Resend API key, sender = the same address as `EMAIL_FROM`).
 
-These files are generated from the same template as every app email (`src/lib/email-template.ts`).
+These files are generated from the same template as every app email (`src/server/email/template.ts`).
 To regenerate after a design change, run `next dev` and save
 `/reports/dev-preview/email?template=<name>` for each file, replacing the local origin with the
 production one (`NEXT_PUBLIC_SITE_URL`).

@@ -1,4 +1,4 @@
-import { ogCard, OG_SIZE } from "@/lib/og-card";
+import { ogCard, OG_SIZE } from "@/server/seo/og-card";
 
 export const alt = "Metrix: your next customer is asking AI. See how AI sees your brand.";
 export const size = OG_SIZE;

@@ -1,4 +1,4 @@
-import { LANDING_FAQ } from "@/lib/landing-faq";
+import { LANDING_FAQ } from "@/content/landing-faq";
 
 export type SiteContentField = {
   key: string;

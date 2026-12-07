@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
-import { processRun } from "@/lib/runs/process";
-import { cancelRun, getRunProgress } from "@/lib/runs/progress";
-import { sweepStaleRuns } from "@/lib/runs/sweep";
-import { costToCredits } from "@/lib/credits";
+import { processRun } from "@/server/runs/process";
+import { cancelRun, getRunProgress } from "@/server/runs/progress";
+import { sweepStaleRuns } from "@/server/runs/sweep";
+import { costToCredits } from "@/lib/billing/credits";
 import { makeWorld, standardRpcs, type Row } from "./runs-fake-db";
 
 const RUN = "run-1";

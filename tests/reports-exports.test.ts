@@ -6,8 +6,8 @@ vi.mock("next/headers", () => ({ headers: async () => new Headers() }));
 const analyze = vi.fn();
 const evidence = vi.fn();
 vi.mock("@/lib/opportunities/evidence", () => ({ gatherOpportunityEvidence: (...a: unknown[]) => evidence(...a) }));
-vi.mock("@/lib/opportunities/analyze", () => ({ generateOpportunityAnalysis: (...a: unknown[]) => analyze(...a), generateImprovementPlan: (...a: unknown[]) => analyze(...a) }));
-vi.mock("@/lib/supabase/service", () => ({ createServiceClient: () => ({ from: () => ({ insert: async () => ({}) }), rpc: async () => ({ data: true, error: null }) }) }));
+vi.mock("@/server/opportunities/analyze", () => ({ generateOpportunityAnalysis: (...a: unknown[]) => analyze(...a), generateImprovementPlan: (...a: unknown[]) => analyze(...a) }));
+vi.mock("@/server/supabase/service", () => ({ createServiceClient: () => ({ from: () => ({ insert: async () => ({}) }), rpc: async () => ({ data: true, error: null }) }) }));
 
 import {
   buildAnswersCsv,
@@ -17,9 +17,9 @@ import {
   csvEscape,
   safeFilename,
 } from "@/lib/reports/csv-reports";
-import { looksLikeShareToken, shareExpired, shareExpiry } from "@/lib/reports/share-access";
+import { looksLikeShareToken, shareExpired, shareExpiry } from "@/server/reports/share-access";
 import { REPORTS_UPGRADE_MESSAGE, reportsAllowed } from "@/lib/reports/plan-gate";
-import { getOrGenerateImprovementPlan, getOrGenerateOpportunityAnalysis } from "@/lib/reports/dashboard-report";
+import { getOrGenerateImprovementPlan, getOrGenerateOpportunityAnalysis } from "@/server/reports/dashboard-report";
 
 type Tables = Record<string, Record<string, unknown>[]>;
 

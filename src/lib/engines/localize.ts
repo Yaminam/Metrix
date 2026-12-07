@@ -1,4 +1,4 @@
-import { marketPhrase } from "@/lib/countries";
+import { marketPhrase } from "@/config/countries";
 import type { CheckLocale } from "./types";
 
 // Every connector sends this as a system instruction (or the closest

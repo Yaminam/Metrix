@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addDays, addMonths, computeSubscriptionState, validateSubscriptionInput, type OrgSubscriptionRow } from "@/lib/billing/subscription";
+import { addDays, addMonths, computeSubscriptionState, validateSubscriptionInput, type OrgSubscriptionRow } from "@/server/billing/subscription";
 
 const base: OrgSubscriptionRow = {
   id: "o1",

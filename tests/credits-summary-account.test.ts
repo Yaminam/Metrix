@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
 
 vi.mock("server-only", () => ({}));
-vi.mock("@/lib/supabase/service", () => ({ createServiceClient: () => ({}) }));
+vi.mock("@/server/supabase/service", () => ({ createServiceClient: () => ({}) }));
 
-import { getCreditsSummary } from "@/lib/runs/progress";
+import { getCreditsSummary } from "@/server/runs/progress";
 import { makeWorld, standardRpcs } from "./runs-fake-db";
 
 const today = () => new Date().toISOString();

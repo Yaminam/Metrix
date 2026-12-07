@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { makeWorld } from "./runs-fake-db";
-import { clientBrand, clientBrands, clientEmail } from "@/lib/client-portal";
-import { safeAdminNext } from "@/lib/admin-path";
+import { clientBrand, clientBrands, clientEmail } from "@/server/workspace/client-portal";
+import { safeAdminNext } from "@/server/staff/admin-path";
 
 const confirmed = { id: "u1", email: "Client@Brand.com", email_confirmed_at: "2026-09-01T00:00:00Z" };
 

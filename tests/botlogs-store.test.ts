@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { safeFilename, saveUpload } from "@/lib/botlogs/store";
-import type { StreamResult } from "@/lib/botlogs/stream";
+import { safeFilename, saveUpload } from "@/server/botlogs/store";
+import type { StreamResult } from "@/server/botlogs/stream";
 
 const result = (over: Partial<StreamResult> = {}): StreamResult => ({
   rows: [{ day: "2026-10-10", bot: "GPTBot", category: "training", path: "/a", status_class: 2, hits: 3 }],

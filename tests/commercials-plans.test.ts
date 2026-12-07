@@ -10,7 +10,7 @@ import {
   costPerCredit,
   spendAlert,
   spendPercent,
-} from "@/lib/commercials";
+} from "@/lib/billing/commercials";
 
 describe("commercials", () => {
   it("has no INR prices", () => {

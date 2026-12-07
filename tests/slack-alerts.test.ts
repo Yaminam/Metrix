@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { makeWorld } from "./runs-fake-db";
 
-vi.mock("@/lib/email", () => ({ emailConfigured: () => false, sendBranded: vi.fn() }));
+vi.mock("@/server/email/send", () => ({ emailConfigured: () => false, sendBranded: vi.fn() }));
 const slackPosts: { url: string; body: { text: string; blocks: unknown[] } }[] = [];
 const fetchMock = vi.fn(async (url: string, init?: RequestInit) => {
   slackPosts.push({ url, body: JSON.parse(String(init?.body)) });
@@ -9,7 +9,7 @@ const fetchMock = vi.fn(async (url: string, init?: RequestInit) => {
 });
 vi.stubGlobal("fetch", fetchMock);
 
-import { buildSlackMessage, isSlackWebhook, notifySlack, postToSlack, slackEscape } from "@/lib/slack";
+import { buildSlackMessage, isSlackWebhook, notifySlack, postToSlack, slackEscape } from "@/server/integrations/slack";
 
 const HOOK = "https://hooks.slack.com/services/T000/B000/XXXX";
 

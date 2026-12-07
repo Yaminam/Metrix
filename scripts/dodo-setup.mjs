@@ -6,7 +6,7 @@
 //
 // Safe to run again: anything whose env var is already set is skipped, so nothing is created twice.
 // Uses DODO_PAYMENTS_ENVIRONMENT (test_mode by default). Prices mirror PLAN_DEFS / ADDONS in
-// src/lib/commercials.ts; keep the two in step if prices change.
+// src/lib/billing/commercials.ts; keep the two in step if prices change.
 import { readFileSync, writeFileSync } from "node:fs";
 
 const ENV_FILE = ".env.local";

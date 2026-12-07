@@ -1,12 +1,12 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { cookies } from "next/headers";
-import { createClient } from "@/lib/supabase/server";
-import { createServiceClient } from "@/lib/supabase/service";
-import { requireProjectAccess } from "@/lib/action-guards";
-import { SITE_URL } from "@/lib/site";
-import { seal } from "@/lib/secret-box";
-import { exchangeCode, gscConfigured, listSites, pickSite, syncGscConnection } from "@/lib/gsc-oauth";
-import { GSC_STATE_COOKIE, readGscState } from "@/lib/gsc-state";
+import { createClient } from "@/server/supabase/server";
+import { createServiceClient } from "@/server/supabase/service";
+import { requireProjectAccess } from "@/server/auth/action-guards";
+import { SITE_URL } from "@/config/site";
+import { seal } from "@/server/security/secret-box";
+import { exchangeCode, gscConfigured, listSites, pickSite, syncGscConnection } from "@/server/gsc/oauth";
+import { GSC_STATE_COOKIE, readGscState } from "@/server/gsc/state";
 
 /**
  * Google sends the customer back here. The signed state cookie must match the nonce, belong to the

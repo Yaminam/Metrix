@@ -1,6 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { selectInChunks } from "@/lib/supabase/in-chunks";
-import { actionDelta, type MeasurementLike } from "@/lib/actions/rules";
+import { actionDelta, type MeasurementLike } from "@/lib/action-items/rules";
 
 /**
  * Monthly report snapshot (Delta 4). One calendar month for one brand, compared with the month before,

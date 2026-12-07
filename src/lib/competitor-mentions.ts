@@ -1,5 +1,5 @@
 // check_results.competitor_mentions changed shape from `Record<string, boolean>`
-// to `Record<string, {mentioned, sentiment}>` (see src/lib/engines/extract.ts).
+// to `Record<string, {mentioned, sentiment}>` (see src/server/engines/extract.ts).
 // Rows written before that change still store the old plain-boolean value -
 // every reader of this column, in TS as much as in SQL, needs to handle both
 // shapes rather than assume the new one, or it silently mis-reads either old

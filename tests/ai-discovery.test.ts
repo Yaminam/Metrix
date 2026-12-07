@@ -1,16 +1,16 @@
 import { describe, expect, it, vi } from "vitest";
 
-vi.mock("@/lib/blog/service", () => ({
+vi.mock("@/server/blog/service", () => ({
   getPublishedBlogPosts: async () => [
     { slug: "a-post", title: "Tom & Jerry <guide>", description: 'Says "hi" & more', category: "Strategy", published: "2026-10-04", updated: "2026-10-04", inShort: "", readingMinutes: 3, keywords: [], takeaways: [], sections: [], faq: [], related: [] },
   ],
 }));
-vi.mock("@/lib/site-content/service", () => ({ getSiteContentMany: async () => ({ faq_json: JSON.stringify([{ q: "What is it?", a: "A tracker." }]) }) }));
+vi.mock("@/server/site-content/service", () => ({ getSiteContentMany: async () => ({ faq_json: JSON.stringify([{ q: "What is it?", a: "A tracker." }]) }) }));
 
-import { GET as feed } from "@/app/feed.xml/route";
-import { GET as summary } from "@/app/ai/summary.json/route";
-import { GET as faq } from "@/app/ai/faq.json/route";
-import { PUBLIC_PATHS, normalizePath } from "@/lib/supabase/proxy";
+import { GET as feed } from "@/app/(feeds)/feed.xml/route";
+import { GET as summary } from "@/app/(feeds)/ai/summary.json/route";
+import { GET as faq } from "@/app/(feeds)/ai/faq.json/route";
+import { PUBLIC_PATHS, normalizePath } from "@/server/supabase/proxy";
 
 describe("RSS feed", () => {
   it("is valid-looking RSS with escaped text and a self link", async () => {

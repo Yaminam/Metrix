@@ -1,5 +1,5 @@
-import type { EngineId } from "@/lib/engines";
-import { creditsPerAnswer } from "@/lib/credits";
+import type { EngineId } from "@/config/engines";
+import { creditsPerAnswer } from "@/lib/billing/credits";
 import type { ModelTier } from "@/lib/engines/model-tiers";
 
 /**

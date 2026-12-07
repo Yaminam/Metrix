@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { isCacheFresh, parseSuggestResponse, seedQuery, SUGGEST_TTL_MS, suggestEnabled } from "@/lib/prompts/suggest-seeds";
-import { buildSuggestRequest } from "@/lib/prompts/suggest";
+import { isCacheFresh, parseSuggestResponse, seedQuery, SUGGEST_TTL_MS, suggestEnabled } from "@/server/prompts/suggest-seeds";
+import { buildSuggestRequest } from "@/server/prompts/suggest";
 import { sanitizeSuggestOptions } from "@/lib/prompts/labels";
 
 describe("suggest seeds", () => {

@@ -1,5 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { ENGINE_META, type EngineId } from "@/lib/engines";
+import { ENGINE_META, type EngineId } from "@/config/engines";
 import { loadBrandPaths, ownCitationKeys } from "./own-keys";
 
 // General, engine-specific GEO guidance - how each engine is known to ground

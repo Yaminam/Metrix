@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { makeWorld } from "./runs-fake-db";
 
 const sent: { to: string[]; subject: string; cta?: { href: string } }[] = [];
-vi.mock("@/lib/email", () => ({
+vi.mock("@/server/email/send", () => ({
   emailConfigured: () => true,
   sendBranded: vi.fn(async (opts: { to: string[]; subject: string; cta?: { href: string } }) => {
     sent.push(opts);
@@ -12,7 +12,7 @@ vi.mock("@/lib/email", () => ({
 
 import { cleanBranding } from "@/lib/reports/branding";
 import { cleanRecipients } from "@/lib/reports/recipients";
-import { previousMonth, sendMonthlySnapshotEmails } from "@/lib/reports/snapshot-email";
+import { previousMonth, sendMonthlySnapshotEmails } from "@/server/reports/snapshot-email";
 
 describe("cleanBranding", () => {
   it("accepts a name, https logo and hex colour", () => {

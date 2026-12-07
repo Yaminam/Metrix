@@ -1,12 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { signDodoWebhook } from "@/lib/dodo/verify";
+import { signDodoWebhook } from "@/server/billing/dodo/verify";
 
 const ingestDodoPayment = vi.fn();
 const recordDodoRefund = vi.fn();
 const recordDodoDispute = vi.fn();
 const syncDodoSubscription = vi.fn();
 const logAdminAction = vi.fn();
-vi.mock("@/lib/dodo/sync", () => ({ ingestDodoPayment, recordDodoRefund, recordDodoDispute, syncDodoSubscription }));
+vi.mock("@/server/billing/dodo/sync", () => ({ ingestDodoPayment, recordDodoRefund, recordDodoDispute, syncDodoSubscription }));
 // Just enough of the service client for the webhook-id table.
 const seenIds = new Set<string>();
 const fakeDb = {
@@ -18,8 +18,8 @@ const fakeDb = {
     },
   }),
 };
-vi.mock("@/lib/supabase/service", () => ({ createServiceClient: () => fakeDb }));
-vi.mock("@/lib/admin-audit", () => ({ logAdminAction }));
+vi.mock("@/server/supabase/service", () => ({ createServiceClient: () => fakeDb }));
+vi.mock("@/server/staff/admin-audit", () => ({ logAdminAction }));
 
 const SECRET = `whsec_${Buffer.from("route-test-secret-key").toString("base64")}`;
 

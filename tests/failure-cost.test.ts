@@ -1,15 +1,15 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { estimateFailedCallCostUsd, failedCallCostUsd, failureLikelyBilled } from "@/lib/engines/failure-cost";
-import { postJsonWithRetry } from "@/lib/engines/search-mode";
-import { fetchGeminiWithRetry, type FailedCostTally } from "@/lib/engines/gemini-client";
-import { checkClaude, sdkFailure } from "@/lib/engines/claude";
-import { checkPerplexity } from "@/lib/engines/perplexity";
-import { checkGoogleAiMode } from "@/lib/engines/google-ai-mode";
+import { postJsonWithRetry } from "@/server/engines/search-mode";
+import { fetchGeminiWithRetry, type FailedCostTally } from "@/server/engines/gemini-client";
+import { checkClaude, sdkFailure } from "@/server/engines/claude";
+import { checkPerplexity } from "@/server/engines/perplexity";
+import { checkGoogleAiMode } from "@/server/engines/google-ai-mode";
 import { EngineApiError } from "@/lib/engines/types";
 import { ENGINE_MODELS, SEARCH_FEES } from "@/lib/engines/model-tiers";
 import { buildLocaleInstruction } from "@/lib/engines/localize";
-import { processRun } from "@/lib/runs/process";
+import { processRun } from "@/server/runs/process";
 import { makeWorld, standardRpcs } from "./runs-fake-db";
 
 const timeoutError = () => new DOMException("The operation was aborted due to timeout", "TimeoutError");

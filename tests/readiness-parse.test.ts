@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { buildReport, crawlerAccess, looksLikeTextFile, parseHtml, parseRobots, type ReportInput } from "@/lib/readiness/check";
-import type { FetchedPage } from "@/lib/readiness/net";
+import { buildReport, crawlerAccess, looksLikeTextFile, parseHtml, parseRobots, type ReportInput } from "@/server/readiness/check";
+import type { FetchedPage } from "@/server/readiness/net";
 
 const page = (over: Partial<FetchedPage> = {}): FetchedPage => ({ ok: true, status: 200, finalUrl: "https://example.com/", headers: {}, body: "", truncated: false, ms: 300, ...over });
 

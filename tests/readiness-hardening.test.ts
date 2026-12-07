@@ -3,10 +3,10 @@ import { BOTS } from "@/lib/botlogs/bots";
 
 // runReadinessCheck fetches through safeFetch; everything else in net.ts stays real.
 const fetchCalls: { host: string; path: string; opts?: { allowHttpFallback?: boolean } }[] = [];
-const responses: Record<string, Partial<import("@/lib/readiness/net").FetchedPage>> = {};
+const responses: Record<string, Partial<import("@/server/readiness/net").FetchedPage>> = {};
 
-vi.mock("@/lib/readiness/net", async (orig) => {
-  const real = await orig<typeof import("@/lib/readiness/net")>();
+vi.mock("@/server/readiness/net", async (orig) => {
+  const real = await orig<typeof import("@/server/readiness/net")>();
   return {
     ...real,
     safeFetch: async (host: string, path: string, opts?: { allowHttpFallback?: boolean }) => {
@@ -36,8 +36,8 @@ import {
   robotsPatternMatches,
   runReadinessCheck,
   type ReportInput,
-} from "@/lib/readiness/check";
-import { isPrivateAddress, type FetchedPage } from "@/lib/readiness/net";
+} from "@/server/readiness/check";
+import { isPrivateAddress, type FetchedPage } from "@/server/readiness/net";
 
 const page = (over: Partial<FetchedPage> = {}): FetchedPage => ({ ok: true, status: 200, finalUrl: "https://example.com/", headers: {}, body: "", truncated: false, ms: 300, ...over });
 const text = { "content-type": "text/plain" };

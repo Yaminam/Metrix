@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { planAction } from "@/lib/dodo/rules";
-import { addonForProduct, planForProduct, planProductId, planRank } from "@/lib/dodo/products";
-import type { OrgSubscriptionRow } from "@/lib/billing/subscription";
+import { planAction } from "@/server/billing/dodo/rules";
+import { addonForProduct, planForProduct, planProductId, planRank } from "@/server/billing/dodo/products";
+import type { OrgSubscriptionRow } from "@/server/billing/subscription";
 
 const today = new Date("2026-10-03T12:00:00Z");
 const account = (over: Partial<OrgSubscriptionRow> = {}): OrgSubscriptionRow => ({

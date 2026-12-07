@@ -17,7 +17,7 @@ import {
   promptKey,
   suggestPrompts,
   validateQuestionTexts,
-} from "@/lib/prompts/suggest";
+} from "@/server/prompts/suggest";
 import { defaultPersonas } from "@/lib/prompts/onboarding-plan";
 
 const opts = (over: Partial<Parameters<typeof parseSuggestions>[1]["opts"]> = {}) => ({

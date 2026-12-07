@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { collectDomains, latestByDomain, scoreHistory, MAX_PROJECT_DOMAINS, type StoredCheck } from "@/lib/readiness/project";
+import { collectDomains, latestByDomain, scoreHistory, MAX_PROJECT_DOMAINS, type StoredCheck } from "@/server/readiness/project";
 
 const mocks = vi.hoisted(() => ({
   requireProjectAccess: vi.fn(),
@@ -11,10 +11,10 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
-vi.mock("@/lib/action-guards", () => ({ requireProjectAccess: mocks.requireProjectAccess }));
-vi.mock("@/lib/rate-limit", () => ({ withinRateLimit: mocks.withinRateLimit }));
-vi.mock("@/lib/readiness/check", () => ({ runReadinessCheck: mocks.runReadinessCheck, BOT_PROTECTION_MESSAGE: "We could not read this site because it blocks automated checks." }));
-vi.mock("@/lib/supabase/server", () => ({
+vi.mock("@/server/auth/action-guards", () => ({ requireProjectAccess: mocks.requireProjectAccess }));
+vi.mock("@/server/security/rate-limit", () => ({ withinRateLimit: mocks.withinRateLimit }));
+vi.mock("@/server/readiness/check", () => ({ runReadinessCheck: mocks.runReadinessCheck, BOT_PROTECTION_MESSAGE: "We could not read this site because it blocks automated checks." }));
+vi.mock("@/server/supabase/server", () => ({
   createClient: async () => ({
     from: (table: string) => ({
       select: () =>
@@ -24,9 +24,9 @@ vi.mock("@/lib/supabase/server", () => ({
     }),
   }),
 }));
-vi.mock("@/lib/supabase/service", () => ({ createServiceClient: () => ({ from: () => ({ insert: mocks.insert }) }) }));
+vi.mock("@/server/supabase/service", () => ({ createServiceClient: () => ({ from: () => ({ insert: mocks.insert }) }) }));
 
-import { recheckReadiness } from "@/app/orgs/[orgId]/projects/[projectId]/readiness/actions";
+import { recheckReadiness } from "@/app/(workspace)/orgs/[orgId]/projects/[projectId]/readiness/actions";
 
 const report = (domain: string, score = 80) => ({ domain, score, grade: "Decent", checks: [], crawlers: [] });
 

@@ -66,23 +66,23 @@ function makeQuery(table: string) {
   return builder;
 }
 
-vi.mock("@/lib/supabase/server", () => ({
+vi.mock("@/server/supabase/server", () => ({
   createClient: async () => ({ from: (table: string) => makeQuery(table) }),
 }));
 
-vi.mock("@/lib/action-guards", () => ({
+vi.mock("@/server/auth/action-guards", () => ({
   requireOrgMember: async () => (h.member.ok ? { ok: true, userId: "user-1" } : { ok: false, error: h.member.error }),
   requireProjectAccess: async () => (h.access.ok ? { ok: true, userId: "user-1" } : { ok: false, error: h.access.error }),
   llmCallAllowed: async () => ({ ok: true }),
 }));
 
-vi.mock("@/lib/onboarding/scrape", () => ({ scrapeSiteMeta: async () => ({}) }));
-vi.mock("@/lib/onboarding/draft", () => ({ draftBrandProfile: async () => ({}), draftPromptCandidates: async () => ({ candidates: [] }) }));
-vi.mock("@/lib/prompts/suggest", () => ({ dedupeSuggestions: () => [], suggestPrompts: async () => ({ suggestions: [] }) }));
+vi.mock("@/server/onboarding/scrape", () => ({ scrapeSiteMeta: async () => ({}) }));
+vi.mock("@/server/onboarding/draft", () => ({ draftBrandProfile: async () => ({}), draftPromptCandidates: async () => ({ candidates: [] }) }));
+vi.mock("@/server/prompts/suggest", () => ({ dedupeSuggestions: () => [], suggestPrompts: async () => ({ suggestions: [] }) }));
 vi.mock("@/lib/prompts/topics", () => ({ resolveTopicIds: async () => new Map<string, string>() }));
 
-import { createDraftProject, saveSelectedEngines, saveSelectedPrompts } from "@/app/orgs/[orgId]/projects/new/actions";
-import { ONBOARDING_CATEGORY } from "@/lib/prompt-templates";
+import { createDraftProject, saveSelectedEngines, saveSelectedPrompts } from "@/app/(workspace)/orgs/[orgId]/projects/new/actions";
+import { ONBOARDING_CATEGORY } from "@/lib/prompts/templates";
 
 const ORG = "org-1";
 const PROJECT = "project-1";

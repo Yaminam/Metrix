@@ -1,5 +1,5 @@
-import { ogCard, OG_SIZE } from "@/lib/og-card";
-import { getPublishedBlogPost } from "@/lib/blog/service";
+import { ogCard, OG_SIZE } from "@/server/seo/og-card";
+import { getPublishedBlogPost } from "@/server/blog/service";
 
 export const alt = "Metrix blog";
 export const size = OG_SIZE;

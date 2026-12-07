@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { middleOfPack, scoreChange, scoreMonth } from "@/lib/brand-index/score";
-import { indexSpendBlock, matchMentions, NICHE_MONTH_CAP_USD } from "@/lib/brand-index/runner";
+import { indexSpendBlock, matchMentions, NICHE_MONTH_CAP_USD } from "@/server/brand-index/runner";
 
 const AIS = ["chatgpt", "gemini"] as const;
 

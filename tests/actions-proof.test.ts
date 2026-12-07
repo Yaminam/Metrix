@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
 import { makeWorld } from "./runs-fake-db";
-import { actionDelta, defaultActionTitle, referenceMeasure, summarizeAnswers, type MeasurementLike } from "@/lib/actions/rules";
-import { buildBrief } from "@/lib/actions/brief";
-import { cancelPendingProof, completeMeasurementsForRun, processActionMeasurements, startActionProof } from "@/lib/actions/measure";
+import { actionDelta, defaultActionTitle, referenceMeasure, summarizeAnswers, type MeasurementLike } from "@/lib/action-items/rules";
+import { buildBrief } from "@/lib/action-items/brief";
+import { cancelPendingProof, completeMeasurementsForRun, processActionMeasurements, startActionProof } from "@/server/action-items/measure";
 
 const NOW = new Date("2026-10-10T00:00:00Z");
 const DAY = 86_400_000;

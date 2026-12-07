@@ -2,8 +2,8 @@
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-import { ApiError, apiRoute, brandFor } from "@/lib/api/handler";
-import { brandRuns } from "@/lib/api/data";
+import { ApiError, apiRoute, brandFor } from "@/server/public-api/handler";
+import { brandRuns } from "@/server/public-api/data";
 
 export function GET(request: Request, { params }: { params: Promise<{ brandId: string }> }) {
   return apiRoute(request, async (ctx) => {

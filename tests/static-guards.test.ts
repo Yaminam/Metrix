@@ -18,7 +18,7 @@ function walk(dir: string, out: string[] = []): string[] {
 const rel = (f: string) => relative(process.cwd(), f);
 
 describe("every staff page guards itself (a layout alone does not gate a partial render)", () => {
-  const pages = walk(join(SRC, "app", "staff")).filter((f) => /[\\/]page\.tsx$/.test(f));
+  const pages = walk(join(SRC, "app", "(staff)", "staff")).filter((f) => /[\\/]page\.tsx$/.test(f));
 
   it("finds the staff pages", () => expect(pages.length).toBeGreaterThan(20));
 

@@ -1,11 +1,11 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { cookies } from "next/headers";
-import { createClient } from "@/lib/supabase/server";
-import { requireProjectAccess } from "@/lib/action-guards";
-import { withinRateLimit } from "@/lib/rate-limit";
-import { SITE_URL } from "@/lib/site";
-import { gscAuthUrl, gscConfigured } from "@/lib/gsc-oauth";
-import { GSC_STATE_COOKIE, GSC_STATE_TTL_MS, makeGscState } from "@/lib/gsc-state";
+import { createClient } from "@/server/supabase/server";
+import { requireProjectAccess } from "@/server/auth/action-guards";
+import { withinRateLimit } from "@/server/security/rate-limit";
+import { SITE_URL } from "@/config/site";
+import { gscAuthUrl, gscConfigured } from "@/server/gsc/oauth";
+import { GSC_STATE_COOKIE, GSC_STATE_TTL_MS, makeGscState } from "@/server/gsc/state";
 
 const UUID = /^[0-9a-f-]{36}$/i;
 

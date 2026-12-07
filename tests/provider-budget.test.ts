@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const sent: unknown[] = [];
-vi.mock("@/lib/email", () => ({
+vi.mock("@/server/email/send", () => ({
   sendBranded: vi.fn(async (o: unknown) => {
     sent.push(o);
     return { ok: true };
@@ -23,7 +23,7 @@ import {
   resetBudgetCache,
   serializeBudgets,
   type BudgetSummary,
-} from "@/lib/provider-budget";
+} from "@/server/spend/provider-budget";
 
 const SINCE = "2026-09-01T00:00:00.000Z";
 const budget = (over: Partial<{ prepaidUsd: number; hardStop: boolean; lowAlertPct: number }> = {}) => ({ prepaidUsd: 100, since: SINCE, lowAlertPct: 20, hardStop: true, ...over });

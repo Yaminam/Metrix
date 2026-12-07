@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 vi.mock("server-only", () => ({}));
-import { methodologyNotes } from "@/lib/brand-index/methodology";
+import { methodologyNotes } from "@/server/brand-index/methodology";
 
 const niche = { name: "CRM software", market: "India" };
 

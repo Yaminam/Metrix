@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { isGroundingRedirect, resolveGroundingCitations } from "@/lib/engines/gemini-redirects";
+import { isGroundingRedirect, resolveGroundingCitations } from "@/server/engines/gemini-redirects";
 
 const R = (id: string) => `https://vertexaisearch.cloud.google.com/grounding-api-redirect/${id}`;
 

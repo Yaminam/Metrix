@@ -2,14 +2,14 @@ import { jsonLdString } from "@/lib/jsonld";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check, ChevronRight, Clock, Sparkles } from "lucide-react";
-import { LandingHeader } from "@/components/landing/landing-header";
-import { LandingFooter } from "@/components/landing/landing-footer";
+import { LandingHeader } from "@/features/marketing/components/landing-header";
+import { LandingFooter } from "@/features/marketing/components/landing-footer";
 import { LogoMark } from "@/components/brand/logo";
-import { Container } from "@/components/landing/landing-ui";
-import { sectionId } from "@/lib/blog-content";
-import { BlogSectionView } from "@/components/blog/section-view";
-import { getPublishedBlogPost } from "@/lib/blog/service";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { Container } from "@/features/marketing/components/landing-ui";
+import { sectionId } from "@/content/blog";
+import { BlogSectionView } from "@/features/blog/components/section-view";
+import { getPublishedBlogPost } from "@/server/blog/service";
+import { SITE_NAME, SITE_URL } from "@/config/site";
 import { authorJsonLd, blogAuthor, blogReviewer, reviewerJsonLd } from "@/lib/blog/author";
 
 // Search results show about 60 characters of a title. Posts skip the site suffix and

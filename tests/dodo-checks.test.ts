@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { checkAddonPayment, checkPlanPayment, expectedAddonMinor, expectedPlanMinor, upgradeRevert } from "@/lib/dodo/checks";
+import { checkAddonPayment, checkPlanPayment, expectedAddonMinor, expectedPlanMinor, upgradeRevert } from "@/server/billing/dodo/checks";
 
 beforeEach(() => {
   vi.stubEnv("DODO_PRODUCT_STARTER_MONTHLY", "prod_sm");

@@ -1,0 +1,4 @@
+allowBuilds:
+  '@sentry/cli': false # set to true when uploading source maps at build time
+  sharp: false
+  unrs-resolver: false

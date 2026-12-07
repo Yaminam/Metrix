@@ -1,0 +1,34 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Least privilege: CI only reads the repository.
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      # LayoutProps and route types are generated; a fresh checkout does not have them yet.
+      - run: pnpm exec next typegen
+      - run: pnpm typecheck
+      - run: pnpm test
+      # Placeholder values only: the build needs the variables to exist, and the
+      # Supabase guard checks the URL/key shape — no real secrets are used in CI.
+      - run: pnpm build
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: https://kawaszeeenakyznxgket.supabase.co
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: eyJhbGciOiJIUzI1NiJ9.eyJyZWYiOiJrYXdhc3plZWVuYWt5em54Z2tldCIsInJvbGUiOiJhbm9uIn0.ci-placeholder
+          SUPABASE_SERVICE_ROLE_KEY: eyJhbGciOiJIUzI1NiJ9.eyJyZWYiOiJrYXdhc3plZWVuYWt5em54Z2tldCIsInJvbGUiOiJzZXJ2aWNlX3JvbGUifQ.ci-placeholder
+          NEXT_PUBLIC_SITE_URL: https://example.com

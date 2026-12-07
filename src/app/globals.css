@@ -1,0 +1,1016 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@custom-variant dark (&:where(.dark, .dark *));
+/* Short viewports (laptops up to ~940px tall): sections tighten so each one still fits a screen. */
+@custom-variant short (@media (max-height: 940px));
+/* Small, short phones (e.g. 360x740): the tightest spacing and type. */
+@custom-variant tiny (@media (max-height: 780px) and (max-width: 640px));
+
+/* MentionIndex brand: Ink #111111, Paper #F7F7F4, Soft Grey #E8E8E3, Signal Green #C6FF3D.
+   Signal Green is a highlight colour: it fills bars, rings, chips and primary buttons (always with ink
+   text on top). Text and icons that need the accent use --color-signal-strong, a deep olive that stays
+   readable on white. Engine and chart colours keep their meaning across themes. */
+:root {
+  --color-ink: #111111;
+  --color-ink-2: #1c1c1c;
+  --color-ink-3: #2a2a2a;
+  --color-ink-line: rgba(255, 255, 255, 0.1);
+  --color-ink-muted: #8a8a84;
+
+  --color-canvas: #f7f7f4;
+  --color-paper: #ffffff;
+  --color-line: #e8e8e3;
+
+  --color-text: #111111;
+  --color-text-muted: #5e5e58;
+  --color-text-faint: #85857e;
+  --color-brand: #3f6212;
+  --color-brand-wash: #f1f9db;
+  --nav-active-bg: #ececE7;
+  --nav-active-text: #111111;
+  --surface-shadow: 0 1px 2px rgba(17, 17, 17, 0.03), 0 8px 28px -20px rgba(17, 17, 17, 0.14);
+  --app-atmosphere: radial-gradient(ellipse 80% 45% at 85% 0%, #eef6d8, transparent 70%), linear-gradient(180deg, #fafaf7, #f7f7f4);
+
+  --color-signal: #c6ff3d;
+  --color-signal-strong: #3f6212;
+  --color-signal-wash: #f1f9db;
+
+  --color-amber: #a86a0a;
+  --color-amber-wash: #faf1e0;
+
+  --color-red: #c23b2f;
+  --color-red-wash: #f9ebe9;
+
+  /* Engine identity — validated categorical palette (dataviz skill, all 6 checks pass) */
+  --color-engine-chatgpt: #12a37f;
+  --color-engine-gemini: #3b72f6;
+  --color-engine-claude: #c7643a;
+  --color-engine-perplexity: #0e8aa3;
+  --color-engine-grok: #7d4fa6;
+  --color-engine-google: #34a853;
+
+  /* Chart status — sentiment (distinct from engine hues) */
+  --color-chart-positive: #3e8e1e;
+  --color-chart-neutral: #c9a227;
+  --color-chart-negative: #d0342c;
+
+  /* Chart chrome */
+  --color-chart-grid: #ececE7;
+  --color-chart-axis: #d6d6d0;
+
+  /* shadcn/ui base radius */
+  --radius: 0.875rem;
+}
+
+/* Dark theme: ink surfaces with Signal Green as the accent. Off-white text (never pure white) and
+   softened engine/chart hues keep long sessions comfortable. */
+.dark {
+  --color-canvas: #0f0f0f;
+  --color-paper: #181818;
+  --color-line: rgba(255, 255, 255, 0.08);
+
+  --color-text: #ededE9;
+  --color-text-muted: #a3a39b;
+  --color-text-faint: #76766f;
+  --color-brand: #c6ff3d;
+  --color-brand-wash: rgba(198, 255, 61, 0.1);
+  --nav-active-bg: #242424;
+  --nav-active-text: #ededE9;
+  --surface-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px -24px rgba(0, 0, 0, 0.7);
+  --app-atmosphere: radial-gradient(ellipse 80% 45% at 85% 0%, #1a1d12, transparent 70%), linear-gradient(180deg, #121212, #0f0f0f);
+
+  --color-signal: #b9ee3c;
+  --color-signal-strong: #c6ff3d;
+  --color-signal-wash: rgba(198, 255, 61, 0.09);
+  --color-amber: #d2a04f;
+  --color-amber-wash: rgba(210, 160, 79, 0.12);
+  --color-red: #de7b73;
+  --color-red-wash: rgba(222, 123, 115, 0.12);
+
+  --color-engine-chatgpt: #52b394;
+  --color-engine-gemini: #7496e6;
+  --color-engine-claude: #d18c6c;
+  --color-engine-perplexity: #53a9ba;
+  --color-engine-grok: #a489c4;
+  --color-engine-google: #67b27e;
+
+  --color-chart-positive: #8bcf4f;
+  --color-chart-neutral: #d2b457;
+  --color-chart-negative: #de7b73;
+  --color-chart-grid: rgba(255, 255, 255, 0.05);
+  --color-chart-axis: rgba(255, 255, 255, 0.14);
+}
+
+/* Signal Green is light in both themes, so any accent surface written with white or paper text gets
+   ink text instead. Deliberately outside any @layer so it wins over the utility classes. */
+.bg-signal.text-white,
+.bg-signal.text-paper,
+.dark .bg-signal-strong.text-white,
+.dark .hover\:bg-signal-strong.text-white:hover {
+  color: #111111;
+}
+
+@theme inline {
+  --color-ink: var(--color-ink);
+  --color-ink-2: var(--color-ink-2);
+  --color-ink-3: var(--color-ink-3);
+  --color-ink-muted: var(--color-ink-muted);
+
+  --color-canvas: var(--color-canvas);
+  --color-paper: var(--color-paper);
+  --color-line: var(--color-line);
+
+  --color-text: var(--color-text);
+  --color-text-muted: var(--color-text-muted);
+  --color-text-faint: var(--color-text-faint);
+
+  --color-signal: var(--color-signal);
+  --color-signal-strong: var(--color-signal-strong);
+  --color-signal-wash: var(--color-signal-wash);
+  --color-brand: var(--color-brand);
+  --color-brand-wash: var(--color-brand-wash);
+
+  --color-amber: var(--color-amber);
+  --color-amber-wash: var(--color-amber-wash);
+
+  --color-red: var(--color-red);
+  --color-red-wash: var(--color-red-wash);
+
+  --color-engine-chatgpt: var(--color-engine-chatgpt);
+  --color-engine-gemini: var(--color-engine-gemini);
+  --color-engine-claude: var(--color-engine-claude);
+  --color-engine-perplexity: var(--color-engine-perplexity);
+  --color-engine-grok: var(--color-engine-grok);
+  --color-engine-google: var(--color-engine-google);
+
+  --color-chart-positive: var(--color-chart-positive);
+  --color-chart-neutral: var(--color-chart-neutral);
+  --color-chart-negative: var(--color-chart-negative);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-display);
+
+  /* shadcn/ui tokens — aliased directly onto our existing, dataviz-validated
+     palette above. No second palette: every shadcn component that reaches
+     for bg-background/text-foreground/border-border/etc. resolves back to
+     the same --color-canvas/--color-text/--color-line/etc. vars the rest of
+     the app already uses, so .dark theming keeps working for free. */
+  --color-background: var(--color-canvas);
+  --color-foreground: var(--color-text);
+
+  --color-card: var(--color-paper);
+  --color-card-foreground: var(--color-text);
+
+  --color-popover: var(--color-paper);
+  --color-popover-foreground: var(--color-text);
+
+  --color-primary: var(--color-signal);
+  --color-primary-foreground: var(--color-paper);
+
+  --color-secondary: var(--color-canvas);
+  --color-secondary-foreground: var(--color-text);
+
+  --color-muted: var(--color-canvas);
+  --color-muted-foreground: var(--color-text-muted);
+
+  --color-accent: var(--color-signal-wash);
+  --color-accent-foreground: var(--color-signal-strong);
+
+  --color-destructive: var(--color-red);
+  --color-destructive-foreground: #ffffff;
+
+  --color-border: var(--color-line);
+  --color-input: var(--color-line);
+  --color-ring: var(--color-signal);
+
+  --color-sidebar: var(--color-canvas);
+  --color-sidebar-foreground: var(--color-text);
+  --color-sidebar-primary: var(--color-signal);
+  --color-sidebar-primary-foreground: #ffffff;
+  --color-sidebar-accent: color-mix(in srgb, var(--color-text) 6%, transparent);
+  --color-sidebar-accent-foreground: var(--color-text);
+  --color-sidebar-border: var(--color-line);
+  --color-sidebar-ring: var(--color-signal);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+html {
+  overflow-x: hidden;
+  color-scheme: light;
+  /* The landing header floats as position: fixed, so it no longer reserves
+     layout space — in-page anchor jumps (#pricing, #features, ...) need this
+     to land below it instead of underneath it. */
+  scroll-padding-top: 96px;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-text);
+}
+
+/* One atmosphere for the signed-in app, setup, and authentication. */
+.app-atmosphere {
+  background-color: var(--color-canvas);
+  background-image: var(--app-atmosphere);
+  background-attachment: fixed;
+  background-size: 100vw 100vh;
+}
+
+@layer components {
+  .surface-panel {
+    border: 1px solid var(--color-line);
+    border-radius: 18px;
+    background-color: var(--color-paper);
+    box-shadow: var(--surface-shadow);
+  }
+
+  /* Soft brand glow behind the Overview's headline number; dimmer in dark mode. */
+  .hero-glow {
+    background-image:
+      radial-gradient(70% 90% at 100% 0%, color-mix(in srgb, var(--color-signal) 16%, transparent), transparent 62%),
+      radial-gradient(60% 80% at 0% 100%, color-mix(in srgb, var(--color-engine-chatgpt) 10%, transparent), transparent 60%);
+  }
+  .dark .hero-glow {
+    background-image:
+      radial-gradient(70% 90% at 100% 0%, color-mix(in srgb, var(--color-signal) 8%, transparent), transparent 62%),
+      radial-gradient(60% 80% at 0% 100%, color-mix(in srgb, var(--color-engine-chatgpt) 5%, transparent), transparent 60%);
+  }
+
+  .page-heading-panel {
+    border: 1px solid color-mix(in srgb, var(--color-line) 80%, transparent);
+    border-radius: 20px;
+    background: linear-gradient(120deg, var(--color-paper) 60%, var(--color-signal-wash));
+    box-shadow: var(--surface-shadow);
+  }
+}
+
+.workspace-ui [data-slot="sidebar-inner"] {
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: 24px;
+  background: linear-gradient(180deg, var(--color-paper) 72%, color-mix(in srgb, var(--color-canvas) 40%, var(--color-paper)));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-paper) 60%, transparent), 0 4px 10px -6px color-mix(in srgb, var(--color-text) 16%, transparent), 0 20px 45px -24px color-mix(in srgb, var(--color-text) 22%, transparent);
+}
+
+/* The shadow above is mixed from the text colour, which is light in dark mode and would glow. */
+.dark .workspace-ui [data-slot="sidebar-inner"] {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.03), 0 4px 10px -6px rgba(0, 0, 0, 0.5), 0 20px 45px -24px rgba(0, 0, 0, 0.6);
+}
+
+.workspace-ui [data-slot="sidebar-container"] {
+  padding: 12px;
+}
+
+.workspace-ui [data-collapsible="icon"] :is([data-slot="sidebar-container"], [data-slot="sidebar-gap"]) {
+  width: calc(var(--sidebar-width-icon) + 24px);
+}
+
+.workspace-ui [data-slot="sidebar-content"],
+.staff-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--color-text) 15%, transparent) transparent;
+}
+
+.workspace-ui [data-slot="sidebar-inset"] {
+  background: transparent;
+}
+
+.workspace-navigation-link[aria-current="page"] {
+  background: var(--nav-active-bg);
+  color: var(--nav-active-text);
+  border-color: transparent;
+  box-shadow: 0 3px 8px -3px color-mix(in srgb, var(--color-text) 25%, transparent), inset 0 1px 0 rgba(255,255,255,0.08);
+}
+
+.dark .workspace-navigation-link[aria-current="page"] {
+  box-shadow: 0 3px 8px -3px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.workspace-navigation-link[aria-current="page"] .nav-icon {
+  color: inherit;
+}
+
+.workspace-sidebar-header {
+  background: radial-gradient(ellipse at 5% 0%, color-mix(in srgb, var(--color-brand-wash) 65%, transparent), transparent 85%);
+}
+
+.workspace-navigation-link:not([aria-current="page"]):hover .nav-icon {
+  background-color: var(--color-brand-wash);
+  color: var(--color-brand);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .workspace-navigation-link .nav-icon svg {
+    transition: transform 160ms ease;
+  }
+  .workspace-navigation-link:hover .nav-icon svg {
+    transform: scale(1.08);
+  }
+}
+
+.workspace-ui .app-content {
+  width: 100%;
+  max-width: 1520px;
+  margin-inline: auto;
+}
+
+.workspace-ui .app-content h1 {
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+.workspace-ui :is(button, a).bg-text,
+.workspace-ui :is(button, a).bg-signal,
+.workspace-ui :is(button, a).bg-signal-strong {
+  border-radius: 12px;
+}
+
+.workspace-ui :is(input, textarea, select):focus-visible {
+  outline-color: var(--color-brand);
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .app-atmosphere {
+    background-attachment: scroll;
+    background-size: 100% 100vh;
+  }
+}
+
+/* A soft wash of the brand green, with the text keeping its own colour: readable, not neon. */
+::selection {
+  background: rgba(132, 190, 30, 0.22);
+  color: inherit;
+}
+.dark ::selection {
+  background: rgba(198, 255, 61, 0.2);
+  color: inherit;
+}
+
+/* In the base layer so component utilities (e.g. focus:outline-none on
+   inputs that draw their own focus ring) can override it. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 2px;
+  }
+
+  button:not(:disabled),
+  a[href],
+  [role="button"]:not([aria-disabled="true"]),
+  summary,
+  label[for],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [role="button"][aria-disabled="true"],
+  select:disabled,
+  input:disabled {
+    cursor: not-allowed;
+  }
+}
+
+@keyframes modal-overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes modal-overlay-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes modal-content-in {
+  from { opacity: 0; transform: translate(-50%, -48%) scale(0.97); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+@keyframes modal-content-out {
+  from { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  to { opacity: 0; transform: translate(-50%, -48%) scale(0.97); }
+}
+
+.modal-overlay[data-state="open"] { animation: modal-overlay-in 150ms ease-out; }
+.modal-overlay[data-state="closed"] { animation: modal-overlay-out 120ms ease-in; }
+.modal-signal-overlay {
+  overflow: hidden;
+  background: rgba(8, 9, 13, 0.68);
+}
+.modal-signal-overlay::before {
+  content: "";
+  position: absolute;
+  inset: -24%;
+  background:
+    radial-gradient(circle at 18% 24%, color-mix(in srgb, var(--color-engine-gemini) 32%, transparent), transparent 30%),
+    radial-gradient(circle at 82% 18%, color-mix(in srgb, var(--color-chart-positive) 28%, transparent), transparent 27%),
+    radial-gradient(circle at 70% 86%, color-mix(in srgb, var(--color-engine-claude) 22%, transparent), transparent 29%),
+    radial-gradient(circle at 26% 88%, color-mix(in srgb, var(--color-engine-perplexity) 20%, transparent), transparent 27%);
+  filter: blur(28px);
+  opacity: 0.72;
+  animation: modal-signal-field 16s ease-in-out infinite alternate;
+}
+@keyframes modal-signal-field {
+  0% { transform: translate3d(-3%, -2%, 0) scale(0.96) rotate(-1deg); }
+  50% { transform: translate3d(4%, 3%, 0) scale(1.08) rotate(2deg); }
+  100% { transform: translate3d(-1%, 5%, 0) scale(1.02) rotate(-2deg); }
+}
+.modal-content {
+  transform: translate(-50%, -50%);
+}
+.modal-content[data-state="open"] { animation: modal-content-in 150ms ease-out; }
+.modal-content[data-state="closed"] { animation: modal-content-out 120ms ease-in; }
+
+/* Plan picker (billing): fades in over the signal backdrop. */
+@keyframes plans-sheet-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+.plans-overlay { animation: modal-overlay-in 200ms ease-out; }
+.plans-sheet { animation: plans-sheet-in 260ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.plans-step { animation: plans-sheet-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+@media (prefers-reduced-motion: reduce) {
+  .plans-overlay, .plans-sheet, .plans-step { animation: none; }
+}
+
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+/* Menus and popovers render in a portal; keep them above page content that
+   uses z-index (e.g. stretched-link cards whose controls sit at z-10). Radix
+   sets z-index inline on the wrapper, hence !important. Content that opts
+   into z-[60] (e.g. the account menu inside the z-50 mobile sidebar sheet)
+   keeps Radix's inline z-index, which it copies from the content. */
+[data-radix-popper-content-wrapper]:not(:has(> .z-\[60\])) {
+  z-index: 50 !important;
+}
+
+[data-radix-popper-content-wrapper] [data-state="open"].dropdown-content {
+  animation: menu-in 120ms ease-out;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+/* Landing page texture — a hairline instrument grid used behind every
+   section (not just the hero), so the page reads as one continuous panel
+   rather than stacked flat blocks. Uses the theme's own line color so it
+   looks right in both light and dark. */
+.bg-line-grid {
+  background-image:
+    linear-gradient(to right, var(--color-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.animate-float {
+  animation: float-y 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float {
+    animation: none;
+  }
+}
+
+/* Auth brand panel logo wall — each column holds its tiles twice, so a -50%
+   shift loops seamlessly. Transform-only, so it stays on the compositor. */
+@keyframes wall-up {
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
+}
+@keyframes wall-down {
+  from { transform: translateY(-50%); }
+  to { transform: translateY(0); }
+}
+.animate-wall-up {
+  animation: wall-up 45s linear infinite;
+}
+.animate-wall-down {
+  animation: wall-down 45s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-wall-up,
+  .animate-wall-down {
+    animation: none;
+  }
+}
+
+@keyframes signal-pulse {
+  0%, 100% { opacity: 0.35; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.6); }
+}
+.animate-signal-pulse {
+  animation: signal-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes query-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.animate-query-progress {
+  animation: query-progress 3.6s linear infinite;
+}
+
+@keyframes journey-progress {
+  0%, 5% { transform: scaleX(0); opacity: 0; }
+  12% { opacity: 1; }
+  82%, 92% { transform: scaleX(1); opacity: 1; }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+.animate-journey-progress {
+  animation: journey-progress 7.2s ease-in-out infinite;
+}
+
+@keyframes step-node {
+  0%, 7%, 100% { transform: translateY(0); }
+  3.5% { transform: translateY(-3px); box-shadow: 0 0 0 5px var(--color-canvas), 0 0 0 8px var(--color-signal-wash); }
+}
+.animate-step-node {
+  animation: step-node 7.2s ease-in-out infinite;
+}
+
+@keyframes ambient-drift {
+  0%, 100% { transform: translate3d(-6%, -4%, 0) scale(0.95); opacity: 0.5; }
+  50% { transform: translate3d(18%, 10%, 0) scale(1.12); opacity: 0.95; }
+}
+.animate-ambient-drift {
+  animation: ambient-drift 11s ease-in-out infinite;
+}
+.animate-ambient-drift-reverse {
+  animation: ambient-drift 14s ease-in-out -5s infinite reverse;
+}
+
+@keyframes workspace-light {
+  0%, 100% { transform: translate3d(-5%, -4%, 0) scale(0.92); opacity: 0.45; }
+  50% { transform: translate3d(22%, 14%, 0) scale(1.1); opacity: 0.9; }
+}
+.animate-workspace-light {
+  animation: workspace-light 18s ease-in-out infinite;
+}
+.animate-workspace-light-reverse {
+  animation: workspace-light 22s ease-in-out -8s infinite reverse;
+}
+
+/* Dashboard: staggered card entry. */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.animate-rise-in {
+  animation: rise-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Onboarding deck: moving grid floor and the "more slides" cues. */
+@keyframes grid-flow {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, 64px, 0); }
+}
+.animate-grid-flow {
+  animation: grid-flow 2.4s linear infinite;
+}
+@keyframes nudge-x {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(5px, 0, 0); }
+}
+.animate-nudge-x {
+  animation: nudge-x 1.4s ease-in-out infinite;
+}
+@keyframes wheel-dot {
+  0% { transform: translate3d(0, 0, 0); opacity: 1; }
+  70% { transform: translate3d(0, 7px, 0); opacity: 0; }
+  100% { transform: translate3d(0, 0, 0); opacity: 0; }
+}
+.animate-wheel-dot {
+  animation: wheel-dot 1.6s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-signal-pulse,
+  .animate-step-node,
+  .animate-ambient-drift,
+  .animate-ambient-drift-reverse,
+  .animate-workspace-light,
+  .animate-workspace-light-reverse,
+  .animate-rise-in,
+  .animate-grid-flow,
+  .animate-nudge-x,
+  .animate-wheel-dot,
+  .modal-signal-overlay::before {
+    animation: none;
+  }
+  .animate-query-progress,
+  .animate-journey-progress {
+    animation: none;
+    transform: scaleX(1);
+  }
+}
+
+/* Engine test in flight: a short bar sweeping across the track. */
+@keyframes engine-scan {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(320%); }
+}
+
+/* Run in progress: radar ripples from the centre and assistants orbiting it. Motion only when allowed. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes run-ripple {
+    0% { transform: scale(0.35); opacity: 0.55; }
+    100% { transform: scale(1); opacity: 0; }
+  }
+  @keyframes run-orbit {
+    to { transform: rotate(360deg); }
+  }
+  @keyframes run-orbit-reverse {
+    to { transform: rotate(-360deg); }
+  }
+  @keyframes run-core {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.12); }
+  }
+  .animate-run-ripple { animation: run-ripple 3s cubic-bezier(0.2, 0.6, 0.3, 1) infinite; }
+  .animate-run-orbit { animation: run-orbit 14s linear infinite; }
+  .animate-run-orbit-reverse { animation: run-orbit-reverse 14s linear infinite; }
+  .animate-run-core { animation: run-core 2.2s ease-in-out infinite; }
+}
+
+/* /platform/try-now hero backdrop: 3D colonnades of the mark's pill bars. A height wave
+   runs down each row and the scene sways slightly. Transform only; motion only when allowed. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes tn-pillar {
+    0%, 100% { transform: scaleY(1); }
+    50% { transform: scaleY(0.74); }
+  }
+  @keyframes tn-sway {
+    0%, 100% { transform: rotateY(var(--tn-turn)) translateZ(0); }
+    50% { transform: rotateY(calc(var(--tn-turn) * 0.88)) translateZ(-60px); }
+  }
+  .animate-tn-pillar { animation: tn-pillar 4s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+  .animate-tn-sway { animation: tn-sway 16s ease-in-out infinite; }
+}
+
+/* /platform/try-now customer marquee: the list is rendered twice, so a -50% shift loops seamlessly. */
+@keyframes tn-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-tn-marquee {
+  animation: tn-marquee 40s linear infinite;
+}
+.animate-tn-marquee:hover {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-tn-marquee {
+    animation: none;
+  }
+}
+
+/* /platform/try-now: cursor spotlight on cards (position set by SpotlightTracker). */
+.tn-spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.tn-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--color-text) 7%, transparent), transparent 60%);
+}
+.tn-spotlight:hover::before {
+  opacity: 1;
+}
+
+/* /platform/try-now plan finder slider: ink track filled up to --fill, Signal Green thumb. */
+.tn-range {
+  appearance: none;
+  /* 32px tall hit area, 6px visible track drawn in the middle. */
+  height: 32px;
+  background: linear-gradient(to right, var(--color-text) var(--fill, 0%), var(--color-line) var(--fill, 0%)) center / 100% 6px no-repeat;
+  border-radius: 999px;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.tn-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #c6ff3d;
+  border: 3px solid var(--color-text);
+  box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.4);
+  transition: transform 0.15s ease;
+}
+.tn-range::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+.tn-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #c6ff3d;
+  border: 3px solid var(--color-text);
+}
+
+/* /platform/try-now smoothness. One fixed, composited atmosphere layer replaces
+   background-attachment: fixed on every section (which repaints the viewport each scroll frame). */
+.tn-page.app-atmosphere,
+.tn-page .app-atmosphere {
+  background: transparent;
+}
+.tn-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--color-canvas);
+  background-image: var(--app-atmosphere);
+  background-size: 100% 100%;
+  will-change: transform;
+}
+/* CSS loops pause while their section is off screen (set by PauseOffscreen / PointerField). */
+[data-offscreen],
+[data-offscreen] * {
+  animation-play-state: paused !important;
+}
+/* Spotlight position is per card; not inheriting keeps a mouse move from restyling the card's subtree. */
+@property --mx {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 50%;
+}
+@property --my {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 50%;
+}
+
+/* /platform/try-now on phones: lighter 3D columns (half the pillars, no sway) for smooth
+   scrolling on mid-range devices, and bigger slider thumbs for thumbs. */
+@media (max-width: 767px) {
+  .tn-pillars > :nth-child(n + 6) {
+    display: none;
+  }
+  .animate-tn-sway {
+    animation: none;
+  }
+  .tn-range::-webkit-slider-thumb {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+/* Landing question ticker — each row holds its items twice, so a -50% shift loops
+   seamlessly. Hovering a row pauses it so a question can be read. */
+@keyframes marquee-left {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+@keyframes marquee-right {
+  from { transform: translate3d(-50%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+/* Each row slides as one GPU layer: no repaint per frame, nothing outside the row is touched. */
+.animate-marquee-left,
+.animate-marquee-right {
+  will-change: transform;
+  backface-visibility: hidden;
+}
+.animate-marquee-left {
+  animation: marquee-left 55s linear infinite;
+}
+.animate-marquee-right {
+  animation: marquee-right 65s linear infinite;
+}
+.pause-on-hover:hover .animate-marquee-left,
+.pause-on-hover:hover .animate-marquee-right {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-left,
+  .animate-marquee-right {
+    animation: none;
+  }
+}
+
+/* Hero aurora: big blurred colour blobs drifting on transform only (GPU), each on its own path. */
+@keyframes aurora-a {
+  0%, 100% { transform: translate3d(-12%, -8%, 0) scale(1); }
+  33% { transform: translate3d(14%, 6%, 0) scale(1.18); }
+  66% { transform: translate3d(-4%, 14%, 0) scale(0.92); }
+}
+@keyframes aurora-b {
+  0%, 100% { transform: translate3d(10%, 10%, 0) scale(1.1); }
+  50% { transform: translate3d(-16%, -10%, 0) scale(0.9); }
+}
+@keyframes aurora-c {
+  0%, 100% { transform: translate3d(0, 12%, 0) scale(0.95) rotate(0deg); }
+  50% { transform: translate3d(12%, -14%, 0) scale(1.2) rotate(40deg); }
+}
+.aurora-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  will-change: transform;
+  backface-visibility: hidden;
+}
+.aurora-a { animation: aurora-a 22s ease-in-out infinite; }
+.aurora-b { animation: aurora-b 26s ease-in-out infinite; }
+.aurora-c { animation: aurora-c 30s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .aurora-a,
+  .aurora-b,
+  .aurora-c { animation: none; }
+}
+
+/* Hero dot grid drifting diagonally: an oversized layer moved by exactly one tile, so it loops. */
+@keyframes grid-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-22px, -22px, 0); }
+}
+.animate-grid-drift {
+  animation: grid-drift 6s linear infinite;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-grid-drift { animation: none; }
+}
+
+/* Hero kinetic type: outlined words that briefly fill with their brand colour, one after another. */
+@keyframes kinetic-fill {
+  0%, 14%, 100% { color: transparent; }
+  4%, 10% { color: color-mix(in srgb, var(--kinetic-fill) 9%, transparent); }
+}
+.kinetic-word {
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--color-text) 7%, transparent);
+  animation: kinetic-fill 12s ease-in-out infinite;
+}
+/* The hero's word rows drift far slower than the ticker, so they stay in the background. */
+.kinetic-slow .animate-marquee-left,
+.kinetic-slow .animate-marquee-right {
+  animation-duration: 160s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .kinetic-word { animation: none; }
+}
+
+/* Hero 3D mark: a slow turn with a gentle float, and a sheen sweeping across the face. */
+@keyframes mark-turn {
+  0%, 100% { transform: rotateX(8deg) rotateY(-28deg) translateY(0); }
+  50% { transform: rotateX(-4deg) rotateY(28deg) translateY(-14px); }
+}
+@keyframes mark-sheen {
+  0%, 35% { transform: translateX(-130%) skewX(-18deg); }
+  65%, 100% { transform: translateX(230%) skewX(-18deg); }
+}
+@keyframes mark-shadow {
+  0%, 100% { transform: scale(1); opacity: 0.32; }
+  50% { transform: scale(0.84); opacity: 0.2; }
+}
+.animate-mark-turn { animation: mark-turn 9s ease-in-out infinite; transform-style: preserve-3d; will-change: transform; }
+.animate-mark-sheen { animation: mark-sheen 9s ease-in-out infinite; }
+.animate-mark-shadow { animation: mark-shadow 9s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .animate-mark-turn,
+  .animate-mark-sheen,
+  .animate-mark-shadow { animation: none; }
+}
+
+/* Hero ripples: rings pulse out from behind the 3D mark and fade (transform + opacity only). */
+@keyframes hero-ripple {
+  0% { transform: translate(-50%, -50%) scale(0.35); opacity: 0; }
+  12% { opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+}
+.hero-ripple {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 9999px;
+  animation: hero-ripple 9s cubic-bezier(0.25, 0.55, 0.35, 1) infinite;
+  will-change: transform, opacity;
+}
+/* Specks of light drifting slowly upward */
+@keyframes hero-speck {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  15%, 80% { opacity: 1; }
+  100% { transform: translate3d(var(--speck-x, 20px), -260px, 0); opacity: 0; }
+}
+.hero-speck {
+  position: absolute;
+  border-radius: 9999px;
+  animation: hero-speck var(--speck-d, 14s) ease-in-out infinite;
+  will-change: transform, opacity;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-ripple,
+  .hero-speck { animation: none; opacity: 0; }
+}
+
+/* Hero beams: short glowing streaks travelling along the grid lines (transform only). */
+@keyframes beam-x {
+  0% { transform: translate3d(-260px, 0, 0); opacity: 0; }
+  8% { opacity: 1; }
+  92% { opacity: 1; }
+  100% { transform: translate3d(calc(100vw + 260px), 0, 0); opacity: 0; }
+}
+@keyframes beam-y {
+  0% { transform: translate3d(0, -260px, 0); opacity: 0; }
+  8% { opacity: 1; }
+  92% { opacity: 1; }
+  100% { transform: translate3d(0, 1100px, 0); opacity: 0; }
+}
+.hero-beam-x { animation: beam-x var(--beam-d, 6s) linear infinite; will-change: transform; }
+.hero-beam-y { animation: beam-y var(--beam-d, 6s) linear infinite; will-change: transform; }
+/* Shimmer across the highlighted headline words */
+@keyframes text-shimmer {
+  0% { background-position: 200% 50%; }
+  100% { background-position: -200% 50%; }
+}
+.animate-text-shimmer { animation: text-shimmer 6s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-beam-x,
+  .hero-beam-y { animation: none; opacity: 0; }
+  .animate-text-shimmer { animation: none; }
+}
+
+/* Load splash: the MentionIndex tile builds itself, then the whole screen fades away (CSS only). */
+.hl-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: var(--color-canvas, #f7f7f4);
+  animation: hl-splash-out 0.5s cubic-bezier(0.65, 0, 0.35, 1) 1.15s forwards;
+}
+.hl-splash-tile {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  border-radius: 26px;
+  background: #111111 radial-gradient(120% 90% at 22% 12%, rgba(255, 255, 255, 0.16), transparent 55%);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.12), 0 22px 44px -18px rgba(17, 17, 17, 0.55);
+  animation: hl-tile-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.hl-splash-mark { width: 44px; height: auto; overflow: visible; }
+.hl-bar { transform-box: fill-box; transform-origin: 50% 100%; }
+.hl-bar-l { animation: hl-bar-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both; }
+.hl-bar-r { animation: hl-bar-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.32s both; }
+.hl-bar-m { transform-origin: 50% 50%; animation: hl-bar-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.55s both; }
+.hl-splash-word {
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #111111;
+  animation: hl-word-in 0.5s ease 0.6s both;
+}
+@keyframes hl-tile-in { from { opacity: 0; transform: scale(0.7) rotate(-8deg); } to { opacity: 1; transform: none; } }
+@keyframes hl-bar-up { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes hl-bar-pop { from { transform: scale(0); } to { transform: scale(1); } }
+@keyframes hl-word-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes hl-splash-out { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .hl-splash { animation-delay: 0.3s; animation-duration: 0.3s; }
+  .hl-splash-tile, .hl-bar, .hl-splash-word { animation: none; }
+}

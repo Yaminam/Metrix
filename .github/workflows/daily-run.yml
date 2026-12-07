@@ -1,0 +1,23 @@
+# Runs the daily job (subscription lapses, payment and trial emails, answer
+# re-analysis, then the visibility checks) by calling the production endpoint.
+# Host-agnostic: it only needs the deployed URL and the shared CRON_SECRET.
+# Add CRON_SECRET under Settings > Secrets and variables > Actions.
+name: Daily run
+on:
+  schedule:
+    - cron: "30 21 * * *" # 03:00 IST
+  workflow_dispatch: {}
+permissions: {}
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call the scheduler
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          test -n "$CRON_SECRET" || { echo "CRON_SECRET is not set"; exit 1; }
+          curl --fail-with-body --silent --show-error --max-time 900 \
+            -X POST "https://haylow.ai/api/cron/run-checks" \
+            -H "Authorization: Bearer $CRON_SECRET"

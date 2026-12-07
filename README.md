@@ -186,6 +186,22 @@ Production mein yo route 404 de, to grahak ne nakli maal konni dikhe. Asli maal 
 
 Public site aiyan banayo ki Google bhi padhe aur AI bhi thaaro naam le: poori site ko ek schema.org graph, jathe chahije wathe `FAQPage`, `BreadcrumbList` aur `BlogPosting`, FAQ ka jawab HTML mein hi, `llms.txt` / `llms-full.txt`, aur `robots.txt` mein AI crawler ke liye saaf niyam.
 
+## Seth ji ko gyaan: raat waalo edition 🌙
+
+Dhando ho ki developer ki zindagi, seth ji ka niyam saglai chale:
+
+- **Dark mode** raat ke liye banayo hai. Uke baad kai karno hai, wo thaari marzi. 😏🌙
+- **Pehli raat aur pehlo deploy**, dono mein ghabraahat hove. Shuru karan su pehla `pnpm check` chala lejo. 😏
+- **Run check** ek baar mein maza konni de, kai baar chalaano padse. Pehli baar mein kisne satisfaction milyo? 😉
+- **Trial 7 din ko hai.** Pasand aave to pakko rishto, nahi to "just friends" bana rahjo. 💔
+- **Metrix lambo chale**, beech mein thake konni. Performance ki chinta mat karo. 💪😏
+- **Ghunghat ke peeche ko chehro** aur API ke peeche ko jawab, Metrix dono dikha de. 👀
+- **Cron job** raat ne chupchaap aave, apno kaam kare aur bina awaaz chalyo jaave. Koi ne pato bhi konni chale. 🤫
+- **Test fail ho jaave** to rona mat. Rishtaan mein bhi pehli baar mein kuch pass konni hove. 😅
+- **Friday ne production pe deploy karyo?** Shok sabha Monday ne 11 baje rakhi hai. 🕯️
+- **Bina backup ke migration chalaayo?** Vasiyat likh lejo, aur password bhi usi mein. 💀
+- **Competitor AI mein pehlo aave** aur tu konni? Raat ne neend konni aasi. Metrix kholo, kam su kam rona to data ke saath hosi. 📉
+
 ## License
 
 Proprietary. Saglo haq surakshit hai. Bina poochhe uthaayo to seth ji naraaz ho jaasi, aur seth ji ko vakil seth ji su bhi tez hai. 💀🙏

@@ -2,11 +2,11 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { randomBytes } from "node:crypto";
 import { makeWorld } from "./runs-fake-db";
 
-import { orgSharingActive, orgSharingAllowed } from "@/lib/reports/share-access";
+import { orgSharingActive, orgSharingAllowed } from "@/server/reports/share-access";
 import { NO_BRANDING, loadBranding } from "@/lib/reports/branding";
 import { revokeMemberGrants } from "@/lib/team/revoke-grants";
-import { staffIdentityOk, staffUserIds } from "@/lib/staff";
-import { makeGscState, readGscState } from "@/lib/gsc-state";
+import { staffIdentityOk, staffUserIds } from "@/server/staff/staff";
+import { makeGscState, readGscState } from "@/server/gsc/state";
 
 afterEach(() => {
   vi.unstubAllEnvs();

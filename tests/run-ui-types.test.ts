@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isStale, normalizeProgress, relativeTime } from "@/components/dashboard/run-types";
+import { isStale, normalizeProgress, relativeTime } from "@/features/runs/components/run-types";
 
 describe("run ui helpers", () => {
   it("normalizes the engine progress shape", () => {

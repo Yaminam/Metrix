@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hrefWith } from "@/components/staff/table-bits";
+import { hrefWith } from "@/features/staff/components/table-bits";
 
 describe("hrefWith", () => {
   it("keeps current params and applies overrides", () => {

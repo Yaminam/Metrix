@@ -1,12 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { processRun } from "@/lib/runs/process";
-import { createRun } from "@/lib/runs/create";
+import { processRun } from "@/server/runs/process";
+import { createRun } from "@/server/runs/create";
 import { failureRateTooHigh, promptIdsWithinAccountLimit, FAILURE_STOP_MIN_ATTEMPTS } from "@/lib/runs/rules";
 import { effectiveTier } from "@/lib/engines/model-tiers";
-import { clampPromptText, MAX_CHECK_PROMPT_CHARS } from "@/lib/engines/run-check";
-import { llmBlockReason } from "@/lib/action-guards";
-import { isFreemailDomain } from "@/lib/disposable-domains";
-import { costToCredits } from "@/lib/credits";
+import { clampPromptText, MAX_CHECK_PROMPT_CHARS } from "@/server/engines/run-check";
+import { llmBlockReason } from "@/server/auth/action-guards";
+import { isFreemailDomain } from "@/config/disposable-domains";
+import { costToCredits } from "@/lib/billing/credits";
 import { makeWorld, standardRpcs, type Row } from "./runs-fake-db";
 
 describe("pure rules", () => {

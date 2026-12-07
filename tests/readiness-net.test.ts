@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { isPrivateAddress, normalizeDomain, safeFetch } from "@/lib/readiness/net";
+import { isPrivateAddress, normalizeDomain, safeFetch } from "@/server/readiness/net";
 import { allowReadinessCheck, resetReadinessLimits } from "@/lib/readiness/limit";
 
 describe("normalizeDomain", () => {

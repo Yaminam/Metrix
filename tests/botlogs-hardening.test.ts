@@ -20,7 +20,7 @@ import {
   redactSegments,
   unescapeLog,
 } from "@/lib/botlogs/parse";
-import { LogStreamError, MAX_DECOMPRESSED_BYTES, processLogStream } from "@/lib/botlogs/stream";
+import { LogStreamError, MAX_DECOMPRESSED_BYTES, processLogStream } from "@/server/botlogs/stream";
 import { parseBotSummary } from "@/lib/botlogs/summary";
 
 const NOW = Date.UTC(2026, 9, 12, 12, 0, 0); // 12 Oct 2026

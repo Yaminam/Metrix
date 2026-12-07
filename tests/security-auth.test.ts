@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from "vitest";
 import { safeNextPath } from "@/lib/terms-acceptance";
-import { clientIpFromHeaders } from "@/lib/client-ip";
-import { verifyBearerSecret } from "@/lib/verify-bearer";
+import { clientIpFromHeaders } from "@/server/security/client-ip";
+import { verifyBearerSecret } from "@/server/security/verify-bearer";
 import { authErrorMessage, isWeakPasswordError } from "@/lib/auth-errors";
-import { normalizePath } from "@/lib/supabase/proxy";
-import { visitorCountry } from "@/lib/geo";
+import { normalizePath } from "@/server/supabase/proxy";
+import { visitorCountry } from "@/server/security/geo";
 
 const h = (o: Record<string, string>) => ({ get: (k: string) => o[k.toLowerCase()] ?? null });
 

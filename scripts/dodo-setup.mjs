@@ -6,7 +6,7 @@
 //
 // Safe to run again: anything whose env var is already set is skipped, so nothing is created twice.
 // Uses DODO_PAYMENTS_ENVIRONMENT (test_mode by default). Prices mirror PLAN_DEFS / ADDONS in
-// src/lib/commercials.ts; keep the two in step if prices change.
+// src/lib/billing/commercials.ts; keep the two in step if prices change.
 import { readFileSync, writeFileSync } from "node:fs";
 
 const ENV_FILE = ".env.local";
@@ -21,16 +21,16 @@ const webhookUrl = (() => {
 
 // USD cents. Plans renew open-endedly (10-year subscription period); customers cancel from Billing.
 const PLANS = [
-  { env: "DODO_PRODUCT_STARTER_MONTHLY", name: "MentionIndex Starter (monthly)", cents: 4900, every: "Month" },
-  { env: "DODO_PRODUCT_STARTER_ANNUAL", name: "MentionIndex Starter (annual)", cents: 49000, every: "Year" },
-  { env: "DODO_PRODUCT_PRO_MONTHLY", name: "MentionIndex Pro (monthly)", cents: 12900, every: "Month" },
-  { env: "DODO_PRODUCT_PRO_ANNUAL", name: "MentionIndex Pro (annual)", cents: 129000, every: "Year" },
-  { env: "DODO_PRODUCT_ADVANCED_MONTHLY", name: "MentionIndex Advanced (monthly)", cents: 29900, every: "Month" },
-  { env: "DODO_PRODUCT_ADVANCED_ANNUAL", name: "MentionIndex Advanced (annual)", cents: 299000, every: "Year" },
+  { env: "DODO_PRODUCT_STARTER_MONTHLY", name: "Metrix Starter (monthly)", cents: 4900, every: "Month" },
+  { env: "DODO_PRODUCT_STARTER_ANNUAL", name: "Metrix Starter (annual)", cents: 49000, every: "Year" },
+  { env: "DODO_PRODUCT_PRO_MONTHLY", name: "Metrix Pro (monthly)", cents: 12900, every: "Month" },
+  { env: "DODO_PRODUCT_PRO_ANNUAL", name: "Metrix Pro (annual)", cents: 129000, every: "Year" },
+  { env: "DODO_PRODUCT_ADVANCED_MONTHLY", name: "Metrix Advanced (monthly)", cents: 29900, every: "Month" },
+  { env: "DODO_PRODUCT_ADVANCED_ANNUAL", name: "Metrix Advanced (annual)", cents: 299000, every: "Year" },
 ];
 const ADDONS = [
-  { env: "DODO_PRODUCT_ADDON_CREDITS_500", name: "MentionIndex +500 credits", cents: 3900 },
-  { env: "DODO_PRODUCT_ADDON_CREDITS_1500", name: "MentionIndex +1,500 credits", cents: 9900 },
+  { env: "DODO_PRODUCT_ADDON_CREDITS_500", name: "Metrix +500 credits", cents: 3900 },
+  { env: "DODO_PRODUCT_ADDON_CREDITS_1500", name: "Metrix +1,500 credits", cents: 9900 },
 ];
 
 async function call(path, body) {
@@ -99,7 +99,7 @@ if (webhookUrl) {
     console.log("skip  webhook (DODO_PAYMENTS_WEBHOOK_SECRET already set)");
   } else {
     // No event filter: the endpoint gets every event and ignores the ones it does not handle.
-    const hook = await call("/webhooks", { url: webhookUrl, description: "MentionIndex billing" });
+    const hook = await call("/webhooks", { url: webhookUrl, description: "Metrix billing" });
     const { secret } = await call(`/webhooks/${encodeURIComponent(hook.id)}/secret`);
     saveEnv("DODO_PAYMENTS_WEBHOOK_SECRET", secret);
     console.log(`made  webhook ${hook.id} -> ${webhookUrl} (secret saved to ${ENV_FILE})`);

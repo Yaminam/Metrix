@@ -3,15 +3,15 @@
 // Everything here is written as one connected schema.org graph: a single
 // Organization, WebSite and SoftwareApplication node that every page points
 // back at by @id, plus per-page WebPage / FAQPage / BreadcrumbList nodes.
-// Assistants and crawlers that read JSON-LD then see one entity (MentionIndex)
+// Assistants and crawlers that read JSON-LD then see one entity (Metrix)
 // described consistently across the site instead of eleven unrelated pages.
 //
 // Rule for this file: only claims we can stand behind. No ratings, no review
 // counts, no customer numbers.
 
-import { SITE_NAME, SITE_TAGLINE, SITE_URL } from "./site";
-import { LEGAL } from "./legal";
-import { PLAN_DEFS, TRIAL_DEF, type PaidPlanId } from "./commercials";
+import { SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/config/site";
+import { LEGAL } from "@/config/legal-entity";
+import { PLAN_DEFS, TRIAL_DEF, type PaidPlanId } from "@/lib/billing/commercials";
 
 export const ORG_ID = `${SITE_URL}/#organization`;
 export const SITE_ID = `${SITE_URL}/#website`;

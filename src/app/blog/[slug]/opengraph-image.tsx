@@ -1,7 +1,7 @@
-import { ogCard, OG_SIZE } from "@/lib/og-card";
-import { getPublishedBlogPost } from "@/lib/blog/service";
+import { ogCard, OG_SIZE } from "@/server/seo/og-card";
+import { getPublishedBlogPost } from "@/server/blog/service";
 
-export const alt = "MentionIndex blog";
+export const alt = "Metrix blog";
 export const size = OG_SIZE;
 export const contentType = "image/png";
 
@@ -10,7 +10,7 @@ export default async function Image(props: { params: Promise<{ slug: string }> }
   const post = await getPublishedBlogPost(slug);
   return ogCard({
     eyebrow: post?.category ?? "Blog",
-    title: post?.title ?? "MentionIndex blog",
+    title: post?.title ?? "Metrix blog",
     subtitle: post?.description ?? "Practical guides on AI search visibility.",
   });
 }

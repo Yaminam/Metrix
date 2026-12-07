@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { evaluateSpend } from "@/lib/spend";
+import { evaluateSpend } from "@/lib/spend/guard";
 import {
   cooldownRemainingSeconds,
   creditsCountedToday,
@@ -8,7 +8,7 @@ import {
   isTrialExpired,
   runLimited,
 } from "@/lib/runs/rules";
-import { costToCredits } from "@/lib/credits";
+import { costToCredits } from "@/lib/billing/credits";
 
 describe("spend rules", () => {
   const base = { monthlyCapUsd: 150, paused: false, spentUsd: 0 };

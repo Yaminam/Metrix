@@ -9,7 +9,7 @@ describe("blog author", () => {
     vi.stubEnv("BLOG_REVIEWER_NAME", "");
     const a = blogAuthor();
     expect(a.isPerson).toBe(false);
-    expect(a.name).toBe("MentionIndex editorial team");
+    expect(a.name).toBe("Metrix editorial team");
     expect(authorJsonLd(a)["@type"]).toBe("Organization");
     expect(blogReviewer()).toBeUndefined();
     expect(reviewerJsonLd()).toEqual({});

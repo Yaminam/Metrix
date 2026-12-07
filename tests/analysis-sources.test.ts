@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { buildSourceRows, classifyUnknownDomains, classifyUrl, ruleDomainType } from "@/lib/analysis/sources";
+import { buildSourceRows, classifyUnknownDomains, classifyUrl, ruleDomainType } from "@/server/analysis/sources";
 
 const own = { names: ["Acme"], domain: "acme.com" };
 

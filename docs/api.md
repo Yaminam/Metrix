@@ -1,4 +1,4 @@
-# MentionIndex read API (v1)
+# Metrix read API (v1)
 
 Read-only access to a workspace's AI visibility data, for Looker Studio, spreadsheets, BI tools or your
 own dashboards. Available on paid plans.
@@ -73,7 +73,7 @@ Example client configuration:
 ```json
 {
   "mcpServers": {
-    "mentionindex": {
+    "metrix": {
       "type": "http",
       "url": "https://visibilityos.ai/api/mcp",
       "headers": { "Authorization": "Bearer vos_..." }

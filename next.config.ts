@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 import { withSentryConfig } from "@sentry/nextjs";
-import { BLOG_REDIRECTS } from "./src/lib/blog-redirects";
+import { BLOG_REDIRECTS } from "./src/content/blog-redirects";
 
 // Security headers for every response. The CSP is split on purpose:
 //  - ENFORCED: the directives that cannot break a page (no framing, no plugins,
@@ -50,9 +50,10 @@ const nextConfig: NextConfig = {
     return [
       { source: "/tools/ai-readiness-checker", destination: "/tools/ai-visibility-checker", permanent: true },
       // The pricing comparison was published under the product's old name.
-      { source: "/compare/visibility-os-pricing-india", destination: "/compare/mentionindex-pricing-india", permanent: true },
-      { source: "/compare/haylow-pricing-india", destination: "/compare/mentionindex-pricing-india", permanent: true },
-      // Duplicate blog posts merged into one (see src/lib/blog-redirects.ts).
+      { source: "/compare/visibility-os-pricing-india", destination: "/compare/metrix-pricing-india", permanent: true },
+      { source: "/compare/haylow-pricing-india", destination: "/compare/metrix-pricing-india", permanent: true },
+      { source: "/compare/mentionindex-pricing-india", destination: "/compare/metrix-pricing-india", permanent: true },
+      // Duplicate blog posts merged into one (see src/content/blog-redirects.ts).
       ...Object.entries(BLOG_REDIRECTS).map(([from, to]) => ({ source: `/blog/${from}`, destination: `/blog/${to}`, permanent: true })),
     ];
   },

@@ -1,4 +1,4 @@
-import type { EngineId } from "@/lib/engines";
+import type { EngineId } from "@/config/engines";
 import type { Citation } from "@/lib/engines/types";
 
 /** What the analysis step learns from ONE stored answer. */

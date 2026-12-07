@@ -1,10 +1,10 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { ALL_PROMPT_CATEGORIES } from "@/lib/prompt-templates";
-import type { EngineId } from "@/lib/engines";
+import { ALL_PROMPT_CATEGORIES } from "@/lib/prompts/templates";
+import type { EngineId } from "@/config/engines";
 import { selectInChunks } from "@/lib/supabase/in-chunks";
 import { priorityScore, type PriorityPart } from "@/lib/metrics/priority-score";
 import { isIntent, type PromptIntent } from "@/lib/prompts/labels";
-import { promptDemand } from "@/lib/gsc-demand";
+import { promptDemand } from "@/lib/gsc/demand";
 
 export type PromptRow = {
   id: string;

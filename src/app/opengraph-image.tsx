@@ -1,13 +1,14 @@
-import { ogCard, OG_SIZE } from "@/lib/og-card";
+import { ogCard, OG_SIZE } from "@/server/seo/og-card";
 
-export const alt = "MentionIndex: AI search visibility for brands";
+export const alt = "Metrix: your next customer is asking AI. See how AI sees your brand.";
 export const size = OG_SIZE;
 export const contentType = "image/png";
 
 export default function Image() {
   return ogCard({
-    eyebrow: "AI search visibility",
-    title: "See where your brand stands in AI answers.",
-    subtitle: "Track how often ChatGPT, Gemini, Claude, Perplexity and Grok name you, with position, sentiment and sources.",
+    eyebrow: "AI visibility analytics",
+    title: "Your next customer is asking AI.",
+    highlight: "asking AI.",
+    subtitle: "See how AI sees your brand. Track mentions, competitors and the sources behind every answer.",
   });
 }

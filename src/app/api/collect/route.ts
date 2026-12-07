@@ -1,7 +1,7 @@
-import { clientIpFromHeaders } from "@/lib/client-ip";
+import { clientIpFromHeaders } from "@/server/security/client-ip";
 import { NextResponse, type NextRequest } from "next/server";
-import { createServiceClient } from "@/lib/supabase/service";
-import { visitorCountry } from "@/lib/geo";
+import { createServiceClient } from "@/server/supabase/service";
+import { visitorCountry } from "@/server/security/geo";
 
 // Cookieless page-view counter. Stores no IP, cookie or visitor id (see
 // migration 0041). Only public marketing paths are ever recorded.

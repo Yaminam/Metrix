@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { memoryRateLimit, resetMemoryRateLimit } from "@/lib/rate-limit-memory";
+import { memoryRateLimit, resetMemoryRateLimit } from "@/server/security/rate-limit-memory";
 
 beforeEach(() => resetMemoryRateLimit());
 
@@ -22,10 +22,10 @@ describe("withinRateLimit fallback", () => {
   it("falls back to the memory limiter instead of failing open when the RPC errors", async () => {
     vi.resetModules();
     vi.doMock("next/headers", () => ({ headers: async () => new Headers() }));
-    vi.doMock("@/lib/supabase/service", () => ({
+    vi.doMock("@/server/supabase/service", () => ({
       createServiceClient: () => ({ rpc: async () => ({ data: null, error: { message: "down" } }) }),
     }));
-    const { withinRateLimit } = await import("@/lib/rate-limit");
+    const { withinRateLimit } = await import("@/server/security/rate-limit");
     const results = [];
     for (let i = 0; i < 4; i++) results.push(await withinRateLimit("login:x", 3, 60));
     expect(results).toEqual([true, true, true, false]);
@@ -34,8 +34,8 @@ describe("withinRateLimit fallback", () => {
   it("uses the database answer when the RPC works", async () => {
     vi.resetModules();
     vi.doMock("next/headers", () => ({ headers: async () => new Headers() }));
-    vi.doMock("@/lib/supabase/service", () => ({ createServiceClient: () => ({ rpc: async () => ({ data: false, error: null }) }) }));
-    const { withinRateLimit } = await import("@/lib/rate-limit");
+    vi.doMock("@/server/supabase/service", () => ({ createServiceClient: () => ({ rpc: async () => ({ data: false, error: null }) }) }));
+    const { withinRateLimit } = await import("@/server/security/rate-limit");
     expect(await withinRateLimit("k", 3, 60)).toBe(false);
   });
 });

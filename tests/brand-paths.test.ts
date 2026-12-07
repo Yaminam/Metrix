@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { matchPathPrefix, normalizePathList, normalizePathPrefix, parseBrandUrl, pathUnderPrefix, urlHostAndPath } from "@/lib/brand-url";
 import { detectOwnInText, isOwnDomain, isOwnUrl, ownPathOf } from "@/lib/analysis/brands";
-import { buildSourceRows, ruleDomainType } from "@/lib/analysis/sources";
+import { buildSourceRows, ruleDomainType } from "@/server/analysis/sources";
 import { ownCitationKeys } from "@/lib/metrics/own-keys";
 import { brandInputKey, needsReanalysis } from "@/lib/onboarding/flow";
 

@@ -1,14 +1,14 @@
 import { NextResponse } from "next/server";
 import * as Sentry from "@sentry/nextjs";
-import { verifyBearerSecret } from "@/lib/verify-bearer";
-import { createServiceClient } from "@/lib/supabase/service";
-import { IndexSpendError, monthKey, processRunBatch, scoreNicheMonth, startRun } from "@/lib/brand-index/runner";
-import { brandIndexTick } from "@/lib/brand-index/schedule";
+import { verifyBearerSecret } from "@/server/security/verify-bearer";
+import { createServiceClient } from "@/server/supabase/service";
+import { IndexSpendError, monthKey, processRunBatch, scoreNicheMonth, startRun } from "@/server/brand-index/runner";
+import { brandIndexTick } from "@/server/brand-index/schedule";
 
-// Brand Index runs (src/lib/brand-index/runner.ts). Same secret as the daily cron.
+// Brand Index runs (src/server/brand-index/runner.ts). Same secret as the daily cron.
 //
 // Scheduled: a server cron sends {"action":"tick"} every 10 minutes (deploy/README.md). Each tick does one batch
-// of whichever run is due and scores the month when a run finishes (src/lib/brand-index/schedule.ts).
+// of whichever run is due and scores the month when a run finishes (src/server/brand-index/schedule.ts).
 //
 // By hand, one batch per call: call "run" until `remaining` is 0, then once with "score":
 //

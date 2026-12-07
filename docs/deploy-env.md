@@ -12,7 +12,7 @@ Set these on your host. Never commit real values. Names only are listed here.
 | `GOOGLE_AI_MODE_API_URL`, `GOOGLE_AI_MODE_API_KEY`, `GOOGLE_AI_MODE_COST_USD` | Server only. Our search-data API for the Google AI Mode engine (off until set and the engine is activated) |
 | `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`, `GSC_TOKEN_KEY` | Server only. Search Console login (read-only). Redirect URI `{SITE_URL}/api/gsc/callback`. `GSC_TOKEN_KEY` = 32 random bytes, base64; rotating it disconnects every brand (stored tokens can no longer be decrypted) |
 | `RESEND_API_KEY` | Server only |
-| `EMAIL_FROM` | `MentionIndex <hello@visibilityos.ai>` |
+| `EMAIL_FROM` | `Metrix <hello@visibilityos.ai>` |
 | `STAFF_EMAILS` | `abrar.navalur@garageaistack.com,saurabh@garagecollective.agency,anjali@garagecollective.agency`. Main-app perks only (e.g. the run rate-limit exemption); does not open the control panel |
 | `ADMIN_PATH` | Control panel URL prefix, e.g. `hq-abc123`. The panel is served only at `/<value>` and its sign-in at `/<value>/login`; `/staff` returns 404. Server-only runtime value, never shipped to browsers. Defence in depth only: the control panel's own sign-in (accounts in the `staff_accounts` table, sessions signed with `ADMIN_SESSION_SECRET`) is the real protection and is enforced on every staff page and action. `NEXT_PUBLIC_ADMIN_PATH` still works as a deprecated fallback, but it is baked into browser JS: rename it and rebuild |
 | `ADMIN_SESSION_SECRET` | 32+ random characters; signs the control panel session cookie. Unset = control panel sign-in disabled. Rotating it signs everyone out of the panel |
@@ -28,7 +28,7 @@ Set these on your host. Never commit real values. Names only are listed here.
 | `SENTRY_AUTH_TOKEN` | Build-time only (not runtime). Uploads source maps so error traces show real code. Create at Sentry > Settings > Auth Tokens with project:releases and org:read |
 | `SENTRY_ORG`, `SENTRY_PROJECT` | Build-time only. Override the Sentry org/project used for the source-map upload (defaults: `garage-productions-no` / `visibility-os-web`). Ignored when `SENTRY_AUTH_TOKEN` is unset |
 | `INDEXNOW_KEY` | Search-engine pings on blog publish. Any 8 to 128 character hex string. Served at `/indexnow-key.txt` for verification |
-| `BLOG_AUTHOR_NAME`, `BLOG_AUTHOR_TITLE`, `BLOG_AUTHOR_URL` | Blog byline and BlogPosting `author`. Unset means the byline reads "MentionIndex editorial team" (an Organization) |
+| `BLOG_AUTHOR_NAME`, `BLOG_AUTHOR_TITLE`, `BLOG_AUTHOR_URL` | Blog byline and BlogPosting `author`. Unset means the byline reads "Metrix editorial team" (an Organization) |
 | `BLOG_REVIEWER_NAME` | Optional. Shows "Reviewed by" on posts and adds `reviewedBy` to the JSON-LD |
 | `NEXT_PUBLIC_LEGAL_ENTITY`, `NEXT_PUBLIC_LEGAL_ADDRESS`, `NEXT_PUBLIC_GRIEVANCE_OFFICER`, `NEXT_PUBLIC_LEGAL_JURISDICTION` | Shown on legal pages and email footers |
 | `NEXT_PUBLIC_LEGAL_EMAIL`, `NEXT_PUBLIC_SUPPORT_EMAIL`, `NEXT_PUBLIC_BILLING_EMAIL`, `NEXT_PUBLIC_SECURITY_EMAIL` | Default to legal@/support@/billing@/security@visibilityos.ai |
@@ -88,7 +88,7 @@ still applies the payment.
 
 **Dodo dashboard setup**
 1. Create six subscription products (Starter, Pro, Advanced x monthly, annual) priced in USD to match
-   `PLAN_DEFS` in `src/lib/commercials.ts` ($49/$129/$299 a month, $490/$1,290/$2,990 a year), and two one-time
+   `PLAN_DEFS` in `src/lib/billing/commercials.ts` ($49/$129/$299 a month, $490/$1,290/$2,990 a year), and two one-time
    products for +500 and +1,500 credits ($39, $99). Copy each product id into the env vars above.
 2. Webhooks: add `${SITE_URL}/api/dodo/webhook` and copy its secret. Subscribe to `payment.succeeded`,
    `refund.succeeded`, every `dispute.*` event and every `subscription.*` event.
@@ -204,9 +204,9 @@ Customers can delete any upload (and its counts) at any time from the same page.
 Apply **`0062_billing_cycles.sql` first, then `0063_audit_fixes.sql`**, both before the build. (Then **`0064_botlog_uploads_hash.sql`**, which comes from the readiness and bot-log fixes; it does not depend on `0063`, so the order between those two is free.) Nothing here is applied to the live database yet.
 - **Trial credits are deny-by-default (F2).** `orgs.trial_credits_blocked` now defaults to `true`, so a workspace inserted
   any other way than the app's `createOrg` (for example straight through the REST API) starts with zero credits. Only the
-  trial guard (`src/lib/trial-guard.ts`, service role) turns the flag off when it allows a grant, and `credits_ensure_grant`
+  trial guard (`src/server/billing/trial-guard.ts`, service role) turns the flag off when it allows a grant, and `credits_ensure_grant`
   restores the allowance if the org was checked while still blocked. Existing rows keep their current value, so nobody loses
-  credits. Staff-created trial workspaces (`src/app/staff/billing/actions.ts`) set the flag to `false` explicitly.
+  credits. Staff-created trial workspaces (`src/app/(staff)/staff/billing/actions.ts`) set the flag to `false` explicitly.
   If the database is unreachable when the guard runs, the workspace stays blocked and staff can use "Restore trial credits".
 - **Only owners delete a workspace (F3).** The delete policy is owner-only and the UI hides the button for admins. Before a
   workspace is deleted, its Razorpay orders, payments, terms and a credit summary are copied to

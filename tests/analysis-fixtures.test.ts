@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { analyseAnswer } from "@/lib/analysis";
+import { analyseAnswer } from "@/server/analysis";
 import { FIXTURES } from "./analysis-fixtures-data";
 
 // OFFLINE ACCURACY CHECK. The model output in each fixture is a recorded shape,

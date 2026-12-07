@@ -1,12 +1,12 @@
 import { NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
-import { requireProjectAccess } from "@/lib/action-guards";
-import { withinRateLimit } from "@/lib/rate-limit";
-import { createClient } from "@/lib/supabase/server";
-import { createServiceClient } from "@/lib/supabase/service";
+import { requireProjectAccess } from "@/server/auth/action-guards";
+import { withinRateLimit } from "@/server/security/rate-limit";
+import { createClient } from "@/server/supabase/server";
+import { createServiceClient } from "@/server/supabase/service";
 import { CRAWLER_UPGRADE_MESSAGE, crawlerAnalyticsAllowed } from "@/lib/reports/plan-gate";
-import { LogStreamError, MAX_UPLOAD_BYTES, processLogStream } from "@/lib/botlogs/stream";
-import { saveUpload } from "@/lib/botlogs/store";
+import { LogStreamError, MAX_UPLOAD_BYTES, processLogStream } from "@/server/botlogs/stream";
+import { saveUpload } from "@/server/botlogs/store";
 
 // Server Actions are capped at 1 MB by default, so log files come in through a Route
 // Handler. The body is read as a stream: it is never held in memory as a whole, and the

@@ -1,19 +1,19 @@
 import { NextResponse } from "next/server";
-import { verifyBearerSecret } from "@/lib/verify-bearer";
+import { verifyBearerSecret } from "@/server/security/verify-bearer";
 import * as Sentry from "@sentry/nextjs";
-import { createServiceClient } from "@/lib/supabase/service";
-import { reconcileAllSubscriptions } from "@/lib/billing/subscription";
-import { sendPendingReminders } from "@/lib/billing/reminders";
-import { sendTrialEmails } from "@/lib/billing/trial-emails";
-import { maybeSendSpendAlerts } from "@/lib/spend-alerts";
-import { processActionMeasurements } from "@/lib/actions/measure";
-import { sendMonthlySnapshotEmails } from "@/lib/reports/snapshot-email";
-import { syncDueGscConnections } from "@/lib/gsc-oauth";
+import { createServiceClient } from "@/server/supabase/service";
+import { reconcileAllSubscriptions } from "@/server/billing/subscription";
+import { sendPendingReminders } from "@/server/billing/reminders";
+import { sendTrialEmails } from "@/server/billing/trial-emails";
+import { maybeSendSpendAlerts } from "@/server/spend/alerts";
+import { processActionMeasurements } from "@/server/action-items/measure";
+import { sendMonthlySnapshotEmails } from "@/server/reports/snapshot-email";
+import { syncDueGscConnections } from "@/server/gsc/oauth";
 
 // Daily entry point: housekeeping (subscription lapses, payment reminders, trial emails), then the
-// re-measures of shipped actions (src/lib/actions/measure.ts), then the monthly snapshot emails
-// (src/lib/reports/snapshot-email.ts), then the weekly Search Console re-sync for connected brands
-// (src/lib/gsc-oauth.ts). Checks are never run automatically: customers start every run. Point a cron job here
+// re-measures of shipped actions (src/server/action-items/measure.ts), then the monthly snapshot emails
+// (src/server/reports/snapshot-email.ts), then the weekly Search Console re-sync for connected brands
+// (src/server/gsc/oauth.ts). Checks are never run automatically: customers start every run. Point a cron job here
 // (e.g. `curl -X POST https://.../api/cron/run-checks -H "Authorization: Bearer $CRON_SECRET"`),
 // whether that's Supabase pg_cron calling out, a system crontab entry, or a platform trigger.
 // The route path is kept so an existing scheduler entry keeps working.

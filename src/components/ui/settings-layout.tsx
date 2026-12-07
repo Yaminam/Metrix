@@ -49,7 +49,7 @@ export function SettingsSection({
   tone?: "danger";
 }) {
   return (
-    <section id={id} className={`scroll-mt-28 overflow-hidden rounded-[22px] border bg-paper shadow-[0_24px_48px_-40px_rgba(29,29,31,0.45)] ${tone === "danger" ? "border-red/25" : "border-line"}`}>
+    <section id={id} className={`scroll-mt-28 overflow-hidden rounded-[22px] border bg-paper shadow-[0_24px_48px_-40px_rgba(23,26,31,0.45)] ${tone === "danger" ? "border-red/25" : "border-line"}`}>
       <header className={`flex flex-wrap items-start justify-between gap-3 border-b px-6 py-5 sm:px-7 ${tone === "danger" ? "border-red/15 bg-red-wash/40" : "border-line"}`}>
         <div>
           <h2 className={`text-[16px] font-semibold tracking-[-0.01em] ${tone === "danger" ? "text-red" : "text-text"}`}>{title}</h2>

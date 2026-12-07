@@ -1,13 +1,13 @@
 import { describe, expect, it, vi } from "vitest";
 
 vi.mock("server-only", () => ({}));
-vi.mock("@/lib/supabase/service", () => ({ createServiceClient: () => ({}) }));
+vi.mock("@/server/supabase/service", () => ({ createServiceClient: () => ({}) }));
 vi.mock("next/headers", () => ({ headers: async () => new Headers() }));
 
 import { csvEscape } from "@/lib/reports/csv-reports";
 import { jsonLdString } from "@/lib/jsonld";
-import { parseSiteMeta, scrapeSiteMeta } from "@/lib/onboarding/scrape";
-import { orgIdForProject, requireOrgMember, requireProjectAccess } from "@/lib/action-guards";
+import { parseSiteMeta, scrapeSiteMeta } from "@/server/onboarding/scrape";
+import { orgIdForProject, requireOrgMember, requireProjectAccess } from "@/server/auth/action-guards";
 
 describe("csvEscape", () => {
   it("neutralises spreadsheet formulas in text cells", () => {

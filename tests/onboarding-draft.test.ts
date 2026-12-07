@@ -1,13 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const gemini = vi.fn();
-vi.mock("@/lib/engines/gemini-structured", () => ({ callGeminiStructured: (...a: unknown[]) => gemini(...a) }));
-vi.mock("@/lib/prompt-templates-db", async () => {
-  const { PROMPT_TEMPLATES } = await import("@/lib/prompt-templates");
+vi.mock("@/server/engines/gemini-structured", () => ({ callGeminiStructured: (...a: unknown[]) => gemini(...a) }));
+vi.mock("@/server/prompts/templates-db", async () => {
+  const { PROMPT_TEMPLATES } = await import("@/lib/prompts/templates");
   return { loadTemplates: async () => PROMPT_TEMPLATES };
 });
 
-import { countryFromDomain, draftBrandProfile, draftPromptCandidates } from "@/lib/onboarding/draft";
+import { countryFromDomain, draftBrandProfile, draftPromptCandidates } from "@/server/onboarding/draft";
 
 beforeEach(() => {
   gemini.mockReset();

@@ -74,7 +74,7 @@ export async function getEntityClarityMetrics(
   // Only counts checks whose entity_confusion array is non-empty - i.e. ones
   // that actually ran the entity-aware extraction pass. A check that ran
   // before any related entity was configured has an empty array (see
-  // combineSignals in src/lib/engines/extract.ts), so it must not count
+  // combineSignals in src/server/engines/extract.ts), so it must not count
   // toward "checked" or "No conflation found" becomes a false assurance for
   // responses that were never actually analyzed for this entity.
   let checksAnalyzed = 0;

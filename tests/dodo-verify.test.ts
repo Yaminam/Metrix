@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { signDodoWebhook, TOLERANCE_SECONDS, verifyDodoWebhook } from "@/lib/dodo/verify";
+import { signDodoWebhook, TOLERANCE_SECONDS, verifyDodoWebhook } from "@/server/billing/dodo/verify";
 
 const secret = `whsec_${Buffer.from("super-secret-signing-key-0123456789").toString("base64")}`;
 const body = JSON.stringify({ type: "payment.succeeded", data: { payment_id: "pay_123" } });

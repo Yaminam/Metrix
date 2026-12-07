@@ -6,14 +6,14 @@
 //   RUN_DB_TESTS=1 npx vitest run tests/dodo-flow.db.test.ts
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import type { DodoPayment, DodoSubscription } from "@/lib/dodo/client";
+import type { DodoPayment, DodoSubscription } from "@/server/billing/dodo/client";
 
 const RUN = process.env.RUN_DB_TESTS === "1";
 if (RUN) process.loadEnvFile(".env.local");
 
-type Sync = typeof import("@/lib/dodo/sync");
+type Sync = typeof import("@/server/billing/dodo/sync");
 let sync: Sync;
-let reconcile: typeof import("@/lib/billing/subscription").reconcileAccountSubscription;
+let reconcile: typeof import("@/server/billing/subscription").reconcileAccountSubscription;
 let db: SupabaseClient;
 
 const stamp = Date.now();
@@ -106,8 +106,8 @@ async function timeTravelOneMonth(accountId: string) {
 describe.skipIf(!RUN)("Dodo billing flow (real database, fake Dodo)", () => {
   beforeAll(async () => {
     db = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, { auth: { persistSession: false } });
-    sync = await import("@/lib/dodo/sync");
-    reconcile = (await import("@/lib/billing/subscription")).reconcileAccountSubscription;
+    sync = await import("@/server/billing/dodo/sync");
+    reconcile = (await import("@/server/billing/subscription")).reconcileAccountSubscription;
   });
 
   afterAll(async () => {

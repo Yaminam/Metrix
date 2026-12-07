@@ -148,7 +148,7 @@ export async function buildCitationsCsv(
 }
 
 // Sentiment is only extracted for the tracked brand, not per competitor (see
-// src/lib/engines/extract.ts) - this CSV only claims the columns we actually
+// src/server/engines/extract.ts) - this CSV only claims the columns we actually
 // have real data for, rather than padding out a sentiment column with
 // invented values.
 export async function buildCompetitorsCsv(

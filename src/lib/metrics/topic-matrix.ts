@@ -1,5 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { ENGINE_META, ENGINE_ORDER } from "@/lib/engines";
+import { ENGINE_META, ENGINE_ORDER } from "@/config/engines";
 import { INTENT_LABELS, PROMPT_INTENTS, type PromptIntent } from "@/lib/prompts/labels";
 import { pct } from "./insight-filters";
 

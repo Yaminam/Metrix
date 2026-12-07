@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { ENGINE_ORDER, MARKETED_ENGINES, PROVIDER_SOURCED_ENGINES } from "@/lib/engines";
-import { googleAiModeCostUsd, parseGoogleAiModeResponse } from "@/lib/engines/google-ai-mode";
-import { unconfiguredProviders, providerForEngine } from "@/lib/provider-budget";
-import { ENGINE_CREDITS_PER_ANSWER } from "@/lib/credits";
+import { ENGINE_ORDER, MARKETED_ENGINES, PROVIDER_SOURCED_ENGINES } from "@/config/engines";
+import { googleAiModeCostUsd, parseGoogleAiModeResponse } from "@/server/engines/google-ai-mode";
+import { unconfiguredProviders, providerForEngine } from "@/server/spend/provider-budget";
+import { ENGINE_CREDITS_PER_ANSWER } from "@/lib/billing/credits";
 
 describe("Google AI Mode engine", () => {
   it("is tracked in the product, labelled as provider-sourced, and not marketed yet", () => {

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { makeWorld } from "./runs-fake-db";
-import { stopAccountAutoRenew } from "@/lib/billing/account-deletion";
+import { stopAccountAutoRenew } from "@/server/billing/account-deletion";
 
 const world = (subs: { status: string; account_id?: string }[]) =>
   makeWorld({

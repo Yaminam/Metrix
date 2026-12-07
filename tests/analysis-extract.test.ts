@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
-import { analyseAnswer } from "@/lib/analysis";
-import { callWithFallback, parseJsonLoose, primaryProvider, tokenCost } from "@/lib/analysis/llm";
-import { extractAnswerSignals, parseRawSignals } from "@/lib/engines/extract";
+import { analyseAnswer } from "@/server/analysis";
+import { callWithFallback, parseJsonLoose, primaryProvider, tokenCost } from "@/server/analysis/llm";
+import { extractAnswerSignals, parseRawSignals } from "@/server/engines/extract";
 
 const good = {
   mentioned: true,

@@ -1,5 +1,5 @@
 {
-  "name": "mentionindex",
+  "name": "metrix",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -8,7 +8,10 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "typegen": "next typegen",
+    "test:watch": "vitest",
+    "check": "pnpm lint && pnpm typegen && pnpm typecheck && pnpm test"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.117.1",
@@ -43,5 +46,8 @@
     "typescript": "^5",
     "vitest": "^5.0.1"
   },
-  "packageManager": "pnpm@11.21.0"
+  "packageManager": "pnpm@11.21.0",
+  "engines": {
+    "node": ">=22"
+  }
 }

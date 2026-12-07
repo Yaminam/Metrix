@@ -1,13 +1,13 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { applyTrialGuard, decideTrialGrant, hashWithSalt, normaliseEmail, trialMaxPerIp, TRIAL_LIMITED_MESSAGE } from "@/lib/trial-guard";
-import { DISPOSABLE_EMAIL_DOMAINS, isDisposableDomain } from "@/lib/disposable-domains";
+import { applyTrialGuard, decideTrialGrant, hashWithSalt, normaliseEmail, trialMaxPerIp, TRIAL_LIMITED_MESSAGE } from "@/server/billing/trial-guard";
+import { DISPOSABLE_EMAIL_DOMAINS, isDisposableDomain } from "@/config/disposable-domains";
 import { chargeableCredits, exceedsRunCeiling, isRunStuck, RUN_OVERRUN_FACTOR, STUCK_RUN_MINUTES } from "@/lib/runs/rules";
-import { createRun, previewRun } from "@/lib/runs/create";
-import { finalizeRun, processRun } from "@/lib/runs/process";
-import { monthKey, newThresholds, maybeSendSpendAlerts } from "@/lib/spend-alerts";
-import { calibrate, DRIFT_FLAG_PCT } from "@/lib/calibration";
-import { ENGINE_CREDITS_PER_ANSWER } from "@/lib/credits";
+import { createRun, previewRun } from "@/server/runs/create";
+import { finalizeRun, processRun } from "@/server/runs/process";
+import { monthKey, newThresholds, maybeSendSpendAlerts } from "@/server/spend/alerts";
+import { calibrate, DRIFT_FLAG_PCT } from "@/lib/spend/calibration";
+import { ENGINE_CREDITS_PER_ANSWER } from "@/lib/billing/credits";
 import { makeWorld, standardRpcs, type Row } from "./runs-fake-db";
 
 // Engines are left out of a run when their API key is not set, so these tests run with every key present.
@@ -18,7 +18,7 @@ afterEach(() => {
   vi.unstubAllEnvs();
 });
 
-vi.mock("@/lib/email", () => ({
+vi.mock("@/server/email/send", () => ({
   sendBranded: vi.fn(async () => ({ ok: true })),
   staffNotifyAddress: () => "staff@example.com",
 }));
@@ -408,7 +408,7 @@ describe("spend alerts", () => {
   }
 
   it("sends one email for the highest crossed threshold and records all", async () => {
-    const { sendBranded } = await import("@/lib/email");
+    const { sendBranded } = await import("@/server/email/send");
     (sendBranded as any).mockClear();
     const w = alertWorld(85);
     const sent = await maybeSendSpendAlerts(w.db, new Date("2026-09-27T10:00:00Z"));
@@ -420,7 +420,7 @@ describe("spend alerts", () => {
   });
 
   it("does not repeat an alert", async () => {
-    const { sendBranded } = await import("@/lib/email");
+    const { sendBranded } = await import("@/server/email/send");
     (sendBranded as any).mockClear();
     const w = alertWorld(85, { month: "2026-09", sent: [50, 80] });
     expect(await maybeSendSpendAlerts(w.db, new Date("2026-09-27T10:00:00Z"))).toEqual([]);

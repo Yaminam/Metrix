@@ -1,6 +1,6 @@
 import { buildImprovementPlan, type PromptEvidence } from "@/lib/metrics/improvement-plan";
 import type { RealMetrics } from "@/lib/metrics/real-metrics";
-import type { CheckResult, ReadinessReport } from "@/lib/readiness/check";
+import type { CheckResult, ReadinessReport } from "@/server/readiness/check";
 
 // The full list of things that make a site easier for AI assistants to find, understand and name.
 // Three sources, merged into one list:

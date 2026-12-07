@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { createClient } from "@/lib/supabase/server";
-import { withinRateLimit } from "@/lib/rate-limit";
+import { createClient } from "@/server/supabase/server";
+import { withinRateLimit } from "@/server/security/rate-limit";
 
 // Header-safe slug: ASCII letters and digits only, never empty, never a runaway length.
 function exportSlug(name: string | null | undefined): string {
@@ -79,7 +79,7 @@ export async function GET(_req: Request, props: { params: Promise<{ orgId: strin
   return new NextResponse(JSON.stringify(body, null, 2), {
     headers: {
       "Content-Type": "application/json",
-      "Content-Disposition": `attachment; filename="mentionindex-${exportSlug(org?.name)}.json"`,
+      "Content-Disposition": `attachment; filename="metrix-${exportSlug(org?.name)}.json"`,
       "Cache-Control": "no-store",
     },
   });

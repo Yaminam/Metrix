@@ -1,37 +1,134 @@
-# MentionIndex
+<div align="center">
 
-**Be seen. Be considered.**
+<img src="src/app/icon.svg" width="72" alt="Metrix app icon" />
 
-AI search visibility for brands. MentionIndex tracks how often ChatGPT, Gemini, Claude, Perplexity and Grok mention your brand, where you rank inside those answers, how you are described, and which sources the assistants cited.
+# metrix
 
-Search is moving from a list of links to a single generated answer. When someone asks an assistant for the best product in a category, one brand gets named first and the rest are invisible. Traditional rank trackers cannot see any of it.
+### See how AI sees your brand.
+#### (AI thaara brand ne kiyan dekhe, wo dekho sa.)
+
+**AI visibility analytics.** Metrix dekhe ki ChatGPT, Gemini, Claude, Perplexity aur Grok thaara brand ko kitto naam le,<br/>answer mein thaaro number kaunso, thaara baare mein kai bole, aur kaunsa source su baat kare.
+
+![Next.js](https://img.shields.io/badge/Next.js-16.3-171A1F?logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-19.2-171A1F?logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-171A1F?logo=typescript&logoColor=3178C6)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-171A1F?logo=tailwindcss&logoColor=38BDF8)
+![Supabase](https://img.shields.io/badge/Supabase-Postgres%20%2B%20RLS-171A1F?logo=supabase&logoColor=3ECF8E)
+![Tests](https://img.shields.io/badge/tests-1174%20pass-F05A36)
+![Hisaab](https://img.shields.io/badge/hisaab-ekdum%20pakko-F05A36)
+
+<img src="docs/screenshots/landing-hero.png" alt="Metrix landing page hero: See how AI sees your brand." width="100%" />
+
+🇬🇧 *English mein padhno hove to:* [README.en.md](README.en.md)
+
+</div>
 
 ---
 
-## What it tracks
+## Ram Ram sa 🙏 Metrix kyun?
 
-| Metric | What it means |
+Pehli ka zamaana mein grahak dukaan pe aato aur seth ji su poochhto, *"sabsu chokho maal kaunso?"*
+Aaj grahak ChatGPT su poochhe. Aur AI jaako naam pehlo le, maal usko bike. Baaki saglo dukaan pe makkhi maare. 🪰
+
+Purana rank tracker yo sab dekh hi konni sake. Metrix dekhe.
+
+Metrix thaara grahak jo sachcho sawal poochhe, wohi sawal har AI ka **official API** su poochhe (koi scraping konni, imaandaari ko dhando hai sa). Aur har number ke peeche ko pooro sawal aur pooro jawab sambhaal ke rakhe. Marwari jiyan: **ek-ek paisa ko hisaab, ek-ek mention ko hisaab.** 📒
+
+| Kai naape | Matlab kai |
 | --- | --- |
-| **Visibility score** | Share of tracked answers that mention your brand in the selected window |
-| **Detection rate** | Checks where your brand was found at all |
-| **Position** | Where you rank among the brands named, per answer and per engine |
-| **Share of voice** | Your portion of all brand mentions, against tracked competitors |
-| **Citations** | Every source URL each assistant used, ranked by domain |
-| **Sentiment** | How you are described, not just whether you were named |
-| **Query fan-out** | The follow-up questions an answer branches into |
-| **Recommendations** | Prompts where a competitor wins and you are absent, ranked by gap |
+| **Visibility score** | Sau answer mein su kitta mein thaaro naam aayo |
+| **Position** | Answer mein thaaro number kaunso. Pehlo aayo to seth, paanchvo aayo to munim 😅 |
+| **Share of voice** | Competitor ke saamne thaaro kitto hissa |
+| **Citations** | AI kaunsa website su jaankari layo, domain ke hisaab su |
+| **Sentiment** | Naam liyo to liyo, par taarif kari ki buraai? |
+| **Query fan-out** | AI jawab dene su pehla peeche kai-kai search kare |
+| **Recommendations** | Jathe competitor bazi maar gyo aur tu gayab, wo sawal, ghaata ke hisaab su |
 
-Every number opens onto the exact prompt and full response behind it. Checks go through each provider's **official API**. Nothing is scraped from the chat apps.
+## Ek chakkar lagao 👀
 
-## How it works
+<table>
+<tr>
+<td width="50%"><img src="docs/screenshots/dashboard-light.png" alt="Overview dashboard, light theme" /><p align="center"><sub><b>Overview</b>: visibility, rank, share of voice, sentiment aur kai badlyo</sub></p></td>
+<td width="50%"><img src="docs/screenshots/dashboard-dark.png" alt="Overview dashboard, dark theme" /><p align="center"><sub><b>Dark theme</b>: raat ne bhi khaato dekho, aankh konni dukhe 🌙</sub></p></td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/share-of-voice.png" alt="Share of voice view" /><p align="center"><sub><b>Share of voice</b>: tu Orange mein, competitor Slate mein</sub></p></td>
+<td><img src="docs/screenshots/report.png" alt="Branded PDF report" /><p align="center"><sub><b>Report</b>: print karo, client ne do, bill banao 🧾</sub></p></td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/landing-story.png" alt="Landing page: Follow one AI answer" /><p align="center"><sub><b>Landing</b>: “Follow one AI answer”, scroll karta jaao, kahani khulti jaave</sub></p></td>
+<td><img src="docs/screenshots/landing-faq-cta.png" alt="Landing page FAQ and trial call to action" /><p align="center"><sub><b>Landing</b>: agency ka sawal aur pehlo check chalaavan ko button</sub></p></td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/pricing.png" alt="Pricing page" /><p align="center"><sub><b>Pricing</b>: bhaav saaf, koi mol-bhaav konni 😄</sub></p></td>
+<td><img src="docs/screenshots/login.png" alt="Login page" /><p align="center"><sub><b>Login</b>: “Your next customer is asking AI.”</sub></p></td>
+</tr>
+</table>
 
-1. **Add a domain.** The homepage is read (best effort) and Gemini drafts a brand profile: name, category, description, market, language and aliases. Competitors are discovered at the same time.
-2. **Pick the questions.** Prompts are suggested from templates, phrased for the market you choose (16 supported).
-3. **Choose engines.** Up to five assistants, with the model tier set by plan.
-4. **Run checks.** Each prompt runs against each engine. Mentions, position, sentiment, competitors and citations are extracted and stored with the raw answer.
-5. **Read the dashboard.** Overview, visibility, share of voice, citations, prompts, competitors, fan-out, recommendations, run history and reports.
+<p align="center">
+<img src="docs/screenshots/landing-mobile.png" alt="Landing page on a phone" width="260" />
+&nbsp;&nbsp;
+<img src="docs/screenshots/email.png" alt="Transactional email" width="300" />
+</p>
+<p align="center"><sub>Phone pe landing (glass waalo menu ke saath) · email ko naya design</sub></p>
 
-## Engines and models
+## Brand 🎨
+
+<img src="docs/screenshots/brand-identity.jpg" alt="Metrix identity sheet: logo, palette, typography and applications" width="100%" />
+
+| | Ink | Orange | White | Cloud | Slate |
+| --- | --- | --- | --- | --- | --- |
+| **Hex** | `#171A1F` | `#F05A36` | `#FFFFFF` | `#F3F4F6` | `#68717D` |
+| **Token** | `ink`, `text` | `signal` | `paper` | `canvas` | `text-faint` |
+| **Kathe lage** | likhai, main button, kala hissa | ek hi accent, jiyan daal mein tadka | card | app ko background | halki likhai |
+
+**Font:** heading aur logo mein Manrope (`font-display`), baaki screen pe Inter (`font-sans`), aur landing ka hero aur grahak ka sawal mein Baskervville (`font-serif`).
+Saglai rang [`src/app/globals.css`](src/app/globals.css) mein token ban ke rahe, to light aur dark dono theme ek hi jagah su chale. Ek baar badlo, saglai badal jaave, jiyan seth ji ko ek hukum. Logo [`src/components/brand/logo.tsx`](src/components/brand/logo.tsx) mein hai.
+
+> Orange ne zyada mat lagaajo. Yo mirchi hai, sabji konni. 🌶️
+
+<img src="docs/screenshots/og-card.png" alt="Social share card: Your next customer is asking AI." width="100%" />
+
+## Code ki jamaavat 🧱
+
+Code ne aiyan jamayo jiyan seth ji ki tijori: har cheez ki apni daraaz, aur chaabi sahi aadmi ke paas.
+
+```
+src/
+├─ app/                 Sirf route. Group su koi URL konni badle.
+│  ├─ (marketing)/      /, pricing, product, platforms, compare, tools, legal…
+│  ├─ (auth)/           login, signup, password reset, invite, terms
+│  ├─ (workspace)/      login ke baad ki app: /orgs/**, dashboard, billing, account
+│  ├─ (portal)/         client portal aur share kari hui report
+│  ├─ (staff)/          control panel (ADMIN_PATH pe) aur usko login
+│  ├─ (feeds)/          llms.txt, llms-full.txt, feed.xml, ai/*.json
+│  ├─ api/              cron, webhook, public API, MCP
+│  └─ blog/             root pe hi rahe (iki OG photo ko URL pakko chahije)
+├─ features/<feature>/  ek-ek kaam ki apni screen
+│  └─ components/       workspace, dashboard, runs, settings, marketing, auth, billing, reports, staff…
+├─ components/          sabki saanjhi UI: ui, brand, charts, theme, analytics
+├─ server/<domain>/     sirf server pe chale: engines, runs, analysis, billing/Dodo, supabase, email
+├─ lib/                 browser mein bhi chal sake waalo logic: metrics, rules, hisaab-kitaab
+├─ config/              setting: site, engine ki list, desh, legal entity
+├─ content/             marketing, blog, compare aur legal ki likhai
+└─ hooks/ · types/ · assets/
+supabase/migrations/    database ko dhaancho, RLS policy aur SQL function
+tests/                  Vitest, saath mein architecture ki chaukidaari
+```
+
+Import sirf neeche ki taraf jaave: `app → features → components / server → lib / config / content`.
+[`tests/architecture.test.ts`](tests/architecture.test.ts) chaukidaar hai: koi galat import karyo to CI fail. Munim ji ki nazar su kuch konni bache. 👀
+Nayi file banaavan su pehla [`docs/architecture.md`](docs/architecture.md) padh lejo.
+
+## Kiyan kaam kare ⚙️
+
+1. **Website daalo.** Metrix homepage padhe aur brand ki kundli bana de: naam, category, description, market, bhasha aur dusra naam. Saath mein competitor bhi dhoondh le. (Rishtedaar ki tarah, bina bulaaye aa jaave 😄)
+2. **Sawal chuno.** Template su sawal suggest hove, thaara market ke hisaab su (16 desh).
+3. **Engine chuno.** Paanch AI tak, plan ke hisaab su model.
+4. **Check chalao.** Har sawal har engine pe chale. Naam, position, sentiment, competitor aur citation nikaal ke pooro jawab ke saath save hove.
+5. **Dashboard dekho.** Overview, visibility, share of voice, citations, prompts, competitors, fan-out, recommendations, run history aur report. Saglo khaato ek jagah.
+
+## Engine aur model 🤖
 
 | Engine | Trial / Starter | Pro / Advanced |
 | --- | --- | --- |
@@ -41,136 +138,50 @@ Every number opens onto the exact prompt and full response behind it. Checks go 
 | Perplexity | `sonar` | `sonar-pro` |
 | Grok (xAI) | `grok-3-mini` | `grok-3` |
 
-Every check records which model answered. Mapping lives in `src/lib/engines/model-tiers.ts`.
+Har check mein likho rahe ki kaun se model jawab diyo. Mapping [`src/lib/engines/model-tiers.ts`](src/lib/engines/model-tiers.ts) mein, aur connector [`src/server/engines/`](src/server/engines) mein.
 
-## Plans
+## Chaalu kiyan karan 🚀
 
-| Plan | Price / mo | Brands | Prompts | Engines per brand |
-| --- | --- | --- | --- | --- |
-| Trial | Free | 1 | 5 | 1 (Gemini or ChatGPT) |
-| Starter | $49 | 1 | 50 | 3 |
-| Pro | $129 | 2 | 150 | 3 |
-| Advanced | $299 | 5 | 350 | 5 |
-
-The `plan_limits` table is the source of truth. The app enforces it and the pricing section on the landing page reads from it.
-
-## Tech stack
-
-- **Next.js 16.3** (App Router, Server Components, Server Actions, Turbopack)
-- **React 19.2** and **TypeScript**
-- **Supabase** for Postgres, Auth and row-level security
-- **Tailwind CSS v4** with Base UI primitives
-- **Framer Motion** for the marketing site
-- Official SDKs and REST APIs for OpenAI, Google Gemini, Anthropic, Perplexity and xAI
-
-Multi-tenant by organisation and project, with RLS on every table.
-
-## Project structure
-
-```
-src/
-  app/
-    page.tsx                 Landing page
-    product/[slug]/          Product pages (6)
-    platforms/[slug]/        Per-engine pages (5)
-    blog/                    Blog index and posts
-    orgs/[orgId]/            Authenticated app: projects, dashboard, billing
-    api/cron/run-checks/     Scheduler endpoint (see below)
-    sitemap.ts, robots.ts
-  components/
-    dashboard/               App views and charts
-    landing/                 Marketing site sections
-    onboarding/              Brand setup wizard
-  lib/
-    engines/                 One connector per engine, extraction, fan-out, model tiers
-    metrics/                 Visibility, share of voice, prompts and comparison queries
-    onboarding/              Site scrape and AI-drafted brand profile
-    opportunities/           Gap analysis and evidence
-    reports/                 PDF and CSV report builders
-    supabase/                Server, browser and service-role clients
-    seo.ts                   Shared schema.org graph for public pages
-supabase/migrations/         Database schema, RLS policies and SQL functions
-scripts/dummy-data/          Seed and clean up sample data for UI work
-```
-
-## Getting started
-
-### Prerequisites
-
-- Node.js 20.9 or newer
-- pnpm
-- A Supabase project
-- API keys for the engines you want to run
-
-### 1. Install
+**Kai chahije:** Node.js 22 (`.nvmrc` dekho), pnpm, ek Supabase project, aur jin engine ne chalano, unki API key.
 
 ```bash
 pnpm install
+cp .env.local.example .env.local   # neeche waali value bharo
+pnpm dev                           # http://localhost:3000
 ```
 
-### 2. Configure environment
-
-```bash
-cp .env.local.example .env.local
-```
-
-| Variable | Purpose |
+| Variable | Kai kaam aave |
 | --- | --- |
-| `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase anon key |
-| `SUPABASE_SERVICE_ROLE_KEY` | Server-only key, used by the scheduler endpoint |
-| `NEXT_PUBLIC_SITE_URL` | Canonical origin for auth redirects, metadata, sitemap and structured data |
-| `OPENAI_API_KEY` | ChatGPT checks |
-| `GOOGLE_API_KEY` | Gemini checks and onboarding drafts |
-| `ANTHROPIC_API_KEY` | Claude checks |
-| `PERPLEXITY_API_KEY` | Perplexity checks |
-| `XAI_API_KEY` | Grok checks |
-| `CRON_SECRET` | Bearer token the scheduler endpoint requires |
+| `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase project (app sirf apne pakka project su hi baat kare, paraaya su konni) |
+| `SUPABASE_SERVICE_ROLE_KEY` | Sirf server ki chaabi, kisi ne mat dijo 🔑 |
+| `NEXT_PUBLIC_SITE_URL` | Asli domain: redirect, metadata, sitemap aur JSON-LD iku su bane |
+| `OPENAI_API_KEY`, `GOOGLE_API_KEY`, `ANTHROPIC_API_KEY`, `PERPLEXITY_API_KEY`, `XAI_API_KEY` | Engine check |
+| `CRON_SECRET` | Scheduler aur worker endpoint ko token |
 
-> **Before deploying:** set `NEXT_PUBLIC_SITE_URL` to the production domain. Canonical URLs, Open Graph tags, the sitemap and JSON-LD are all built from it.
+Poori list (billing, email, analytics, Search Console, staff panel) [`.env.local.example`](.env.local.example) aur [`docs/deploy-env.md`](docs/deploy-env.md) mein hai.
+`supabase/migrations/` ne filename ke kram su chalao (do file `0017_` su shuru hove, unhe A-B-C ke kram su).
 
-### 3. Apply the database migrations
-
-Run the files in `supabase/migrations/` in filename order, either in the Supabase SQL editor or with the Supabase CLI against a linked project. Two files share the `0017_` prefix; apply them alphabetically.
-
-### 4. Run
-
-```bash
-pnpm dev
-```
-
-Open [http://localhost:3000](http://localhost:3000).
-
-| Command | Description |
+| Command | Kai kare |
 | --- | --- |
-| `pnpm dev` | Start the dev server |
-| `pnpm build` | Production build |
-| `pnpm start` | Serve the production build |
-| `pnpm lint` | Run ESLint |
+| `pnpm dev` | Dev server |
+| `pnpm build` / `pnpm start` | Production build / usne chalao |
+| `pnpm check` | Lint, route type, typecheck aur test, wohi jo CI kare |
+| `pnpm test` / `pnpm test:watch` | Vitest |
 
-## Scheduled checks
+### Bina database ke design dekho
 
-Checks currently run on demand from the dashboard. `POST /api/cron/run-checks` runs every project and is ready for a scheduler, but no trigger is wired up yet. Once deployed, call it from any cron source:
+Dev mein `/reports/dev-preview/*` asli screen dikhave, nakli data ke saath ("Northwind Running", ek kalpanik joota company 👟):
+`app?view=overview|visibility|sov|citations|prompts|runs` (dark ke liye `&dark=1`), `report`, `email`, `launchpad`.
+Production mein yo route 404 de, to grahak ne nakli maal konni dikhe.
 
-```bash
-curl -X POST https://your-domain/api/cron/run-checks \
-  -H "Authorization: Bearer $CRON_SECRET"
-```
+## SEO, AEO aur GEO 🔎
 
-## SEO, AEO and GEO
-
-The public site is built to be read and quoted by search engines and AI assistants:
-
-- One connected schema.org graph (Organization, WebSite, SoftwareApplication) referenced by `@id` from every page
-- `WebPage`, `BreadcrumbList` and `FAQPage` on every product and platform page, `BlogPosting` on every article
-- A visible answer-first block on each inner page, mirrored into JSON-LD as `abstract`
-- FAQ answers rendered in the served HTML, not only when expanded
-- `robots.txt` with explicit rules for AI crawlers, plus a generated `sitemap.xml`
-
-## Sample data
-
-`scripts/dummy-data/` seeds a project with sample checks for UI work and records what it inserted in a manifest, so the cleanup script removes exactly those rows and restores the original project settings.
+Public site aiyan banayo ki Google bhi padhe aur AI bhi thaaro naam le: poori site ko ek schema.org graph, jathe chahije wathe `FAQPage`, `BreadcrumbList` aur `BlogPosting`, FAQ ka jawab HTML mein hi, `llms.txt` / `llms-full.txt`, aur `robots.txt` mein AI crawler ke liye saaf niyam.
 
 ## License
 
-Proprietary. All rights reserved.
+Proprietary. Saglo haq surakshit hai. Bina poochhe uthaayo to seth ji naraaz ho jaasi. 🙏
+
+---
+
+<div align="center"><sub>Banayo pyaar su, aur hisaab su. 🧡 metrix</sub></div>

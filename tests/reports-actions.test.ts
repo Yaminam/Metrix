@@ -20,8 +20,8 @@ const builder = () => {
   b.then = (r: (v: unknown) => unknown) => r({ data: [], error: null });
   return b;
 };
-vi.mock("@/lib/supabase/server", () => ({ createClient: async () => ({ auth: { getUser: async () => ({ data: { user } }) }, from: builder, rpc: async () => ({ data: [], error: null }) }) }));
-vi.mock("@/lib/supabase/service", () => ({
+vi.mock("@/server/supabase/server", () => ({ createClient: async () => ({ auth: { getUser: async () => ({ data: { user } }) }, from: builder, rpc: async () => ({ data: [], error: null }) }) }));
+vi.mock("@/server/supabase/service", () => ({
   createServiceClient: () => ({
     from: () => ({
       insert: async (row: Record<string, unknown>) => {
@@ -32,14 +32,14 @@ vi.mock("@/lib/supabase/service", () => ({
     }),
   }),
 }));
-vi.mock("@/lib/reports/authorize", () => ({
+vi.mock("@/server/reports/authorize", () => ({
   authorizeProject: async () => ({ ok: true, supabase: { auth: { getUser: async () => ({ data: { user } }) }, from: builder, rpc: async () => ({ data: [], error: null }) }, brandName: "Acme", domain: "acme.in", plan: s.plan }),
 }));
-vi.mock("@/lib/rate-limit", () => ({ withinRateLimit: async () => s.rateOk }));
-vi.mock("@/lib/emails", () => ({ sendReportShareEmail: (to: string, o: Record<string, unknown>) => s.mail(to, o) }));
+vi.mock("@/server/security/rate-limit", () => ({ withinRateLimit: async () => s.rateOk }));
+vi.mock("@/server/email/messages", () => ({ sendReportShareEmail: (to: string, o: Record<string, unknown>) => s.mail(to, o) }));
 
-import { generateCsvReport } from "@/app/orgs/[orgId]/projects/[projectId]/reports/csv-actions";
-import { createReportShareLink, emailReportShare } from "@/app/orgs/[orgId]/projects/[projectId]/reports/share-actions";
+import { generateCsvReport } from "@/app/(workspace)/orgs/[orgId]/projects/[projectId]/reports/csv-actions";
+import { createReportShareLink, emailReportShare } from "@/app/(workspace)/orgs/[orgId]/projects/[projectId]/reports/share-actions";
 
 beforeEach(() => {
   s.plan = "pro";

@@ -25,10 +25,10 @@ function chain(table: string) {
 }
 
 vi.mock("server-only", () => ({}));
-vi.mock("@/lib/admin-audit", () => ({ logAdminAction: async () => {} }));
-vi.mock("@/lib/supabase/service", () => ({ createServiceClient: () => ({ rpc: rpcMock, from: (t: string) => chain(t) }) }));
+vi.mock("@/server/staff/admin-audit", () => ({ logAdminAction: async () => {} }));
+vi.mock("@/server/supabase/service", () => ({ createServiceClient: () => ({ rpc: rpcMock, from: (t: string) => chain(t) }) }));
 
-import { applySubscription, recordPayment } from "@/lib/billing/subscription";
+import { applySubscription, recordPayment } from "@/server/billing/subscription";
 
 const paidOrg = { id: "o1", plan: "starter", paid_plan: "starter", billing_cycle: "monthly", subscription_source: "manual", subscription_started_on: "2026-09-01", paid_through: "2026-10-01", grace_days: 7, payment_reminders_from: null };
 

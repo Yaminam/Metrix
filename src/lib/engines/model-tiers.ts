@@ -1,4 +1,4 @@
-import type { EngineId } from "@/lib/engines";
+import type { EngineId } from "@/config/engines";
 
 /** The answer model a plan runs: fast on Trial/Starter, better on Pro, latest on Advanced and Agency. */
 export type ModelTier = "cheap" | "upgraded" | "latest";

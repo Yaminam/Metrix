@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { roleHas, staffRoleCounts, staffRoleFor } from "@/lib/staff";
+import { roleHas, staffRoleCounts, staffRoleFor } from "@/server/staff/staff";
 
 const E = { ...process.env };
 afterEach(() => {

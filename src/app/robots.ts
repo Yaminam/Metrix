@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL } from "@/config/site";
 
 // Signed-in surfaces hold customer data and have no search value.
 const PRIVATE = ["/orgs/", "/dashboard", "/api/", "/reports/", "/auth/", "/accept-terms", "/invite/", "/forgot-password"];

@@ -8,7 +8,7 @@ import {
   onboardingCalls,
   toOnboardingCandidates,
 } from "@/lib/prompts/onboarding-plan";
-import { dedupeSuggestions, type PromptSuggestion } from "@/lib/prompts/suggest";
+import { dedupeSuggestions, type PromptSuggestion } from "@/server/prompts/suggest";
 
 const sug = (text: string, intent: PromptSuggestion["intent"], persona = "Founder"): PromptSuggestion => ({
   text,

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { cleanQueryText, CSV_MAX_BYTES, CSV_MAX_ROWS, parseQueriesCsv, readCsv } from "@/lib/gsc-csv";
-import { contentWords, overlaps, promptDemand, queryToPrompt } from "@/lib/gsc-demand";
+import { cleanQueryText, CSV_MAX_BYTES, CSV_MAX_ROWS, parseQueriesCsv, readCsv } from "@/lib/gsc/csv";
+import { contentWords, overlaps, promptDemand, queryToPrompt } from "@/lib/gsc/demand";
 
 describe("Search Console CSV import", () => {
   const good = 'Top queries,Clicks,Impressions,CTR,Position\n"best crm, india",12,"1,200",1%,3.4\ncrm pricing,3,300,1%,5.1\n';

@@ -7,10 +7,10 @@ vi.mock("@anthropic-ai/sdk", () => ({
   },
 }));
 const geminiFetch = vi.fn();
-vi.mock("@/lib/engines/gemini-client", () => ({ fetchGeminiWithRetry: (...a: unknown[]) => geminiFetch(...a) }));
+vi.mock("@/server/engines/gemini-client", () => ({ fetchGeminiWithRetry: (...a: unknown[]) => geminiFetch(...a) }));
 
-import { callWithFallback, defaultCaller, type StructuredRequest } from "@/lib/analysis/llm";
-import { callGeminiStructured } from "@/lib/engines/gemini-structured";
+import { callWithFallback, defaultCaller, type StructuredRequest } from "@/server/analysis/llm";
+import { callGeminiStructured } from "@/server/engines/gemini-structured";
 
 const req: StructuredRequest = {
   toolName: "return_prompts",

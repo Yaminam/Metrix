@@ -26,6 +26,8 @@ interface SidebarLightProps {
   className?: string
   collapsed?: boolean
   onNavigate?: () => void
+  /** Overrides the router path for highlighting (design previews render outside the real routes). */
+  currentPath?: string
 }
 
 function isActivePath(pathname: string, item: NavItem) {
@@ -51,8 +53,8 @@ function NavItemRenderer({ item, pathname, collapsed, onNavigate }: NavItemRende
     const heading = (
         <div
           className={cn(
-            "flex items-center gap-2.5 px-3 pt-2.5 pb-2 text-[10px] font-medium tracking-wide text-text-faint group-data-[collapsible=icon]:hidden",
-            item.collapsible && "min-h-[38px] text-[13px] tracking-normal text-text-muted group-open/nav:text-[10px] group-open/nav:tracking-wide group-open/nav:text-text-faint"
+            "flex items-center gap-2.5 px-3 pt-2.5 pb-2 text-[10px] font-semibold tracking-[0.14em] uppercase text-white/35 group-data-[collapsible=icon]:hidden",
+            item.collapsible && "min-h-[38px] text-[13px] tracking-normal text-text-muted normal-case group-open/nav:text-[10px] group-open/nav:uppercase group-open/nav:tracking-[0.14em] group-open/nav:text-white/35"
           )}
         >
           {item.icon && <item.icon className="mx-1 size-4 shrink-0 group-open/nav:hidden" />}
@@ -80,10 +82,10 @@ function NavItemRenderer({ item, pathname, collapsed, onNavigate }: NavItemRende
     )
     return item.collapsible && !collapsed ? (
       <details key={containsActive ? "active" : "inactive"} open={containsActive || item.defaultOpen || undefined} className="group/nav pt-2">
-        <summary className="cursor-pointer list-none rounded-lg transition-colors hover:bg-sidebar-accent">{heading}</summary>
+        <summary className="cursor-pointer list-none rounded-lg transition-colors hover:bg-white/[0.04]">{heading}</summary>
         {children}
       </details>
-    ) : <div className={cn("pt-1.5 first:pt-0", collapsed && "mt-2 border-t border-line/70 pt-2 first:mt-0 first:border-0")}>{heading}{children}</div>
+    ) : <div className={cn("pt-1.5 first:pt-0", collapsed && "mt-2 border-t border-white/[0.07] pt-2 first:mt-0 first:border-0")}>{heading}{children}</div>
   }
 
   // Leaf item (link)
@@ -98,11 +100,11 @@ function NavItemRenderer({ item, pathname, collapsed, onNavigate }: NavItemRende
         "group-data-[collapsible=icon]:size-9 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0",
         isActive
           ? "font-semibold"
-          : "text-text-muted hover:bg-canvas hover:text-text"
+          : "text-text-muted hover:bg-white/[0.06] hover:text-white"
       )}
     >
       {item.icon && (
-        <span className={cn("nav-icon grid size-6 shrink-0 place-items-center rounded-md transition-colors", isActive ? "bg-white/10" : "text-text-faint group-hover/nav-link:text-text")}><item.icon className="size-4" /></span>
+        <span className={cn("nav-icon grid size-6 shrink-0 place-items-center rounded-md transition-colors", isActive ? "bg-white/15" : "text-text-faint")}><item.icon className="size-4" /></span>
       )}
       <span className="truncate group-data-[collapsible=icon]:hidden">{item.title}</span>
       {item.locked && <Lock aria-label="Upgrade to unlock" className="ml-auto size-3.5 shrink-0 text-text-faint group-data-[collapsible=icon]:hidden" />}
@@ -111,8 +113,9 @@ function NavItemRenderer({ item, pathname, collapsed, onNavigate }: NavItemRende
   return collapsed ? <Tooltip><TooltipTrigger render={link} /><TooltipContent side="right" sideOffset={12}>{item.title}</TooltipContent></Tooltip> : link
 }
 
-function SidebarLight({ items, className, collapsed = false, onNavigate }: SidebarLightProps) {
-  const pathname = usePathname() ?? ""
+function SidebarLight({ items, className, collapsed = false, onNavigate, currentPath }: SidebarLightProps) {
+  const routerPath = usePathname() ?? ""
+  const pathname = currentPath ?? routerPath
 
   return (
     <aside className={cn("w-full", className)}>

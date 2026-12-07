@@ -189,7 +189,8 @@ function Sidebar({
           data-mobile="true"
           className={cn(
             "w-(--sidebar-width) bg-sidebar p-0 text-sidebar-foreground [&>button]:hidden",
-            variant === "floating" && "inset-y-3! h-auto! max-w-[calc(100vw-24px)] overflow-hidden rounded-[24px] border border-sidebar-border data-[side=left]:left-3 data-[side=right]:right-3"
+            variant === "floating" && "inset-y-3! h-auto! max-w-[calc(100vw-24px)] overflow-hidden rounded-[24px] border border-sidebar-border data-[side=left]:left-3 data-[side=right]:right-3",
+            className
           )}
           style={
             {

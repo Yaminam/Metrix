@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
-import { getPublishedBlogPosts } from "@/lib/blog/service";
-import { PRODUCT_PAGES, PLATFORM_PAGES } from "@/lib/marketing-content";
-import { compareEntries } from "@/lib/compare-content";
-import { SITE_URL } from "@/lib/site";
+import { getPublishedBlogPosts } from "@/server/blog/service";
+import { PRODUCT_PAGES, PLATFORM_PAGES } from "@/content/marketing";
+import { compareEntries } from "@/content/compare";
+import { SITE_URL } from "@/config/site";
 import { CONTENT_UPDATED_ISO } from "@/lib/seo";
 
 // Rendered on every request, so a post published in the admin panel shows up in the

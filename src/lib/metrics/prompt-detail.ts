@@ -1,5 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { ENGINE_META, sortByEngineOrder, type EngineId } from "@/lib/engines";
+import { ENGINE_META, sortByEngineOrder, type EngineId } from "@/config/engines";
 import { selectInChunks } from "@/lib/supabase/in-chunks";
 import { isCompetitorMentioned } from "@/lib/competitor-mentions";
 

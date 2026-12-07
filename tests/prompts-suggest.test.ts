@@ -8,8 +8,8 @@ import {
   INTENT_CATEGORY,
   PROMPT_INTENTS,
 } from "@/lib/prompts/labels";
-import { buildSuggestRequest, parseSuggestions, promptKey, suggestPrompts } from "@/lib/prompts/suggest";
-import { ALL_PROMPT_CATEGORIES } from "@/lib/prompt-templates";
+import { buildSuggestRequest, parseSuggestions, promptKey, suggestPrompts } from "@/server/prompts/suggest";
+import { ALL_PROMPT_CATEGORIES } from "@/lib/prompts/templates";
 
 const opts = (over: Partial<Parameters<typeof parseSuggestions>[1]["opts"]> = {}) => ({
   topics: [],

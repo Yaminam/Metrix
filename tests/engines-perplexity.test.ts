@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { parsePerplexityResponse } from "@/lib/engines/perplexity";
+import { parsePerplexityResponse } from "@/server/engines/perplexity";
 import { ENGINE_MODELS } from "@/lib/engines/model-tiers";
 
 const info = ENGINE_MODELS.perplexity.cheap;

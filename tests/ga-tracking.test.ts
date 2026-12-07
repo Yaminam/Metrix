@@ -4,11 +4,11 @@ const jar = new Map<string, string>();
 vi.mock("next/headers", () => ({ cookies: async () => ({ get: (k: string) => (jar.has(k) ? { value: jar.get(k) } : undefined) }) }));
 
 const dodo = vi.hoisted(() => ({ payment: vi.fn(), sub: vi.fn(), refund: vi.fn() }));
-vi.mock("@/lib/dodo/client", () => ({ fetchDodoPayment: dodo.payment, fetchDodoSubscription: dodo.sub, fetchDodoRefund: dodo.refund }));
+vi.mock("@/server/billing/dodo/client", () => ({ fetchDodoPayment: dodo.payment, fetchDodoSubscription: dodo.sub, fetchDodoRefund: dodo.refund }));
 
 let paymentRows: Record<string, unknown>[] = [];
 let priorPayments = 0;
-vi.mock("@/lib/supabase/service", () => ({
+vi.mock("@/server/supabase/service", () => ({
   createServiceClient: () => ({
     from: () => {
       const q: Record<string, unknown> = {};
@@ -20,9 +20,9 @@ vi.mock("@/lib/supabase/service", () => ({
   }),
 }));
 
-import { gaAttributionParams, gaCheckoutMetadata, gaWhoFrom, sendGaEvent } from "@/lib/ga-server";
+import { gaAttributionParams, gaCheckoutMetadata, gaWhoFrom, sendGaEvent } from "@/server/integrations/ga-server";
 import { authEventFor } from "@/lib/auth-event";
-import { reportBillingToGa } from "@/lib/dodo/ga-report";
+import { reportBillingToGa } from "@/server/billing/dodo/ga-report";
 
 const CID = "1234567890.1759000000";
 const fetchMock = vi.fn();

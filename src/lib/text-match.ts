@@ -1,6 +1,6 @@
 // Shared literal name-matching: case-insensitive, word-bounded, tolerant of
 // a missing/extra possessive apostrophe ("Brand's" vs "Brands"). Used both
-// server-side by mention extraction (src/lib/engines/extract.ts) and
+// server-side by mention extraction (src/server/engines/extract.ts) and
 // client-side by Run History highlighting, so both agree on what counts as
 // a literal mention of a name - and so highlighting only ever produces plain
 // strings and React elements, never raw HTML, since the text it runs on is

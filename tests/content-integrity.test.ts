@@ -1,10 +1,10 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { BLOG_POSTS } from "@/lib/blog-content";
-import { BLOG_REDIRECTS } from "@/lib/blog-redirects";
-import { COMPARE_ENTRIES, compareEntries } from "@/lib/compare-content";
-import { PAID_PLAN_ORDER, PLAN_DEFS } from "@/lib/commercials";
+import { BLOG_POSTS } from "@/content/blog";
+import { BLOG_REDIRECTS } from "@/content/blog-redirects";
+import { COMPARE_ENTRIES, compareEntries } from "@/content/compare";
+import { PAID_PLAN_ORDER, PLAN_DEFS } from "@/lib/billing/commercials";
 
 // Titles longer than 60 characters that pre-date this check. The blog page drops a
 // trailing parenthetical for the <title> tag (seoTitle), so only newly added posts are held to 60.
@@ -111,7 +111,7 @@ describe("compare content", () => {
 });
 
 describe("no hard-coded prices in content source", () => {
-  it.each(["src/lib/blog-content.ts", "src/lib/compare-content.ts"])("%s has no currency literals", (file) => {
+  it.each(["src/content/blog.ts", "src/content/compare.ts"])("%s has no currency literals", (file) => {
     const source = readFileSync(join(process.cwd(), file), "utf8");
     expect(source).not.toMatch(/\$\s?\d/);
     expect(source).not.toMatch(/₹\s?\d/);

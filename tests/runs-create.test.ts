@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { createRun, previewRun } from "@/lib/runs/create";
+import { createRun, previewRun } from "@/server/runs/create";
 import { makeWorld, standardRpcs, type Row } from "./runs-fake-db";
 
 // Engines are left out of a run when their API key is not set, so these tests run with every key present.

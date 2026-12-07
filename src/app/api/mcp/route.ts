@@ -1,8 +1,8 @@
-import { createServiceClient } from "@/lib/supabase/service";
-import { withinRateLimit } from "@/lib/rate-limit";
-import { authenticateKey } from "@/lib/api/keys";
-import { API_RATE_PER_HOUR } from "@/lib/api/handler";
-import { handleMcpMessage } from "@/lib/mcp/server";
+import { createServiceClient } from "@/server/supabase/service";
+import { withinRateLimit } from "@/server/security/rate-limit";
+import { authenticateKey } from "@/server/public-api/keys";
+import { API_RATE_PER_HOUR } from "@/server/public-api/handler";
+import { handleMcpMessage } from "@/server/mcp/server";
 
 // Remote MCP server (Streamable HTTP, stateless, JSON responses). Auth: the workspace's read-only API key,
 // "Authorization: Bearer vos_...". See docs/api.md.

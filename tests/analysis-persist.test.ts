@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { persistAnalysis } from "@/lib/analysis";
+import { persistAnalysis } from "@/server/analysis";
 import type { AnswerAnalysis } from "@/lib/analysis/types";
 
 type Row = Record<string, unknown>;

@@ -63,7 +63,7 @@ export function PrintLineChart({
             .map((t) => (
               <span
                 key={t}
-                className="absolute right-0 -translate-y-1/2 font-mono text-[10px] text-text-faint"
+                className="absolute right-0 -translate-y-1/2 text-[10px] tabular-nums text-text-faint"
                 style={{ top: `${(yAt(t) / height) * 100}%` }}
               >
                 {t}
@@ -87,6 +87,12 @@ export function PrintLineChart({
               />
             ))}
 
+            {series
+              .filter((s) => s.emphasize && s.values.length > 1)
+              .map((s) => (
+                <path key={`${s.id}-area`} d={`${pathFor(s.values)} L ${xAt(n - 1)} ${yAt(0)} L 0 ${yAt(0)} Z`} fill={s.color} fillOpacity={0.09} stroke="none" />
+              ))}
+
             {series.map((s) => (
               <path
                 key={s.id}
@@ -103,11 +109,23 @@ export function PrintLineChart({
         </div>
       </div>
 
-      <div className="mt-2 flex justify-between font-mono text-[10px] text-text-faint" style={{ marginLeft: 38 }}>
+      <div className="mt-2 flex justify-between text-[10.5px] tabular-nums text-text-faint" style={{ marginLeft: 38 }}>
         {labelIdxs.map((idx, i) => (
           <span key={i}>{formatDate(dates[idx])}</span>
         ))}
       </div>
+
+      {series.length > 1 && (
+        <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-[11.5px] text-text-muted" style={{ marginLeft: 38 }}>
+          {series.map((s) => (
+            <li key={s.id} className="inline-flex items-center gap-1.5">
+              <span aria-hidden className="h-[3px] w-3.5 rounded-full" style={{ backgroundColor: s.color }} />
+              {s.label}
+              <span className="tabular-nums text-text-faint">{s.values.at(-1)}{valueSuffix}</span>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }

@@ -1,10 +1,10 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { after } from "next/server";
-import { createServiceClient } from "@/lib/supabase/service";
-import { logAdminAction } from "@/lib/admin-audit";
-import { verifyDodoWebhook } from "@/lib/dodo/verify";
-import { reportBillingToGa } from "@/lib/dodo/ga-report";
-import { ingestDodoPayment, recordDodoDispute, recordDodoRefund, syncDodoSubscription } from "@/lib/dodo/sync";
+import { createServiceClient } from "@/server/supabase/service";
+import { logAdminAction } from "@/server/staff/admin-audit";
+import { verifyDodoWebhook } from "@/server/billing/dodo/verify";
+import { reportBillingToGa } from "@/server/billing/dodo/ga-report";
+import { ingestDodoPayment, recordDodoDispute, recordDodoRefund, syncDodoSubscription } from "@/server/billing/dodo/sync";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";

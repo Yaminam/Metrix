@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { createAdminSessionToken, hashAdminPassword, readAdminSessionToken, verifyAdminLogin, type AdminAccount } from "@/lib/admin-auth";
-import { hashSetupToken, newSetupToken, normalizeLoginId, superAdminRemains } from "@/lib/staff-accounts";
+import { createAdminSessionToken, hashAdminPassword, readAdminSessionToken, verifyAdminLogin, type AdminAccount } from "@/server/staff/admin-auth";
+import { hashSetupToken, newSetupToken, normalizeLoginId, superAdminRemains } from "@/server/staff/staff-accounts";
 
 const SECRET = "x".repeat(40);
 const ENV = { ADMIN_SESSION_SECRET: SECRET };

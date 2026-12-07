@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-vi.mock("@/lib/blog/service", () => ({
+vi.mock("@/server/blog/service", () => ({
   getPublishedBlogPosts: async () => [
     {
       slug: "sample-post",
@@ -20,8 +20,8 @@ vi.mock("@/lib/blog/service", () => ({
   ],
 }));
 
-import { GET } from "@/app/llms-full.txt/route";
-import { COMPARE_ENTRIES } from "@/lib/compare-content";
+import { GET } from "@/app/(feeds)/llms-full.txt/route";
+import { COMPARE_ENTRIES } from "@/content/compare";
 
 describe("llms-full.txt", () => {
   it("serves plain text with every guide in full and every comparison", async () => {
@@ -38,7 +38,7 @@ describe("llms-full.txt", () => {
   });
   it("uses the renamed pricing comparison, not the old product name", async () => {
     const text = await (await GET()).text();
-    expect(text).toContain("/compare/mentionindex-pricing-india");
+    expect(text).toContain("/compare/metrix-pricing-india");
     expect(text).not.toContain("visibility-os-pricing-india");
   });
 });
